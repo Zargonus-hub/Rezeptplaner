@@ -269,7 +269,10 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     $("h").textContent = "Daten";
     $("sub").textContent = "Speichern, sichern und \xFCbertragen";
     const np = Object.keys(plan).length;
-    return '<div class="stat"><div><b>'.concat(R.length, "</b><small>Rezepte</small></div><div><b>").concat(np, "</b><small>geplante Tage</small></div><div><b>").concat(RU.length, '</b><small>Regeln</small></div></div>\n<div class="dcard"><h3>Auf diesem Ger\xE4t</h3><p>').concat(dbOk ? "Alles wird automatisch im Browser gespeichert".concat(last ? ", zuletzt um " + last.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr" : "", ". Bilder sind mit drin.") : "Dieser Browser erlaubt hier kein dauerhaftes Speichern. Nutze Export, um deine Daten zu sichern.", '</p></div>\n<div class="dcard"><h3>Export</h3><p>Speichert alle Rezepte mit Bildern, Kategorien, Regeln, Plan und Einkaufsliste in einer Datei. F\xFCr Backups und den Umzug auf ein anderes Ger\xE4t.</p><div class="bar"><button class="btn p" data-a="exp">Backup exportieren</button></div></div>\n<div class="dcard"><h3>Import</h3><p>L\xE4dt eine Backup-Datei. Danach ersetzt sie die Daten auf diesem Ger\xE4t.</p><div class="bar"><label class="btn fb">Backup-Datei w\xE4hlen<input type="file" id="imp" accept=".json,application/json"></label></div></div>\n<div class="dcard"><h3>Zur\xFCcksetzen</h3><p>L\xF6scht alles auf diesem Ger\xE4t und l\xE4dt die Beispielrezepte neu.</p><div class="bar"><button class="btn" data-a="reset">Auf Beispiele zur\xFCcksetzen</button></div></div>');
+    return '<div class="stat"><div><b>'.concat(R.length, "</b><small>Rezepte</small></div><div><b>").concat(np, "</b><small>geplante Tage</small></div><div><b>").concat(RU.length, '</b><small>Regeln</small></div></div>\n<div class="dcard"><h3>Auf diesem Ger\xE4t</h3><p>').concat(dbOk ? "Alles wird automatisch im Browser gespeichert".concat(last ? ", zuletzt um " + last.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr" : "", ". Bilder sind mit drin.") : "Dieser Browser erlaubt hier kein dauerhaftes Speichern. Nutze Export, um deine Daten zu sichern.", '</p></div>\n<div class="dcard"><h3>Kategorien</h3><p>Beim L\xF6schen verschwindet die Kategorie aus allen Rezepten und Regeln. Die Rezepte selbst bleiben erhalten.</p>').concat(CATS.map((c) => {
+      const k = R.filter((r) => r.c.includes(c)).length;
+      return '<div class="rl" style="background:#fff"><span>'.concat(esc(c), '<small style="display:block;font-weight:400;color:var(--mut);font-size:12px">').concat(k, " ").concat(k == 1 ? "Rezept" : "Rezepte").concat(c == "Hauptspeise" ? " \xB7 wird vom Planer gebraucht" : "", "</small></span>").concat(c == "Hauptspeise" ? "" : '<button data-a="cdel" data-v="'.concat(esc(c), '" aria-label="').concat(esc(c), ' l\xF6schen">\xD7</button>'), "</div>");
+    }).join(""), '</div>\n<div class="dcard"><h3>Export</h3><p>Speichert alle Rezepte mit Bildern, Kategorien, Regeln, Plan und Einkaufsliste in einer Datei. F\xFCr Backups und den Umzug auf ein anderes Ger\xE4t.</p><div class="bar"><button class="btn p" data-a="exp">Backup exportieren</button></div></div>\n<div class="dcard"><h3>Import</h3><p>L\xE4dt eine Backup-Datei. Danach ersetzt sie die Daten auf diesem Ger\xE4t.</p><div class="bar"><label class="btn fb">Backup-Datei w\xE4hlen<input type="file" id="imp" accept=".json,application/json"></label></div></div>\n<div class="dcard"><h3>Zur\xFCcksetzen</h3><p>L\xF6scht alles auf diesem Ger\xE4t und l\xE4dt die Beispielrezepte neu.</p><div class="bar"><button class="btn" data-a="reset">Auf Beispiele zur\xFCcksetzen</button></div></div>');
   }, csheet2 = function() {
     $("sb").innerHTML = "<h3>".concat(esc(conf.t), '</h3><p style="margin:4px 0 14px;color:var(--mut);font-size:14px">').concat(esc(conf.m), '</p><div class="bar"><button class="btn" data-a="close">Abbrechen</button><button class="btn p" data-a="cok">').concat(esc(conf.ok), "</button></div>");
     $("sh").classList.add("on");
@@ -580,6 +583,21 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       conf = { t: "Alles zur\xFCcksetzen?", m: "Deine eigenen Rezepte, Regeln, der Plan und die Einkaufsliste auf diesem Ger\xE4t werden gel\xF6scht. Exportiere vorher ein Backup, wenn du sie behalten willst.", ok: "Zur\xFCcksetzen", go: () => {
         applyState2(null);
         toast2("Beispieldaten geladen");
+      } };
+    } else if (a == "cdel") {
+      const c = v, k = R.filter((r) => r.c.includes(c)).length, kr = RU.filter((r) => r.c == c).length;
+      conf = { t: "Kategorie l\xF6schen?", m: "\u201E".concat(c, "\u201C wird gel\xF6scht").concat(k ? " und bei ".concat(k, " ").concat(k == 1 ? "Rezept" : "Rezepten", " entfernt") : "").concat(kr ? ", dazu ".concat(kr == 1 ? "die Regel" : kr + " Regeln", " mit dieser Kategorie") : "", ". Die Rezepte bleiben erhalten."), ok: "L\xF6schen", go: () => {
+        const i = CATS.indexOf(c);
+        if (i >= 0) CATS.splice(i, 1);
+        R.forEach((r) => {
+          r.c = r.c.filter((x) => x != c);
+        });
+        RU = RU.filter((r) => r.c != c);
+        if (cat == c) cat = "Alle";
+        if (pc == c) pc = "Alle";
+        setM();
+        draw2();
+        toast2("Kategorie \u201E".concat(c, "\u201C gel\xF6scht"));
       } };
     } else if (a == "cok") {
       const g = conf.go;
