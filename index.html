@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rezeptplaner Mockup</title>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Rezeptplaner Mockup</title>
 <meta name="claude:search" content="Bedienbares Mockup einer Rezeptplaner-App in hellem, schlichtem Design mit Fotos echter Gerichte. Man blättert durch Rezepte, öffnet Details und plant Wochen oder Monate im Kalender mit Zufallsbefüllung, Sperren von Tagen, Rückgängig und selbst angelegten Regeln wie mindestens einmal Fisch pro Woche. Gerichte lassen sich per Ziehen zwischen Tagen tauschen, die Einkaufsliste entsteht aus dem Wochenplan, mit Preisen, Summe, eigenen Einträgen und Sortieren per Ziehen, und alles wird im Browser gespeichert, mit Export und Import als Datei. Über Neues Rezept legt man eigene Rezepte mit Fotos, Zutaten, Zubereitung, Link und Kategorien an. Unten wechselt eine Tab-Leiste mit Icons zwischen Rezepten, Planer und Einkauf.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +60,25 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .dcard{background:var(--bg);border-radius:18px;padding:14px 16px;margin-bottom:12px}.dcard h3{margin:0 0 4px;font-size:16px}.dcard p{margin:0 0 10px;color:var(--mut);font-size:13px}.dcard .bar{margin-top:0}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}.stat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:22px}.stat small{color:var(--mut);font-size:12px}
 .fb{position:relative;overflow:hidden;text-align:center}.fb input{position:absolute;inset:0;opacity:0;cursor:pointer}a.btn{font-size:14px;font-weight:600;display:block}
+
+/* Fallbacks fuer aeltere Safari-Versionen (kein inset) */
+#sh,.drop img,.drop input,.add input,.fb input{top:0;right:0;bottom:0;left:0}
+/* Tablet und Desktop: ganzes Display nutzen */
+@media(min-width:700px){
+body{padding:0;display:block}
+#ph{width:100%;max-width:none;border-radius:0;box-shadow:none;height:100vh;height:100dvh;max-height:none;min-height:0}
+nav{justify-content:center;padding:10px 24px 8px}nav button{flex:0 1 160px}
+header{padding:20px 32px 8px}h1{font-size:32px}
+main{padding:10px 32px 32px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.rc b{font-size:15px}
+.hero img{max-height:55vh}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.day .t{width:64px;height:64px}.day .n{font-size:15px}
+#sb{width:560px;border-radius:24px;margin-bottom:5vh;max-height:85vh}
+.f,.dcard,.tot,.own,#slo,.rules,.stat{max-width:900px}
+}
+@media(min-width:1000px){.mg{max-width:900px;margin:0 auto}.mh{font-size:13px}.mc span{font-size:12px}}
 </style></head><body><div id="ph"><nav>
 <button data-a="tab" data-v="r" class="on"><svg viewBox="0 0 24 24"><path d="M7 21h10v-6.5a4 4 0 1 0-1.2-7.8 4 4 0 0 0-7.6 0A4 4 0 1 0 7 14.5z"/><path d="M7 17.5h10"/></svg>Rezepte</button>
 <button data-a="tab" data-v="p"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2" stroke-width="2.2"/></svg>Planer</button>
