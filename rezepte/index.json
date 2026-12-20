@@ -16,6 +16,17 @@
    "img": "img/fischstaebchen-mit-kartoffeln.jpg"
   },
   {
+   "f": "frikadellen-mit-kartoffelsalat.json",
+   "n": "Frikadellen mit Kartoffelsalat",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "500 g Hackfleisch, 1 Brötchen, 1 Ei, 2 Zwiebeln, 1 TL Senf, 1 TL Paprikapulver, 2 EL Öl, 1 kg Kartoffeln, 250 ml Gemüsebrühe, 3 EL Essig, 4 EL Rapsöl, 1 Bund Schnittlauch, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60,
+   "img": "img/frikadellen-mit-kartoffelsalat.jpg"
+  },
+  {
    "f": "gemuese-lasagne.json",
    "n": "Gemüse-Lasagne",
    "c": [
@@ -39,6 +50,18 @@
    "img": "img/haehnchen-wok-mit-reis.jpg"
   },
   {
+   "f": "kartoffelpuffer-mit-apfelmus.json",
+   "n": "Kartoffelpuffer mit Apfelmus",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "1 kg Kartoffeln, 1 Zwiebel, 2 Eier, 3 EL Mehl, 100 ml Öl, 500 g Apfelmus, Salz, Muskat",
+   "p": 4,
+   "tm": 45,
+   "img": "img/kartoffelpuffer-mit-apfelmus.jpg"
+  },
+  {
    "f": "kichererbsen-curry.json",
    "n": "Kichererbsen-Curry",
    "c": [
@@ -49,6 +72,17 @@
    "p": 2,
    "tm": 30,
    "img": "img/kichererbsen-curry.jpg"
+  },
+  {
+   "f": "kohlrouladen.json",
+   "n": "Kohlrouladen",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "1 Weißkohl, 500 g Hackfleisch, 1 Brötchen, 1 Ei, 1 Zwiebel, 100 g Speck, 2 EL Öl, 2 EL Tomatenmark, 500 ml Gemüsebrühe, 100 ml Sahne, 1 TL Kümmel, Salz, Pfeffer",
+   "p": 4,
+   "tm": 90,
+   "img": "img/kohlrouladen.jpg"
   },
   {
    "f": "kraeuterlachs-mit-erbsen.json",
@@ -63,6 +97,42 @@
    "img": "img/kraeuterlachs-mit-erbsen.jpg"
   },
   {
+   "f": "kaesespaetzle.json",
+   "n": "Käsespätzle",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "400 g Mehl, 4 Eier, 150 ml Wasser, 300 g Bergkäse, 3 Zwiebeln, 40 g Butter, 1 Bund Schnittlauch, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 50,
+   "img": "img/kaesespaetzle.jpg"
+  },
+  {
+   "f": "koenigsberger-klopse.json",
+   "n": "Königsberger Klopse",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "500 g Hackfleisch, 1 Brötchen, 1 Ei, 1 Zwiebel, 1 l Gemüsebrühe, 2 Lorbeerblätter, 40 g Butter, 40 g Mehl, 100 ml Sahne, 3 EL Kapern, 1 Zitrone, 1 Eigelb, 800 g Kartoffeln, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60,
+   "img": "img/koenigsberger-klopse.jpg"
+  },
+  {
+   "f": "pfannkuchen.json",
+   "n": "Pfannkuchen",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch",
+    "Dessert"
+   ],
+   "z": "250 g Mehl, 500 ml Milch, 4 Eier, 1 Prise Salz, 2 EL Zucker, 30 g Butter",
+   "p": 4,
+   "tm": 30,
+   "img": "img/pfannkuchen.jpg"
+  },
+  {
    "f": "pilzrisotto.json",
    "n": "Pilzrisotto",
    "c": [
@@ -73,6 +143,50 @@
    "p": 2,
    "tm": 40,
    "img": "img/pilzrisotto.jpg"
+  },
+  {
+   "f": "rheinischer-sauerbraten.json",
+   "n": "Rheinischer Sauerbraten",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "1 kg Rinderschmorbraten, 500 ml Rotwein, 250 ml Rotweinessig, 2 Zwiebeln, 1 Karotte, 100 g Knollensellerie, 2 Lorbeerblätter, 5 Wacholderbeeren, 3 Nelken, 1 TL Pfefferkörner, 2 EL Öl, 50 g Rosinen, 50 g Printen, 1 EL Zuckerrübensirup, Salz",
+   "p": 4,
+   "tm": 210,
+   "img": "img/rheinischer-sauerbraten.jpg"
+  },
+  {
+   "f": "rindergulasch.json",
+   "n": "Rindergulasch",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "1 kg Rindergulasch, 800 g Zwiebeln, 3 EL Öl, 2 EL Paprikapulver edelsüß, 1 TL Paprikapulver rosenscharf, 2 EL Tomatenmark, 2 Zehen Knoblauch, 1 TL Kümmel, 1 TL Majoran, 750 ml Rinderfond, 1 Paprika, Salz, Pfeffer",
+   "p": 4,
+   "tm": 150,
+   "img": "img/rindergulasch.jpg"
+  },
+  {
+   "f": "rinderrouladen.json",
+   "n": "Rinderrouladen",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "4 Rinderrouladen, 4 TL Senf, 4 Scheiben Speck, 2 Gewürzgurken, 2 Zwiebeln, 1 Karotte, 100 g Knollensellerie, 2 EL Tomatenmark, 250 ml Rotwein, 500 ml Rinderfond, 2 EL Öl, 1 EL Speisestärke, Salz, Pfeffer, Rouladennadeln",
+   "p": 4,
+   "tm": 150,
+   "img": "img/rinderrouladen.jpg"
+  },
+  {
+   "f": "schweinebraten-mit-kruste.json",
+   "n": "Schweinebraten mit Kruste",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "1,5 kg Schweineschulter mit Schwarte, 2 Zwiebeln, 2 Karotten, 100 g Knollensellerie, 500 ml dunkles Bier, 500 ml Gemüsebrühe, 1 TL Kümmel, 1 TL Majoran, 2 Zehen Knoblauch, 1 EL Speisestärke, Salz, Pfeffer",
+   "p": 4,
+   "tm": 180,
+   "img": "img/schweinebraten-mit-kruste.jpg"
   },
   {
    "f": "spaghetti-bolognese.json",
