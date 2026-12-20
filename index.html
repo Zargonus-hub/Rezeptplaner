@@ -382,7 +382,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return '<div class="stat"><div><b>'.concat(R.length, "</b><small>Rezepte</small></div><div><b>").concat(np, "</b><small>geplante Tage</small></div><div><b>").concat(RU.length, '</b><small>Regeln</small></div></div>\n<div class="dcard"><h3>Auf diesem Ger\xE4t</h3><p>').concat(dbOk ? "Alles wird automatisch im Browser gespeichert".concat(last ? ", zuletzt um " + last.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr" : "", ". Bilder sind mit drin.") : "Dieser Browser erlaubt hier kein dauerhaftes Speichern. Nutze Export, um deine Daten zu sichern.", '</p></div>\n<div class="dcard"><h3>Kategorien</h3><p>Beim L\xF6schen verschwindet die Kategorie aus allen Rezepten und Regeln. Die Rezepte selbst bleiben erhalten.</p>').concat(CATS.map((c) => {
       const k = R.filter((r) => r.c.includes(c)).length;
       return '<div class="rl" style="background:#fff"><span>'.concat(esc(c), '<small style="display:block;font-weight:400;color:var(--mut);font-size:12px">').concat(k, " ").concat(k == 1 ? "Rezept" : "Rezepte").concat(c == "Hauptspeise" ? " \xB7 wird vom Planer gebraucht" : "", "</small></span>").concat(c == "Hauptspeise" ? "" : '<button data-a="cdel" data-v="'.concat(esc(c), '" aria-label="').concat(esc(c), ' l\xF6schen">\xD7</button>'), "</div>");
-    }).join(""), '</div>\n<div class="dcard"><h3>Export</h3><p>Speichert alle Rezepte mit Bildern, Kategorien, Regeln, Plan und Einkaufsliste in einer Datei. F\xFCr Backups und den Umzug auf ein anderes Ger\xE4t.</p><div class="bar"><button class="btn p" data-a="exp">Backup exportieren</button></div></div>\n<div class="dcard"><h3>Import</h3><p>L\xE4dt eine Backup-Datei (ersetzt die Daten auf diesem Ger\xE4t) oder eine geteilte Rezeptdatei (wird zu deinen Rezepten hinzugef\xFCgt).</p><div class="bar"><label class="btn fb">Datei w\xE4hlen<input type="file" id="imp" accept=".json,application/json"></label></div></div>\n<div class="dcard"><h3>Als App installieren</h3><p>').concat(standalone() ? "L\xE4uft als installierte App und funktioniert auch ohne Internet." : "Einmal installiert, startet der Rezeptplaner wie eine App und funktioniert auch ohne Internet. iPad/iPhone: in Safari auf \u201ETeilen\u201C und dann \u201EZum Home-Bildschirm\u201C. Android: im Chrome-Men\xFC \u201EApp installieren\u201C.", "</p>").concat(instEv && !standalone() ? '<div class="bar"><button class="btn p" data-a="inst">Jetzt installieren</button></div>' : "", '</div>\n<div class="dcard"><h3>Zur\xFCcksetzen</h3><p>L\xF6scht alles auf diesem Ger\xE4t und l\xE4dt die Beispielrezepte neu.</p><div class="bar"><button class="btn" data-a="reset">Auf Beispiele zur\xFCcksetzen</button></div></div>');
+    }).join(""), '</div>\n<div class="dcard"><h3>Export</h3><p>Speichert alle Rezepte mit Bildern, Kategorien, Regeln, Plan und Einkaufsliste in einer Datei. F\xFCr Backups und den Umzug auf ein anderes Ger\xE4t. Mit \u201EBackup teilen\u201C schickst du die Datei direkt per WhatsApp, Mail oder in die Cloud.</p><div class="bar"><button class="btn p" data-a="exp">Backup exportieren</button><button class="btn" data-a="bshare">Backup teilen</button></div></div>\n<div class="dcard"><h3>Import</h3><p>L\xE4dt eine Backup-Datei (ersetzt die Daten auf diesem Ger\xE4t) oder eine geteilte Rezeptdatei (wird zu deinen Rezepten hinzugef\xFCgt).</p><div class="bar"><label class="btn fb">Datei w\xE4hlen<input type="file" id="imp" accept=".json,.txt,application/json,text/plain"></label></div></div>\n<div class="dcard"><h3>Als App installieren</h3><p>').concat(standalone() ? "L\xE4uft als installierte App und funktioniert auch ohne Internet." : "Einmal installiert, startet der Rezeptplaner wie eine App und funktioniert auch ohne Internet. iPad/iPhone: in Safari auf \u201ETeilen\u201C und dann \u201EZum Home-Bildschirm\u201C. Android: im Chrome-Men\xFC \u201EApp installieren\u201C.", "</p>").concat(instEv && !standalone() ? '<div class="bar"><button class="btn p" data-a="inst">Jetzt installieren</button></div>' : "", '</div>\n<div class="dcard"><h3>Zur\xFCcksetzen</h3><p>L\xF6scht alles auf diesem Ger\xE4t und l\xE4dt die Beispielrezepte neu.</p><div class="bar"><button class="btn" data-a="reset">Auf Beispiele zur\xFCcksetzen</button></div></div>');
   }, csheet2 = function() {
     $("sb").innerHTML = "<h3>".concat(esc(conf.t), '</h3><p style="margin:4px 0 14px;color:var(--mut);font-size:14px">').concat(esc(conf.m), '</p><div class="bar"><button class="btn" data-a="close">Abbrechen</button><button class="btn p" data-a="cok">').concat(esc(conf.ok), "</button></div>");
     $("sh").classList.add("on");
@@ -530,6 +530,23 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         dbOk = false;
       }
     }, 300);
+  }, shFile2 = function(blob, fn) {
+    if (!(window.File && navigator.canShare)) return null;
+    try {
+      for (const [n, t] of [[fn, "application/json"], [fn.replace(/\.json$/, ".txt"), "text/plain"]]) {
+        const f = new File([blob], n, { type: t });
+        if (navigator.canShare({ files: [f] })) return f;
+      }
+    } catch (x) {
+    }
+    return null;
+  }, offerShare2 = function(f, title, label) {
+    conf = { t: title, m: label + " Tippe auf \u201EJetzt teilen\u201C und w\xE4hle z. B. WhatsApp.", ok: "Jetzt teilen", go: () => {
+      navigator.share({ files: [f], title: f.name }).catch((x) => {
+        if (!(x && x.name == "AbortError")) toast2("Teilen hat nicht geklappt");
+      });
+    } };
+    sheet2();
   }, dTarget2 = function(x, y) {
     const el = document.elementFromPoint(x, y);
     return el && el.closest("[data-dk]");
@@ -565,7 +582,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     dg = null;
   };
-  var scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
+  var scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, shFile = shFile2, offerShare = offerShare2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
   const R = [
     { n: "Kr\xE4uterlachs mit Erbsen", c: ["Hauptspeise", "Fisch"], z: "300 g Lachsfilet, 1 Bund Kr\xE4uter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone", p: 2, tm: 30 },
     { n: "Kichererbsen-Curry", c: ["Hauptspeise", "Vegetarisch"], z: "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis", p: 2, tm: 30 },
@@ -679,16 +696,12 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       return;
     }
     const fn = "rezept-" + norm(r.n).replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".json", blob = new Blob([JSON.stringify({ app: "rezeptplaner", type: "recipe", v: 1, recipe: o })], { type: "application/json" });
-    try {
-      if (window.File && navigator.canShare) {
-        const f = new File([blob], fn, { type: "application/json" });
-        if (navigator.canShare({ files: [f] })) {
-          await navigator.share({ files: [f], title: r.n });
-          return;
-        }
+    {
+      const f = shFile2(blob, fn);
+      if (f && navigator.share) {
+        offerShare2(f, "Rezept teilen", "Die Rezeptdatei f\xFCr \u201E".concat(r.n, "\u201C ist fertig."));
+        return;
       }
-    } catch (x) {
-      if (x && x.name == "AbortError") return;
     }
     dlFile2(blob, fn);
     toast2("Rezeptdatei gespeichert: " + fn);
@@ -916,6 +929,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     } else if (a == "exp") {
       exportData();
       return;
+    } else if (a == "bshare") {
+      shareBackup();
+      return;
     } else if (a == "inst") {
       if (instEv) {
         instEv.prompt();
@@ -1134,6 +1150,31 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     rd.onload = () => res(rd.result);
     rd.readAsDataURL(b);
   }));
+  async function backupBlob() {
+    const rec = await Promise.all(R.map(async (r, i) => __spreadProps(__spreadValues({}, r), { img: r.img || (r.b != null ? await toData(ipath(r.b)) : "") })));
+    const d = __spreadProps(__spreadValues({}, stateObj2()), { recipes: rec, exported: (/* @__PURE__ */ new Date()).toISOString() }), t = /* @__PURE__ */ new Date();
+    return { blob: new Blob([JSON.stringify(d)], { type: "application/json" }), fn: "rezeptplaner-backup-".concat(t.getFullYear(), "-").concat(String(t.getMonth() + 1).padStart(2, "0"), "-").concat(String(t.getDate()).padStart(2, "0"), ".json") };
+  }
+  async function shareBackup() {
+    if (!(window.File && navigator.canShare && navigator.share)) {
+      toast2("Dieser Browser kann keine Dateien teilen. Nutze \u201EBackup exportieren\u201C.");
+      return;
+    }
+    toast2("Backup wird vorbereitet \u2026");
+    let b;
+    try {
+      b = await backupBlob();
+    } catch (x) {
+      toast2("Bilder konnten nicht gelesen werden");
+      return;
+    }
+    const f = shFile2(b.blob, b.fn);
+    if (!f) {
+      toast2("Dieser Browser kann die Datei nicht teilen. Nutze \u201EBackup exportieren\u201C.");
+      return;
+    }
+    offerShare2(f, "Backup teilen", "Das Backup ist fertig (".concat(R.length, " Rezepte, ").concat(Math.max(0.1, Math.round(b.blob.size / 1024 / 1024 * 10) / 10).toString().replace(".", ","), " MB)."));
+  }
   async function exportData() {
     var _a;
     toast2("Backup wird erstellt \u2026");
