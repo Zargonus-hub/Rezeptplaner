@@ -16,7 +16,8 @@ nav button svg{width:26px;height:26px;display:block;fill:none;stroke:currentColo
 nav button.on{color:var(--acc)}nav button.on svg{fill:#fdeee8}
 nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font:600 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rc{cursor:pointer}.rc img{border-radius:18px;aspect-ratio:5/4}.rc b{display:block;font-size:14px;margin-top:6px}.rc small{color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rc{cursor:pointer;position:relative}.fv{position:absolute;top:8px;right:8px;z-index:1;width:34px;height:34px;border-radius:50%;border:0;background:#ffffffd9;color:#6b6860;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.fv svg{width:18px;height:18px}
+.lcr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 6px;font-size:13px;color:var(--mut)}.fvb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px 6px 9px;font:600 13px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.fvb.on{border-color:#f6c9b8;background:#fdeee8}.lnkb{border:0;background:none;color:var(--acc);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:4px 0}.rc img{border-radius:18px;aspect-ratio:5/4}.rc b{display:block;font-size:14px;margin-top:6px}.rc small{color:var(--mut);font-size:12px}
 .hero img{border-radius:22px;aspect-ratio:10/7}.steps img{border-radius:14px;aspect-ratio:10/7}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tag{font-size:12px;background:var(--bg);border-radius:99px;padding:3px 10px}
 .cr{font-size:11px;color:var(--mut);margin:6px 2px 0}.cr a{color:inherit}
 .btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink);flex:1}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -129,13 +130,33 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       s = add(s, 7);
     }
     return w;
+  }, weights2 = function(w) {
+    const s = add(w[0], -14), e = w[0], m7 = add(w[0], -7), wk0 = new Set(w.map(key)), f = {};
+    const hit_ = (x, d) => {
+      if (d >= s && d < e) f[x] = Math.min(f[x] || 1, d >= m7 ? 0.3 : 0.65);
+    };
+    for (const [k, x] of Object.entries(plan)) {
+      if (!wk0.has(k)) hit_(x, pk2d(k));
+    }
+    R.forEach((r, i) => {
+      if (r.lc) hit_(i, pk2d(r.lc));
+    });
+    return M.map((i) => [i, (R[i].fav ? 2 : 1) * (f[i] || 1)]);
+  }, wpick2 = function(wt) {
+    let t = wt.reduce((a, x) => a + x[1], 0), r = Math.random() * t;
+    for (const [i, v] of wt) {
+      r -= v;
+      if (r <= 0) return i;
+    }
+    return wt[wt.length - 1][0];
   }, rnd2 = function() {
     let bad = 0;
     hist.push(snap());
     weeks2().forEach((w) => {
+      const wt = weights2(w);
       let t = 0, res;
       do {
-        res = w.map((d) => lock[key(d)] && plan[key(d)] != null ? plan[key(d)] : M[Math.floor(Math.random() * M.length)]);
+        res = w.map((d) => lock[key(d)] && plan[key(d)] != null ? plan[key(d)] : wpick2(wt));
         t++;
         if (RU.every((r) => okR(r, cc(res, r.c))) && new Set(res).size >= Math.min(5, M.length)) break;
       } while (t < 1500);
@@ -176,9 +197,19 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       rd.onerror = () => res("");
       rd.readAsDataURL(file);
     });
+  }, lastCooked2 = function(i) {
+    let b = R[i].lc ? pk2d(R[i].lc) : null;
+    for (const [k, x] of Object.entries(plan)) if (x == i) {
+      const d = pk2d(k);
+      if (d <= today && (!b || d > b)) b = d;
+    }
+    return b;
+  }, ago2 = function(d) {
+    const n = Math.round((today - d) / 864e5);
+    return n <= 0 ? "heute" : n == 1 ? "gestern" : n < 14 ? "vor ".concat(n, " Tagen") : n < 60 ? "vor ".concat(Math.round(n / 7), " Wochen") : "vor ".concat(Math.round(n / 30), " Monaten");
   }, rgrid2 = function() {
-    const L = R.map((r, i) => i).filter((i) => (cat == "Alle" || R[i].c.includes(cat)) && hit(R[i], Q));
-    return L.length ? '<div class="grid">'.concat(L.map((i) => '<div class="rc" data-a="det" data-v="'.concat(i, '">').concat(pic(i), "<b>").concat(esc(R[i].n), "</b><small>").concat(esc(R[i].c.join(" \xB7 ")), "</small></div>")).join(""), "</div>") : '<p class="note">Kein Rezept gefunden'.concat(Q ? " f\xFCr \u201E".concat(esc(Q), "\u201C") : "", ".</p>");
+    const L = R.map((r, i) => i).filter((i) => (cat == "Alle" || (cat == FAV ? R[i].fav : R[i].c.includes(cat))) && hit(R[i], Q));
+    return L.length ? '<div class="grid">'.concat(L.map((i) => '<div class="rc" data-a="det" data-v="'.concat(i, '"><button class="fv ').concat(R[i].fav ? "on" : "", '" data-a="fav" data-v="').concat(i, '" aria-label="Favorit">').concat(HEART(R[i].fav), "</button>").concat(pic(i), "<b>").concat(esc(R[i].n), "</b><small>").concat(esc(R[i].c.join(" \xB7 ")), "</small></div>")).join(""), "</div>") : '<p class="note">Kein Rezept gefunden'.concat(Q ? " f\xFCr \u201E".concat(esc(Q), "\u201C") : "", ".</p>");
   }, recipes2 = function() {
     if (F) return form2();
     if (det != null) {
@@ -186,11 +217,14 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       if (!src(det)) return "";
       $("h").textContent = r.n;
       $("sub").textContent = r.c.join(" \xB7 ");
-      return '<div class="hero">'.concat(pic(det), "</div>").concat(credit2(det), '<div class="tags">').concat(r.c.map((c) => '<span class="tag">'.concat(esc(c), "</span>")).join(""), '</div><div class="zh"><h3>Zutaten</h3><div class="stp"><button data-a="dp" data-v="-1" aria-label="weniger Personen">\u2212</button><b>').concat(dp, ' P.</b><button data-a="dp" data-v="1" aria-label="mehr Personen">+</button></div></div>').concat(dp != rp(r) ? '<p class="note" style="text-align:left;margin:0 0 4px">Umgerechnet von '.concat(rp(r), " auf ").concat(dp, " Personen</p>") : "", '<ul class="zl">').concat(zl(r).map((x) => "<li>".concat(esc(scaleIng2(x, dp / rp(r))), "</li>")).join(""), '</ul><h3 style="margin:14px 0 4px">Zubereitung</h3>').concat(r.t ? '<p class="lt">'.concat(esc(r.t), "</p>") : '<p style="margin:0;color:var(--mut)">Langtext mit Schritt-Bildern. Hier steht sp\xE4ter die Anleitung.</p>').concat(r.st ? r.st.length ? '<div class="grid steps" style="margin-top:10px">'.concat(r.st.map((u) => '<img class="ph" src="'.concat(u, '" alt="">')).join(""), "</div>") : "" : '<div class="grid steps" style="margin-top:10px">'.concat(pic(det, "", "20% 30%")).concat(pic(det, "", "80% 70%"), "</div>"), '<div class="bar"><button class="btn" data-a="back">Zur\xFCck</button>').concat(r.l ? '<a class="btn p" style="text-align:center;text-decoration:none" href="'.concat(esc(r.l), '" target="_blank" rel="noopener">Video ansehen</a>') : r.st ? "" : '<button class="btn p" data-a="toast" data-v="\xD6ffnet den Video- oder Instagram-Link">Video ansehen</button>', '</div><div class="bar"><button class="btn" data-a="edit" data-v="').concat(det, '">Bearbeiten</button><button class="btn" style="color:var(--bad)" data-a="del" data-v="').concat(det, '">L\xF6schen</button></div>');
+      return '<div class="hero">'.concat(pic(det), "</div>").concat(credit2(det), '<div class="tags">').concat(r.c.map((c) => '<span class="tag">'.concat(esc(c), "</span>")).join(""), '</div><div class="lcr"><button class="fvb ').concat(r.fav ? "on" : "", '" data-a="fav" data-v="').concat(det, '">').concat(HEART(r.fav)).concat(r.fav ? "Favorit" : "Als Favorit merken", "</button><span>").concat((() => {
+        const d = lastCooked2(det);
+        return d ? "Zuletzt gekocht ".concat(ago2(d), " (").concat(d.getDate(), ".").concat(d.getMonth() + 1, ".)") : "Noch nie gekocht";
+      })(), '</span><button class="lnkb" data-a="cooked" data-v="').concat(det, '">Heute gekocht</button></div><div class="zh"><h3>Zutaten</h3><div class="stp"><button data-a="dp" data-v="-1" aria-label="weniger Personen">\u2212</button><b>').concat(dp, ' P.</b><button data-a="dp" data-v="1" aria-label="mehr Personen">+</button></div></div>').concat(dp != rp(r) ? '<p class="note" style="text-align:left;margin:0 0 4px">Umgerechnet von '.concat(rp(r), " auf ").concat(dp, " Personen</p>") : "", '<ul class="zl">').concat(zl(r).map((x) => "<li>".concat(esc(scaleIng2(x, dp / rp(r))), "</li>")).join(""), '</ul><h3 style="margin:14px 0 4px">Zubereitung</h3>').concat(r.t ? '<p class="lt">'.concat(esc(r.t), "</p>") : '<p style="margin:0;color:var(--mut)">Langtext mit Schritt-Bildern. Hier steht sp\xE4ter die Anleitung.</p>').concat(r.st ? r.st.length ? '<div class="grid steps" style="margin-top:10px">'.concat(r.st.map((u) => '<img class="ph" src="'.concat(u, '" alt="">')).join(""), "</div>") : "" : '<div class="grid steps" style="margin-top:10px">'.concat(pic(det, "", "20% 30%")).concat(pic(det, "", "80% 70%"), "</div>"), '<div class="bar"><button class="btn" data-a="back">Zur\xFCck</button>').concat(r.l ? '<a class="btn p" style="text-align:center;text-decoration:none" href="'.concat(esc(r.l), '" target="_blank" rel="noopener">Video ansehen</a>') : r.st ? "" : '<button class="btn p" data-a="toast" data-v="\xD6ffnet den Video- oder Instagram-Link">Video ansehen</button>', '</div><div class="bar"><button class="btn" data-a="edit" data-v="').concat(det, '">Bearbeiten</button><button class="btn" style="color:var(--bad)" data-a="del" data-v="').concat(det, '">L\xF6schen</button></div>');
     }
     $("h").textContent = "Rezepte";
     $("sub").textContent = R.length + " Rezepte gespeichert";
-    const cs = ["Alle", ...CATS];
+    const cs = ["Alle", ...R.some((r) => r.fav) || cat == FAV ? [FAV] : [], ...CATS];
     return '<div class="srch"><input type="search" id="rq" value="'.concat(esc(Q), '" placeholder="Suchen nach Name, Zutat, Kategorie \u2026" aria-label="Rezepte suchen" autocomplete="off"></div><div class="chips">').concat(cs.map((c) => '<button class="chip '.concat(c == cat ? "on" : "", '" data-a="cat" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="rg">').concat(rgrid2(), '</div><div class="bar"><button class="btn p" data-a="new">Neues Rezept</button></div><p class="note">Beispielfotos von Wikimedia Commons, Urheber in der Rezeptansicht.</p>');
   }, planner2 = function() {
     $("h").textContent = "Planer";
@@ -219,7 +253,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         return '<span class="'.concat(okR(r, k) ? "ok" : "bad", '">').concat(esc(r.c), " ").concat(k, "\xD7</span>");
       }).join(" \xB7 ");
     }).filter(Boolean).join("<br>") : "";
-    return '<div class="seg"><button class="'.concat(view == "w" ? "on" : "", '" data-a="view" data-v="w">Woche</button><button class="').concat(view == "m" ? "on" : "", '" data-a="view" data-v="m">Monat</button></div><div class="nv"><button data-a="nav" data-v="-1">\u2039</button><b>').concat(ttl, '</b><button data-a="nav" data-v="1">\u203A</button></div>').concat(body, '<div class="bar"><button class="btn p" data-a="rnd">Zuf\xE4llig f\xFCllen</button><button class="btn" data-a="undo" ').concat(hist.length ? "" : "disabled", '>R\xFCckg\xE4ngig</button></div><p class="note">Tippe auf ein Gericht, um es zu \xE4ndern').concat(view == "w" ? ", aufs Schloss, um es zu behalten" : "", '. Halte es gedr\xFCckt und zieh es auf einen anderen Tag, um zu tauschen.</p><div class="rules"><button class="lnk" data-a="rules">Regeln bearbeiten</button><b>Regeln</b><br>').concat(ru || (RU.length ? "Plan noch nicht vollst\xE4ndig" : "Noch keine Regeln angelegt"), "</div>");
+    return '<div class="seg"><button class="'.concat(view == "w" ? "on" : "", '" data-a="view" data-v="w">Woche</button><button class="').concat(view == "m" ? "on" : "", '" data-a="view" data-v="m">Monat</button></div><div class="nv"><button data-a="nav" data-v="-1">\u2039</button><b>').concat(ttl, '</b><button data-a="nav" data-v="1">\u203A</button></div>').concat(body, '<div class="bar"><button class="btn p" data-a="rnd">Zuf\xE4llig f\xFCllen</button><button class="btn" data-a="undo" ').concat(hist.length ? "" : "disabled", '>R\xFCckg\xE4ngig</button></div><p class="note">Tippe auf ein Gericht, um es zu \xE4ndern').concat(view == "w" ? ", aufs Schloss, um es zu behalten" : "", '. Halte es gedr\xFCckt und zieh es auf einen anderen Tag, um zu tauschen. Zuf\xE4llig f\xFCllen bevorzugt Favoriten und meidet, was es in den letzten zwei Wochen gab.</p><div class="rules"><button class="lnk" data-a="rules">Regeln bearbeiten</button><b>Regeln</b><br>').concat(ru || (RU.length ? "Plan noch nicht vollst\xE4ndig" : "Noch keine Regeln angelegt"), "</div>");
   }, ing2 = function(x) {
     var _a;
     x = x.trim();
@@ -333,6 +367,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   }, clean2 = function(x) {
     const o = { n: String(x.n || "Ohne Namen"), c: Array.isArray(x.c) ? x.c.map(String) : [], z: String(x.z || "") };
     if (Number.isInteger(x.p) && x.p > 0 && x.p <= 50) o.p = x.p;
+    if (x.fav) o.fav = true;
+    if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(x.lc || "")) o.lc = x.lc;
     if (x.t) o.t = String(x.t);
     if (/^https?:\/\//.test(x.l || "")) o.l = x.l;
     if (/^data:image\//.test(x.img || "")) o.img = x.img;
@@ -427,7 +463,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     dg = null;
   };
-  var scaleIng = scaleIng2, weeks = weeks2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
+  var scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
   const R = [
     { n: "Kr\xE4uterlachs mit Erbsen", c: ["Hauptspeise", "Fisch"], z: "300 g Lachsfilet, 1 Bund Kr\xE4uter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone", p: 2 },
     { n: "Kichererbsen-Curry", c: ["Hauptspeise", "Vegetarisch"], z: "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis", p: 2 },
@@ -469,6 +505,12 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   const OPS = { min: "mindestens", max: "h\xF6chstens", eq: "genau" }, cc = (ids, c) => ids.filter((i) => R[i].c.includes(c)).length, okR = (r, k) => r.op == "min" ? k >= r.n : r.op == "max" ? k <= r.n : k == r.n, rtxt = (r) => "".concat(OPS[r.op], " ").concat(r.n, "\xD7 ").concat(esc(r.c));
   const rsub = () => RU.length ? "Regeln: " + RU.map((r) => "".concat(OPS[r.op], " ").concat(r.n, "\xD7 ").concat(r.c)).join(", ") + " pro Woche" : "Keine Regeln, alles ist erlaubt";
   const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  const HEART = (on) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="'.concat(on ? "#e8572a" : "none", '" stroke="').concat(on ? "#e8572a" : "currentColor", '" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>');
+  const pk2d = (k) => {
+    const [y, m, d] = k.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }, dkey = (d) => d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate();
+  const FAV = "\u2605 Favoriten";
   let Q = "", PQ = "";
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const hit = (r, q) => {
@@ -527,6 +569,14 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     else if (a == "det") {
       det = +v;
       dp = HP;
+    } else if (a == "fav") {
+      const r = R[+v];
+      r.fav = !r.fav;
+      if (!r.fav) delete r.fav;
+      if (cat == FAV && !R.some((x) => x.fav)) cat = "Alle";
+    } else if (a == "cooked") {
+      R[+v].lc = key(today);
+      toast2("Als heute gekocht vermerkt");
     } else if (a == "dp") {
       dp = Math.max(1, Math.min(20, dp + +v));
     } else if (a == "fp") {
@@ -723,7 +773,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
     if (e.target.id == "pq") {
