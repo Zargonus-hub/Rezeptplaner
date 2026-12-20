@@ -54,6 +54,8 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .seg.sm{max-width:420px;margin:0 auto 10px;padding:2px}.seg.sm button{padding:6px 4px;font-size:12px}
 .mv-img .mn{display:none}.mv-txt .mi{padding-top:0;height:20px}.mv-txt .mi img{display:none}.mv-txt .mc span{color:var(--ink);text-shadow:none}.mv-txt .mc.t span{color:#fff}.mv-txt .mn{-webkit-line-clamp:4;height:5em;font-size:10px}
 @media(min-width:600px){.mv-txt .mn{font-size:13px;-webkit-line-clamp:4;height:5em}}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:600px){.wg{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1000px){.wg{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.wc{background:var(--bg);border-radius:16px;overflow:hidden;-webkit-touch-callout:none;user-select:none}.wc.l{box-shadow:inset 0 0 0 2.5px var(--acc)}.wch{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 10px}.wch b{font-size:13px}.wc.t .wch b{color:var(--acc)}.wch .lk{padding:6px}.pk2{cursor:pointer}.wc .mi img{border-radius:0}.wn{font-weight:600;font-size:13px;line-height:1.3;padding:6px 10px 10px;min-height:calc(2.6em + 16px)}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.hbtn{flex:none;padding:9px 14px;font-size:14px;border-radius:12px}
 .sec.ais{color:var(--acc);margin:14px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .f select.sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px inherit;font-family:inherit;background:#fff;color:var(--ink)}
@@ -371,10 +373,17 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     $("sub").textContent = rsub();
     const ws = weeks2();
     let ttl, body;
-    if (view == "w") {
+    if (view == "w" && WV == "grid") {
       const w = ws[0];
       ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear());
-      body = w.map((d, i) => {
+      body = wvSeg() + '<div class="wg">' + w.map((d, i) => {
+        const k = key(d), r = plan[k];
+        return '<div class="wc '.concat(lock[k] ? "l" : "", " ").concat(k == key(today) ? "t" : "", '" data-dk="').concat(k, '"><div class="wch"><b>').concat(WD[i], " ").concat(d.getDate(), '.</b><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), '</button></div><div class="pk2" data-a="pick" data-v="').concat(k, '"><div class="mi">').concat(r != null ? pic(r) : "", '</div><div class="wn">').concat(r != null ? esc(R[r].n) : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', "</div></div></div>");
+      }).join("") + "</div>";
+    } else if (view == "w") {
+      const w = ws[0];
+      ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear());
+      body = wvSeg() + w.map((d, i) => {
         const k = key(d), r = plan[k];
         return '<div class="day" data-dk="'.concat(k, '"><div class="d">').concat(WD[i], "<small>").concat(d.getDate(), '.</small></div><div class="pk" data-a="pick" data-v="').concat(k, '">').concat(r != null ? pic(r, "t") : '<div class="t"></div>', '<div class="n">').concat(r != null ? esc(R[r].n) : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', '</div></div><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), "</button></div>");
       }).join("");
@@ -607,6 +616,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       for (const [k, v] of Object.entries(d.prices || {})) if (typeof v == "number" && v >= 0) PR[k.toLowerCase()] = v;
       TL = d.tl && TLD[d.tl.d] && Number.isInteger(d.tl.n) ? { d: d.tl.d, n: Math.max(5, Math.min(240, d.tl.n)) } : { d: "off", n: 30 };
       MV = MVS[d.mv] ? d.mv : "both";
+      WV = d.wv == "grid" ? "grid" : "list";
       HP = Number.isInteger(d.hh) && d.hh > 0 && d.hh <= 20 ? d.hh : 2;
       setM();
     }
@@ -614,7 +624,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     draw2();
     sheet2();
   }, stateObj2 = function() {
-    return { app: "rezeptplaner", v: 1, recipes: R, categories: CATS, rules: RU, plan, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS, aisleList: AL, mv: MV };
+    return { app: "rezeptplaner", v: 1, recipes: R, categories: CATS, rules: RU, plan, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS, aisleList: AL, mv: MV, wv: WV };
   }, openDB2 = function() {
     return new Promise((res, rej) => {
       try {
@@ -740,6 +750,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   }, mon = (d) => add(d, -((d.getDay() + 6) % 7)), wk = (s) => [0, 1, 2, 3, 4, 5, 6].map((i) => add(s, i));
   const snap = () => JSON.stringify({ p: plan, l: lock });
   let MV = "both", WV = "list";
+  const wvSeg = () => '<div class="seg sm"><button class="'.concat(WV != "grid" ? "on" : "", '" data-a="wv" data-v="list">Liste</button><button class="').concat(WV == "grid" ? "on" : "", '" data-a="wv" data-v="grid">Raster</button></div>');
   const MVS = { both: "Bild & Text", img: "Nur Bild", txt: "Nur Text" };
   let RU = [{ op: "min", n: 1, c: "Fisch" }, { op: "min", n: 2, c: "Vegetarisch" }], RN = { op: "min", n: 1, c: "Vegetarisch" }, rs = false;
   const OPS = { min: "mindestens", max: "h\xF6chstens", eq: "genau" }, cc = (ids, c) => ids.filter((i) => R[i].c.includes(c)).length, okR = (r, k) => r.op == "min" ? k >= r.n : r.op == "max" ? k <= r.n : k == r.n, rtxt = (r) => "".concat(OPS[r.op], " ").concat(r.n, "\xD7 ").concat(esc(r.c));
@@ -969,7 +980,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       HP = Math.max(1, Math.min(20, HP + +v));
     } else if (a == "back") det = null;
     else if (a == "view") view = v;
-    else if (a == "mv") {
+    else if (a == "wv") {
+      WV = v == "grid" ? "grid" : "list";
+    } else if (a == "mv") {
       MV = MVS[v] ? v : "both";
     } else if (a == "nav") {
       cur = view == "w" ? add(cur, 7 * +v) : new Date(cur.getFullYear(), cur.getMonth() + +v, 1);
@@ -1238,7 +1251,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "share", "oimp", "mv", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "share", "oimp", "mv", "wv", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
     if (e.target.id == "gnew") {
