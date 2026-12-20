@@ -2,7 +2,7 @@
 <meta name="claude:search" content="Bedienbares Mockup einer Rezeptplaner-App in hellem, schlichtem Design mit Fotos echter Gerichte. Man blättert durch Rezepte, öffnet Details und plant Wochen oder Monate im Kalender mit Zufallsbefüllung, Sperren von Tagen, Rückgängig und selbst angelegten Regeln wie mindestens einmal Fisch pro Woche. Gerichte lassen sich per Ziehen zwischen Tagen tauschen, die Einkaufsliste entsteht aus dem Wochenplan, mit Preisen, Summe, eigenen Einträgen und Sortieren per Ziehen, und alles wird im Browser gespeichert, mit Export und Import als Datei. Über Neues Rezept legt man eigene Rezepte mit Fotos, Zutaten, Zubereitung, Link und Kategorien an. Unten wechselt eine Tab-Leiste mit Icons zwischen Rezepten, Planer und Einkauf.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f3ef;--card:#fff;--ink:#1d1d1b;--mut:#8a877f;--line:#e8e6e0;--acc:#e8572a;--ok:#2f8a4c;--bad:#c9372c}
+:root{color-scheme:light;--bg:#f4f3ef;--card:#fff;--ink:#1d1d1b;--mut:#8a877f;--line:#e8e6e0;--acc:#9b2457;--ok:#2f8a4c;--bad:#c9372c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;justify-content:center;padding:20px 10px}
 #ph{width:390px;max-width:100%;background:var(--card);border-radius:34px;box-shadow:0 20px 60px #0000001a;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 40px);height:calc(100dvh - 40px);min-height:560px;max-height:900px}
@@ -13,11 +13,11 @@ img.ph{display:block;width:100%;object-fit:cover;background:var(--bg)}
 nav{display:flex;flex:none;border-bottom:1px solid var(--line);padding:8px 6px 6px;background:var(--card)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:0;background:none;font:600 12px inherit;font-family:inherit;color:var(--mut);cursor:pointer;border-radius:14px}
 nav button svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button.on{color:var(--acc)}nav button.on svg{fill:#fdeee8}
+nav button.on{color:var(--acc)}nav button.on svg{fill:#f8e7ef}
 nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font:600 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rc{cursor:pointer;position:relative}.fv{position:absolute;top:8px;right:8px;z-index:1;width:34px;height:34px;border-radius:50%;border:0;background:#ffffffd9;color:#6b6860;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.fv svg{width:18px;height:18px}
-.lcr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 6px;font-size:13px;color:var(--mut)}.fvb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px 6px 9px;font:600 13px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.fvb.on{border-color:#f6c9b8;background:#fdeee8}.lnkb{border:0;background:none;color:var(--acc);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:4px 0}.rc img{border-radius:18px;aspect-ratio:5/4}.rc b{display:block;font-size:14px;margin-top:6px}.rc small{color:var(--mut);font-size:12px}
+.lcr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 6px;font-size:13px;color:var(--mut)}.fvb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px 6px 9px;font:600 13px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.fvb.on{border-color:#ebc2d5;background:#f8e7ef}.lnkb{border:0;background:none;color:var(--acc);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:4px 0}.rc img{border-radius:18px;aspect-ratio:5/4}.rc b{display:block;font-size:14px;margin-top:6px}.rc small{color:var(--mut);font-size:12px}
 .hero img{border-radius:22px;aspect-ratio:10/7}.steps img{border-radius:14px;aspect-ratio:10/7}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tag{font-size:12px;background:var(--bg);border-radius:99px;padding:3px 10px}
 .cr{font-size:11px;color:var(--mut);margin:6px 2px 0}.cr a{color:inherit}
 .btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink);flex:1}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -25,7 +25,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:10px}.seg button{flex:1;border:0;background:none;padding:8px;border-radius:10px;font:600 13px inherit;font-family:inherit;cursor:pointer;color:var(--mut)}.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0001}
 .nv{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.nv button{border:1px solid var(--line);background:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px}.nv b{font-size:15px}
 .day{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.day .t{width:54px;height:54px;border-radius:14px;flex:none;background:var(--bg)}.day .d{width:30px;font-weight:700;font-size:13px}.day .d small{display:block;color:var(--mut);font-weight:400}.day .n{flex:1;font-weight:600;font-size:14px}
-.lk{border:0;background:none;cursor:pointer;padding:8px;border-radius:10px}.lk svg{width:20px;height:20px;display:block}.lk.on{background:#fdeee8}
+.lk{border:0;background:none;cursor:pointer;padding:8px;border-radius:10px}.lk svg{width:20px;height:20px;display:block}.lk.on{background:#f8e7ef}
 .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mh{text-align:center;font-size:11px;color:var(--mut)}.mc{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--bg)}.mc img{height:100%}.mc span{position:absolute;top:2px;left:4px;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000a}.mc.o{opacity:.3}.mc.l{outline:2.5px solid var(--acc);outline-offset:-2.5px}.mc.t span{background:var(--acc);border-radius:4px;padding:0 3px;text-shadow:none}
 .rules{margin-top:12px;font-size:12px;background:var(--bg);border-radius:12px;padding:10px 12px;line-height:1.7}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none}
@@ -61,7 +61,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .rules button.lnk{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;padding:0;cursor:pointer;float:right}
 .f .add{display:flex;margin:0}
 [data-dk] img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}.day[data-dk],.mc{-webkit-touch-callout:none;user-select:none}
-.dt{background:#fdeee8!important;border-radius:14px;box-shadow:inset 0 0 0 2px var(--acc)}.mc.dt{outline:2.5px solid var(--acc);outline-offset:-2.5px}.dsrc{opacity:.35}
+.dt{background:#f8e7ef!important;border-radius:14px;box-shadow:inset 0 0 0 2px var(--acc)}.mc.dt{outline:2.5px solid var(--acc);outline-offset:-2.5px}.dsrc{opacity:.35}
 #gh{position:fixed;z-index:20;pointer-events:none;width:64px;height:64px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0004;transform:translate(-50%,-60%) rotate(-4deg);display:none}#gh img{width:100%;height:100%;object-fit:cover}
 .sl{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}.sl .bx{width:24px;height:24px;border-radius:8px;border:2px solid #cfccc4;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}.sl.on .bx{background:var(--ok);border-color:var(--ok)}
 .sl .n{flex:1;font-weight:600;font-size:15px}.sl .n small{display:block;font-weight:400;color:var(--mut);font-size:12px}.sl .q{font-weight:700;font-size:14px;white-space:nowrap}.sl.on .n,.sl.on .q{text-decoration:line-through;color:var(--mut)}
@@ -571,7 +571,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const IMG = typeof IMGS != "undefined" ? IMGS : null, ipath = (i) => IMG ? IMG[i] : "img/".concat(i, ".jpg");
   const src = (i) => R[i].img || (R[i].b != null ? ipath(R[i].b) : ""), pic = (i, c = "", pos = "") => '<img class="ph '.concat(c, '" src="').concat(src(i), '" alt="').concat(esc(R[i].n), '" loading="lazy"').concat(pos ? ' style="object-position:'.concat(pos, '"') : "", ">");
-  const LOCK = (on) => '<svg viewBox="0 0 24 24" fill="none" stroke="'.concat(on ? "#e8572a" : "#b0ada5", '" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2" ').concat(on ? 'fill="#e8572a"' : "", '/><path d="M8 11V7a4 4 0 0 1 8 0').concat(on ? "v4" : "", '"/></svg>');
+  const LOCK = (on) => '<svg viewBox="0 0 24 24" fill="none" stroke="'.concat(on ? "#9b2457" : "#b0ada5", '" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2" ').concat(on ? 'fill="#9b2457"' : "", '/><path d="M8 11V7a4 4 0 0 1 8 0').concat(on ? "v4" : "", '"/></svg>');
   const CATS = ["Hauptspeise", "Vegetarisch", "Fisch", "Dessert"];
   let M = [];
   const setM = () => M = R.map((r, i) => i).filter((i) => R[i].c.includes("Hauptspeise"));
@@ -600,7 +600,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return a.length ? "Regeln: " + a.join(", ") : "Keine Regeln, alles ist erlaubt";
   };
   const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-  const HEART = (on) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="'.concat(on ? "#e8572a" : "none", '" stroke="').concat(on ? "#e8572a" : "currentColor", '" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>');
+  const HEART = (on) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="'.concat(on ? "#9b2457" : "none", '" stroke="').concat(on ? "#9b2457" : "currentColor", '" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>');
   const pk2d = (k) => {
     const [y, m, d] = k.split("-").map(Number);
     return new Date(y, m - 1, d);
