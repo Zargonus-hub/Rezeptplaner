@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Rezeptplaner Mockup</title>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Rezeptplaner</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Rezeptplaner"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Bedienbares Mockup einer Rezeptplaner-App in hellem, schlichtem Design mit Fotos echter Gerichte. Man blättert durch Rezepte, öffnet Details und plant Wochen oder Monate im Kalender mit Zufallsbefüllung, Sperren von Tagen, Rückgängig und selbst angelegten Regeln wie mindestens einmal Fisch pro Woche. Gerichte lassen sich per Ziehen zwischen Tagen tauschen, die Einkaufsliste entsteht aus dem Wochenplan, mit Preisen, Summe, eigenen Einträgen und Sortieren per Ziehen, und alles wird im Browser gespeichert, mit Export und Import als Datei. Über Neues Rezept legt man eigene Rezepte mit Fotos, Zutaten, Zubereitung, Link und Kategorien an. Unten wechselt eine Tab-Leiste mit Icons zwischen Rezepten, Planer und Einkauf.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -272,7 +272,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return '<div class="stat"><div><b>'.concat(R.length, "</b><small>Rezepte</small></div><div><b>").concat(np, "</b><small>geplante Tage</small></div><div><b>").concat(RU.length, '</b><small>Regeln</small></div></div>\n<div class="dcard"><h3>Auf diesem Ger\xE4t</h3><p>').concat(dbOk ? "Alles wird automatisch im Browser gespeichert".concat(last ? ", zuletzt um " + last.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr" : "", ". Bilder sind mit drin.") : "Dieser Browser erlaubt hier kein dauerhaftes Speichern. Nutze Export, um deine Daten zu sichern.", '</p></div>\n<div class="dcard"><h3>Kategorien</h3><p>Beim L\xF6schen verschwindet die Kategorie aus allen Rezepten und Regeln. Die Rezepte selbst bleiben erhalten.</p>').concat(CATS.map((c) => {
       const k = R.filter((r) => r.c.includes(c)).length;
       return '<div class="rl" style="background:#fff"><span>'.concat(esc(c), '<small style="display:block;font-weight:400;color:var(--mut);font-size:12px">').concat(k, " ").concat(k == 1 ? "Rezept" : "Rezepte").concat(c == "Hauptspeise" ? " \xB7 wird vom Planer gebraucht" : "", "</small></span>").concat(c == "Hauptspeise" ? "" : '<button data-a="cdel" data-v="'.concat(esc(c), '" aria-label="').concat(esc(c), ' l\xF6schen">\xD7</button>'), "</div>");
-    }).join(""), '</div>\n<div class="dcard"><h3>Export</h3><p>Speichert alle Rezepte mit Bildern, Kategorien, Regeln, Plan und Einkaufsliste in einer Datei. F\xFCr Backups und den Umzug auf ein anderes Ger\xE4t.</p><div class="bar"><button class="btn p" data-a="exp">Backup exportieren</button></div></div>\n<div class="dcard"><h3>Import</h3><p>L\xE4dt eine Backup-Datei. Danach ersetzt sie die Daten auf diesem Ger\xE4t.</p><div class="bar"><label class="btn fb">Backup-Datei w\xE4hlen<input type="file" id="imp" accept=".json,application/json"></label></div></div>\n<div class="dcard"><h3>Zur\xFCcksetzen</h3><p>L\xF6scht alles auf diesem Ger\xE4t und l\xE4dt die Beispielrezepte neu.</p><div class="bar"><button class="btn" data-a="reset">Auf Beispiele zur\xFCcksetzen</button></div></div>');
+    }).join(""), '</div>\n<div class="dcard"><h3>Export</h3><p>Speichert alle Rezepte mit Bildern, Kategorien, Regeln, Plan und Einkaufsliste in einer Datei. F\xFCr Backups und den Umzug auf ein anderes Ger\xE4t.</p><div class="bar"><button class="btn p" data-a="exp">Backup exportieren</button></div></div>\n<div class="dcard"><h3>Import</h3><p>L\xE4dt eine Backup-Datei. Danach ersetzt sie die Daten auf diesem Ger\xE4t.</p><div class="bar"><label class="btn fb">Backup-Datei w\xE4hlen<input type="file" id="imp" accept=".json,application/json"></label></div></div>\n<div class="dcard"><h3>Als App installieren</h3><p>').concat(standalone() ? "L\xE4uft als installierte App und funktioniert auch ohne Internet." : "Einmal installiert, startet der Rezeptplaner wie eine App und funktioniert auch ohne Internet. iPad/iPhone: in Safari auf \u201ETeilen\u201C und dann \u201EZum Home-Bildschirm\u201C. Android: im Chrome-Men\xFC \u201EApp installieren\u201C.", "</p>").concat(instEv && !standalone() ? '<div class="bar"><button class="btn p" data-a="inst">Jetzt installieren</button></div>' : "", '</div>\n<div class="dcard"><h3>Zur\xFCcksetzen</h3><p>L\xF6scht alles auf diesem Ger\xE4t und l\xE4dt die Beispielrezepte neu.</p><div class="bar"><button class="btn" data-a="reset">Auf Beispiele zur\xFCcksetzen</button></div></div>');
   }, csheet2 = function() {
     $("sb").innerHTML = "<h3>".concat(esc(conf.t), '</h3><p style="margin:4px 0 14px;color:var(--mut);font-size:14px">').concat(esc(conf.m), '</p><div class="bar"><button class="btn" data-a="close">Abbrechen</button><button class="btn p" data-a="cok">').concat(esc(conf.ok), "</button></div>");
     $("sh").classList.add("on");
@@ -458,7 +458,13 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   };
   const PR0 = { "lachsfilet": 7.99, "kr\xE4uter": 1.29, "erbsen": 1.49, "kartoffeln": 2.49, "zitrone": 0.59, "kichererbsen": 0.99, "kokosmilch": 1.79, "spinat": 1.99, "reis": 1.69, "spaghetti": 1.29, "rinderhack": 4.99, "tomaten": 1.99, "parmesan": 3.49, "risottoreis": 2.29, "champignons": 1.99, "thymian": 1.29, "kalbsschnitzel": 9.99, "paniermehl": 0.99, "ei": 2.49, "seelachs": 3.99, "dill": 0.99, "gurke": 0.79, "lasagneplatten": 1.49, "zucchini": 1.29, "b\xE9chamel": 1.49, "k\xE4se": 2.29, "h\xE4hnchen": 5.99, "paprika": 1.99, "sojaso\xDFe": 2.19, "m\xFCrbeteig": 1.69, "eier": 2.49, "sahne": 0.99, "mascarpone": 2.49, "l\xF6ffelbiskuit": 1.59, "espresso": 4.99, "kakao": 2.49 };
   const HD = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
-  let last = null, dbOk = true, conf = null;
+  let last = null, dbOk = true, conf = null, instEv = null;
+  const standalone = () => window.navigator.standalone === true || window.matchMedia && matchMedia("(display-mode: standalone)").matches;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    instEv = e;
+    if (tab == "d") draw2();
+  });
   let pk = null, pc = "Alle";
   document.body.addEventListener("click", (e) => {
     if (e.target.closest("a") || Date.now() - noClick < 400) return;
@@ -578,6 +584,15 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       return;
     } else if (a == "exp") {
       exportData();
+      return;
+    } else if (a == "inst") {
+      if (instEv) {
+        instEv.prompt();
+        instEv.userChoice.then(() => {
+          instEv = null;
+          draw2();
+        });
+      }
       return;
     } else if (a == "reset") {
       conf = { t: "Alles zur\xFCcksetzen?", m: "Deine eigenen Rezepte, Regeln, der Plan und die Einkaufsliste auf diesem Ger\xE4t werden gel\xF6scht. Exportiere vorher ein Backup, wenn du sie behalten willst.", ok: "Zur\xFCcksetzen", go: () => {
@@ -861,6 +876,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   seed2();
   hist = [];
   draw2();
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {
+  }));
   openDB2().then(async (db) => {
     idb = db;
     const d = await new Promise((res) => {
