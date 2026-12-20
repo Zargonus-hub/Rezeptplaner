@@ -41,6 +41,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .nc{display:flex;gap:6px;margin-top:8px}.nc input{flex:1}.nc .btn{flex:none;padding:10px 14px}
 .err{color:var(--bad);font-size:13px;margin:10px 0 0}
 .lt{white-space:pre-line;margin:0}
+.srch input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 36px;font:16px inherit;font-family:inherit;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a877f' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat 11px center/18px;-webkit-appearance:none;appearance:none}.srch input:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}.srch{margin:4px 0 0}#sb .srch{margin:4px 0 6px}
 .zh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.zh h3{margin:0}.zh .stp button{width:34px;height:34px}.zh .stp b{min-width:46px;font-size:14px}
 .zl{margin:0 0 4px;padding-left:20px}.zl li{margin:2px 0}
 .hh{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:14px;color:var(--mut)}.hh .stp button{width:34px;height:34px}
@@ -175,6 +176,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       rd.onerror = () => res("");
       rd.readAsDataURL(file);
     });
+  }, rgrid2 = function() {
+    const L = R.map((r, i) => i).filter((i) => (cat == "Alle" || R[i].c.includes(cat)) && hit(R[i], Q));
+    return L.length ? '<div class="grid">'.concat(L.map((i) => '<div class="rc" data-a="det" data-v="'.concat(i, '">').concat(pic(i), "<b>").concat(esc(R[i].n), "</b><small>").concat(esc(R[i].c.join(" \xB7 ")), "</small></div>")).join(""), "</div>") : '<p class="note">Kein Rezept gefunden'.concat(Q ? " f\xFCr \u201E".concat(esc(Q), "\u201C") : "", ".</p>");
   }, recipes2 = function() {
     if (F) return form2();
     if (det != null) {
@@ -187,8 +191,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     $("h").textContent = "Rezepte";
     $("sub").textContent = R.length + " Rezepte gespeichert";
     const cs = ["Alle", ...CATS];
-    const L = R.map((r, i) => i).filter((i) => cat == "Alle" || R[i].c.includes(cat));
-    return '<div class="chips">'.concat(cs.map((c) => '<button class="chip '.concat(c == cat ? "on" : "", '" data-a="cat" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div class="grid">').concat(L.map((i) => '<div class="rc" data-a="det" data-v="'.concat(i, '">').concat(pic(i), "<b>").concat(esc(R[i].n), "</b><small>").concat(esc(R[i].c.join(" \xB7 ")), "</small></div>")).join(""), '</div><div class="bar"><button class="btn p" data-a="new">Neues Rezept</button></div><p class="note">Beispielfotos von Wikimedia Commons, Urheber in der Rezeptansicht.</p>');
+    return '<div class="srch"><input type="search" id="rq" value="'.concat(esc(Q), '" placeholder="Suchen nach Name, Zutat, Kategorie \u2026" aria-label="Rezepte suchen" autocomplete="off"></div><div class="chips">').concat(cs.map((c) => '<button class="chip '.concat(c == cat ? "on" : "", '" data-a="cat" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="rg">').concat(rgrid2(), '</div><div class="bar"><button class="btn p" data-a="new">Neues Rezept</button></div><p class="note">Beispielfotos von Wikimedia Commons, Urheber in der Rezeptansicht.</p>');
   }, planner2 = function() {
     $("h").textContent = "Planer";
     $("sub").textContent = rsub();
@@ -289,6 +292,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (!CATS.includes(RN.c)) RN.c = CATS[0];
     $("sb").innerHTML = '<h3>Regeln pro Woche</h3><p style="margin:0 0 12px;color:var(--mut);font-size:13px">Zuf\xE4llig f\xFCllen h\xE4lt sich an diese Regeln. Gesperrte Tage bleiben unver\xE4ndert.</p>\n'.concat(RU.length ? RU.map((r, k) => '<div class="rl"><span>'.concat(rtxt(r), ' <b>pro Woche</b></span><button data-a="rdel" data-v="').concat(k, '" aria-label="Regel l\xF6schen">\xD7</button></div>')).join("") : '<p class="note" style="margin:0 0 10px">Noch keine Regeln.</p>', '\n<h3 style="margin:16px 0 0;font-size:15px">Neue Regel</h3><div class="rf"><select id="rop" aria-label="Art">').concat(Object.entries(OPS).map(([k, v]) => '<option value="'.concat(k, '" ').concat(RN.op == k ? "selected" : "", ">").concat(v[0].toUpperCase() + v.slice(1), "</option>")).join(""), '</select><div class="stp"><button data-a="rn" data-v="-1" aria-label="weniger">\u2212</button><b>').concat(RN.n, '\xD7</b><button data-a="rn" data-v="1" aria-label="mehr">+</button></div><select id="rcat" class="c2" aria-label="Kategorie">').concat(CATS.map((c) => "<option ".concat(RN.c == c ? "selected" : "", ">").concat(esc(c), "</option>")).join(""), '</select></div>\n<div class="bar" style="margin-top:0"><button class="btn p" data-a="radd">Regel hinzuf\xFCgen</button></div><div class="bar"><button class="btn" data-a="close">Fertig</button></div>');
     $("sh").classList.add("on");
+  }, plist2 = function() {
+    const cur_ = plan[pk], L = R.map((r, i) => i).filter((i) => (pc == "Alle" || R[i].c.includes(pc)) && hit(R[i], PQ));
+    return L.length ? L.map((i) => '<div class="pr '.concat(i == cur_ ? "on" : "", '" data-a="set" data-v="').concat(i, '">').concat(pic(i), '<div class="n">').concat(esc(R[i].n), "<small>").concat(esc(R[i].c.join(" \xB7 ")), "</small></div>").concat(i == cur_ ? '<b style="color:var(--acc)">\u2713</b>' : "", "</div>")).join("") : '<p class="note">Nichts gefunden.</p>';
   }, sheet2 = function() {
     const sh = $("sh");
     if (conf) return csheet2();
@@ -298,8 +304,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       sh.classList.remove("on");
       return;
     }
-    const [y, mo, dd] = pk.split("-").map(Number), d = new Date(y, mo - 1, dd), cur_ = plan[pk], L = R.map((r, i) => i).filter((i) => pc == "Alle" || R[i].c.includes(pc));
-    $("sb").innerHTML = "<h3>".concat(WD[(d.getDay() + 6) % 7], ", ").concat(dd, ". ").concat(MN[mo - 1], '</h3><p style="margin:0 0 8px;color:var(--mut);font-size:13px">').concat(cur_ != null ? "Aktuell: " + esc(R[cur_].n) : "Noch kein Gericht", '</p><div class="chips">').concat(["Alle", ...CATS].map((c) => '<button class="chip '.concat(c == pc ? "on" : "", '" data-a="pc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), "</div>").concat(L.map((i) => '<div class="pr '.concat(i == cur_ ? "on" : "", '" data-a="set" data-v="').concat(i, '">').concat(pic(i), '<div class="n">').concat(esc(R[i].n), "<small>").concat(esc(R[i].c.join(" \xB7 ")), "</small></div>").concat(i == cur_ ? '<b style="color:var(--acc)">\u2713</b>' : "", "</div>")).join(""), '<div class="bar">').concat(cur_ != null ? '<button class="btn '.concat(lock[pk] ? "p" : "", '" data-a="slock">').concat(lock[pk] ? "Gesperrt" : "Sperren", '</button><button class="btn" data-a="clr">Leeren</button>') : "", '<button class="btn" data-a="close">Fertig</button></div>');
+    const [y, mo, dd] = pk.split("-").map(Number), d = new Date(y, mo - 1, dd), cur_ = plan[pk], L = R.map((r, i) => i).filter((i) => (pc == "Alle" || R[i].c.includes(pc)) && hit(R[i], PQ));
+    $("sb").innerHTML = "<h3>".concat(WD[(d.getDay() + 6) % 7], ", ").concat(dd, ". ").concat(MN[mo - 1], '</h3><p style="margin:0 0 8px;color:var(--mut);font-size:13px">').concat(cur_ != null ? "Aktuell: " + esc(R[cur_].n) : "Noch kein Gericht", '</p><div class="srch"><input type="search" id="pq" value="').concat(esc(PQ), '" placeholder="Gericht suchen \u2026" aria-label="Gericht suchen" autocomplete="off"></div><div class="chips">').concat(["Alle", ...CATS].map((c) => '<button class="chip '.concat(c == pc ? "on" : "", '" data-a="pc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="pl">').concat(plist2(), '</div><div class="bar">').concat(cur_ != null ? '<button class="btn '.concat(lock[pk] ? "p" : "", '" data-a="slock">').concat(lock[pk] ? "Gesperrt" : "Sperren", '</button><button class="btn" data-a="clr">Leeren</button>') : "", '<button class="btn" data-a="close">Fertig</button></div>');
     sh.classList.add("on");
   }, draw2 = function() {
     $("m").innerHTML = tab == "r" ? recipes2() : tab == "p" ? planner2() : tab == "s" ? shop2() : data2();
@@ -421,7 +427,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     dg = null;
   };
-  var scaleIng = scaleIng2, weeks = weeks2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, recipes = recipes2, planner = planner2, ing = ing2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
+  var scaleIng = scaleIng2, weeks = weeks2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
   const R = [
     { n: "Kr\xE4uterlachs mit Erbsen", c: ["Hauptspeise", "Fisch"], z: "300 g Lachsfilet, 1 Bund Kr\xE4uter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone", p: 2 },
     { n: "Kichererbsen-Curry", c: ["Hauptspeise", "Vegetarisch"], z: "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis", p: 2 },
@@ -463,6 +469,13 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   const OPS = { min: "mindestens", max: "h\xF6chstens", eq: "genau" }, cc = (ids, c) => ids.filter((i) => R[i].c.includes(c)).length, okR = (r, k) => r.op == "min" ? k >= r.n : r.op == "max" ? k <= r.n : k == r.n, rtxt = (r) => "".concat(OPS[r.op], " ").concat(r.n, "\xD7 ").concat(esc(r.c));
   const rsub = () => RU.length ? "Regeln: " + RU.map((r) => "".concat(OPS[r.op], " ").concat(r.n, "\xD7 ").concat(r.c)).join(", ") + " pro Woche" : "Keine Regeln, alles ist erlaubt";
   const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  let Q = "", PQ = "";
+  const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const hit = (r, q) => {
+    if (!q) return true;
+    const h = norm([r.n, r.z, r.c.join(" "), r.t || ""].join(" "));
+    return norm(q).split(/\s+/).filter(Boolean).every((w) => h.includes(w));
+  };
   const fq = (q, u) => q == null ? "" : u == "g" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " kg" : u == "ml" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " l" : (+q.toFixed(2) + "").replace(".", ",") + (u ? " " + u : "");
   let SH = { chk: {}, own: {}, ord: {} }, SI = "", SP = "", PR = {}, pe = null;
   const eur = (v) => v.toLocaleString("de-DE", { style: "currency", currency: "EUR" }), pp = (t) => {
@@ -489,6 +502,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (a == "pick") {
       pk = v;
       pc = "Alle";
+      PQ = "";
     } else if (a == "pc") pc = v;
     else if (a == "set") {
       hist.push(snap());
@@ -711,11 +725,22 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     sheet2();
     if (!["pick", "pc", "set", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
+  $("sb").addEventListener("input", (e) => {
+    if (e.target.id == "pq") {
+      PQ = e.target.value;
+      $("pl").innerHTML = plist2();
+    }
+  });
   $("sb").addEventListener("change", (e) => {
     if (e.target.id == "rop") RN.op = e.target.value;
     if (e.target.id == "rcat") RN.c = e.target.value;
   });
   $("m").addEventListener("input", (e) => {
+    if (e.target.id == "rq") {
+      Q = e.target.value;
+      $("rg").innerHTML = rgrid2();
+      return;
+    }
     const k = e.target.dataset.k;
     if (F && k) F[k] = e.target.value;
     if (e.target.id == "sin") SI = e.target.value;
