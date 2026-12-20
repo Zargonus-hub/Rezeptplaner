@@ -51,6 +51,9 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .sss{padding-left:22px;margin:0}.sss li{margin:0 0 14px}.sss li::marker{font-weight:700;color:var(--acc)}.sss p{margin:0 0 8px;white-space:pre-line}.sss img{border-radius:14px;aspect-ratio:10/7;max-width:520px}
 .grb{background:var(--bg);border-radius:12px;padding:8px 12px;margin:0 0 8px}.grb ol{margin:4px 0 2px;padding-left:20px;font-size:14px;color:#4a4843}.grb li{margin:2px 0}.gri{font-weight:700;font-size:13px;color:var(--acc);margin:10px 0 2px}.grf{color:var(--acc);font-weight:700;font-size:14px;margin:0 0 6px}.ssr{margin-top:8px}
 .hbk{border:0;background:none;color:var(--acc);font-family:inherit;font-weight:600;font-size:16px;padding:4px 12px 6px 0;margin-top:-4px;cursor:pointer;display:block}
+.seg.sm{max-width:420px;margin:0 auto 10px;padding:2px}.seg.sm button{padding:6px 4px;font-size:12px}
+.mv-img .mn{display:none}.mv-txt .mi{padding-top:0;height:20px}.mv-txt .mi img{display:none}.mv-txt .mc span{color:var(--ink);text-shadow:none}.mv-txt .mc.t span{color:#fff}.mv-txt .mn{-webkit-line-clamp:4;height:5em;font-size:10px}
+@media(min-width:600px){.mv-txt .mn{font-size:13px;-webkit-line-clamp:4;height:5em}}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.hbtn{flex:none;padding:9px 14px;font-size:14px;border-radius:12px}
 .sec.ais{color:var(--acc);margin:14px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .f select.sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px inherit;font-family:inherit;background:#fff;color:var(--ink)}
@@ -377,7 +380,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       }).join("");
     } else {
       ttl = MN[cur.getMonth()] + " " + cur.getFullYear();
-      body = '<div class="mg">' + WD.map((x) => '<div class="mh">'.concat(x, "</div>")).join("") + ws.flat().map((d) => {
+      body = '<div class="seg sm">'.concat(Object.entries(MVS).map(([k, v]) => '<button class="'.concat(MV == k ? "on" : "", '" data-a="mv" data-v="').concat(k, '">').concat(v, "</button>")).join(""), "</div>") + '<div class="mg mv-' + MV + '">' + WD.map((x) => '<div class="mh">'.concat(x, "</div>")).join("") + ws.flat().map((d) => {
         const k = key(d), r = plan[k];
         return '<div data-dk="'.concat(k, '" class="mc ').concat(d.getMonth() != cur.getMonth() ? "o" : "", " ").concat(lock[k] ? "l" : "", " ").concat(k == key(today) ? "t" : "", '" data-a="pick" data-v="').concat(k, '"><div class="mi">').concat(r != null ? pic(r) : "", "<span>").concat(d.getDate(), '</span></div><em class="mn">').concat(r != null ? esc(R[r].n) : "", "</em></div>");
       }).join("") + "</div>";
@@ -603,6 +606,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       PR = d.prices ? {} : __spreadValues({}, PR0);
       for (const [k, v] of Object.entries(d.prices || {})) if (typeof v == "number" && v >= 0) PR[k.toLowerCase()] = v;
       TL = d.tl && TLD[d.tl.d] && Number.isInteger(d.tl.n) ? { d: d.tl.d, n: Math.max(5, Math.min(240, d.tl.n)) } : { d: "off", n: 30 };
+      MV = MVS[d.mv] ? d.mv : "both";
       HP = Number.isInteger(d.hh) && d.hh > 0 && d.hh <= 20 ? d.hh : 2;
       setM();
     }
@@ -610,7 +614,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     draw2();
     sheet2();
   }, stateObj2 = function() {
-    return { app: "rezeptplaner", v: 1, recipes: R, categories: CATS, rules: RU, plan, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS, aisleList: AL };
+    return { app: "rezeptplaner", v: 1, recipes: R, categories: CATS, rules: RU, plan, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS, aisleList: AL, mv: MV };
   }, openDB2 = function() {
     return new Promise((res, rej) => {
       try {
@@ -735,6 +739,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return x;
   }, mon = (d) => add(d, -((d.getDay() + 6) % 7)), wk = (s) => [0, 1, 2, 3, 4, 5, 6].map((i) => add(s, i));
   const snap = () => JSON.stringify({ p: plan, l: lock });
+  let MV = "both", WV = "list";
+  const MVS = { both: "Bild & Text", img: "Nur Bild", txt: "Nur Text" };
   let RU = [{ op: "min", n: 1, c: "Fisch" }, { op: "min", n: 2, c: "Vegetarisch" }], RN = { op: "min", n: 1, c: "Vegetarisch" }, rs = false;
   const OPS = { min: "mindestens", max: "h\xF6chstens", eq: "genau" }, cc = (ids, c) => ids.filter((i) => R[i].c.includes(c)).length, okR = (r, k) => r.op == "min" ? k >= r.n : r.op == "max" ? k <= r.n : k == r.n, rtxt = (r) => "".concat(OPS[r.op], " ").concat(r.n, "\xD7 ").concat(esc(r.c));
   const rsub = () => {
@@ -963,7 +969,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       HP = Math.max(1, Math.min(20, HP + +v));
     } else if (a == "back") det = null;
     else if (a == "view") view = v;
-    else if (a == "nav") {
+    else if (a == "mv") {
+      MV = MVS[v] ? v : "both";
+    } else if (a == "nav") {
       cur = view == "w" ? add(cur, 7 * +v) : new Date(cur.getFullYear(), cur.getMonth() + +v, 1);
     } else if (a == "lock") {
       if (plan[v] == null) return;
@@ -1230,7 +1238,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "share", "oimp", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "share", "oimp", "mv", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
     if (e.target.id == "gnew") {
