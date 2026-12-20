@@ -1,0 +1,124 @@
+{
+ "app": "rezeptplaner",
+ "type": "catalog",
+ "v": 1,
+ "recipes": [
+  {
+   "f": "fischstaebchen-mit-kartoffeln.json",
+   "n": "Fischstäbchen mit Kartoffeln",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "300 g Seelachs, 500 g Kartoffeln, 1 Bund Dill, 1 Gurke, 200 g Tomaten",
+   "p": 2,
+   "tm": 25,
+   "img": "img/fischstaebchen-mit-kartoffeln.jpg"
+  },
+  {
+   "f": "gemuese-lasagne.json",
+   "n": "Gemüse-Lasagne",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "6 Lasagneplatten, 2 Zucchini, 400 g Tomaten, 250 ml Béchamel, 100 g Käse",
+   "p": 2,
+   "tm": 75,
+   "img": "img/gemuese-lasagne.jpg"
+  },
+  {
+   "f": "haehnchen-wok-mit-reis.json",
+   "n": "Hähnchen-Wok mit Reis",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "300 g Hähnchen, 1 Paprika, 1 Zucchini, 3 EL Sojasoße, 150 g Reis",
+   "p": 2,
+   "tm": 25,
+   "img": "img/haehnchen-wok-mit-reis.jpg"
+  },
+  {
+   "f": "kichererbsen-curry.json",
+   "n": "Kichererbsen-Curry",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis",
+   "p": 2,
+   "tm": 30,
+   "img": "img/kichererbsen-curry.jpg"
+  },
+  {
+   "f": "kraeuterlachs-mit-erbsen.json",
+   "n": "Kräuterlachs mit Erbsen",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "300 g Lachsfilet, 1 Bund Kräuter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone",
+   "p": 2,
+   "tm": 30,
+   "img": "img/kraeuterlachs-mit-erbsen.jpg"
+  },
+  {
+   "f": "pilzrisotto.json",
+   "n": "Pilzrisotto",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "200 g Risottoreis, 300 g Champignons, 40 g Parmesan, 1 Bund Thymian",
+   "p": 2,
+   "tm": 40,
+   "img": "img/pilzrisotto.jpg"
+  },
+  {
+   "f": "spaghetti-bolognese.json",
+   "n": "Spaghetti Bolognese",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "250 g Spaghetti, 250 g Rinderhack, 400 g Tomaten, 40 g Parmesan",
+   "p": 2,
+   "tm": 45,
+   "img": "img/spaghetti-bolognese.jpg"
+  },
+  {
+   "f": "spinat-quiche.json",
+   "n": "Spinat-Quiche",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "1 Mürbeteig, 200 g Spinat, 3 Eier, 200 ml Sahne, 100 g Käse",
+   "p": 4,
+   "tm": 60,
+   "img": "img/spinat-quiche.jpg"
+  },
+  {
+   "f": "tiramisu.json",
+   "n": "Tiramisu",
+   "c": [
+    "Dessert",
+    "Vegetarisch"
+   ],
+   "z": "250 g Mascarpone, 100 g Löffelbiskuit, 100 ml Espresso, 1 EL Kakao",
+   "p": 4,
+   "tm": 20,
+   "img": "img/tiramisu.jpg"
+  },
+  {
+   "f": "wiener-schnitzel.json",
+   "n": "Wiener Schnitzel",
+   "c": [
+    "Hauptspeise"
+   ],
+   "z": "2 Kalbsschnitzel, 50 g Paniermehl, 1 Ei, 1 Zitrone",
+   "p": 2,
+   "tm": 35,
+   "img": "img/wiener-schnitzel.jpg"
+  }
+ ]
+}
