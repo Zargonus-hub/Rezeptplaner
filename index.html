@@ -43,6 +43,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .err{color:var(--bad);font-size:13px;margin:10px 0 0}
 .lt{white-space:pre-line;margin:0}
 .gl{padding:6px 8px 6px 12px;margin-bottom:6px}.gl button{margin-left:4px;width:34px;height:34px}.gl button:disabled{opacity:.3}
+.obg{position:absolute;top:8px;left:8px;z-index:1;background:var(--ok);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:3px 8px}.noimg{aspect-ratio:5/4;border-radius:18px;background:var(--bg)}
 .sec.ais{color:var(--acc);margin:14px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .f select.sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px inherit;font-family:inherit;background:#fff;color:var(--ink)}
 #ck{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;background:#fff;display:none;flex-direction:column;padding:18px 22px 22px;overflow:auto;-webkit-overflow-scrolling:touch}#ck.on{display:flex}
@@ -186,7 +187,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     clearTimeout(t._x);
     t._x = setTimeout(() => t.style.display = "none", 2e3);
   }, credit2 = function(i) {
-    const c = R[i].img ? null : CR[R[i].b];
+    const c = R[i].cr || (R[i].img ? null : CR[R[i].b]);
     return c ? '<p class="cr">Foto: '.concat(esc(c.a), " \xB7 ").concat(esc(c.l), ' \xB7 <a href="').concat(esc(c.u), '" target="_blank" rel="noopener">Wikimedia Commons</a></p>') : "";
   }, form2 = function() {
     $("h").textContent = F.edit != null ? "Rezept bearbeiten" : "Neues Rezept";
@@ -253,6 +254,48 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     el.innerHTML = '<div class="ckh"><div><small>Kochmodus \xB7 '.concat(s == 0 ? "Zutaten" : "Schritt " + s + " von " + S.length, "</small><b>").concat(esc(r.n), '</b></div><button class="ckx" data-a="ckx" aria-label="Kochmodus beenden">\xD7</button></div>\n<div class="ckp"><i style="width:').concat(Math.round((s + 1) / n * 100), '%"></i></div>\n<div class="ckb">').concat(s == 0 ? "<h2>Zutaten f\xFCr ".concat(dp, " ").concat(dp == 1 ? "Person" : "Personen", '</h2><ul class="zl">').concat(zl(r).map((x) => "<li>".concat(esc(scaleIng2(x, dp / rp(r))), "</li>")).join(""), "</ul>") : '<p class="cks">'.concat(esc(S[s - 1]), "</p>").concat(img ? '<img class="ph" src="'.concat(img, '" alt="">') : ""), '</div>\n<p class="ckn">').concat(navigator.wakeLock ? "Der Bildschirm bleibt an, solange der Kochmodus offen ist." : "Tipp: Stelle die automatische Sperre des Ger\xE4ts beim Kochen l\xE4nger ein.", '</p>\n<div class="bar ckf"><button class="btn" data-a="cks" data-v="-1" ').concat(s == 0 ? "disabled" : "", ">Zur\xFCck</button>").concat(s < n - 1 ? '<button class="btn p" data-a="cks" data-v="1">'.concat(s == 0 ? "Los geht\u2019s" : "Weiter", "</button>") : '<button class="btn p" data-a="ckdone">Fertig gekocht</button>', "</div>");
     el.classList.add("on");
     document.body.style.overflow = "hidden";
+  }, loadOnline2 = function(force) {
+    if (ON && ON.st == "load") return;
+    if (ON && ON.st == "ok" && !force) return;
+    ON = { st: "load" };
+    fetch("rezepte/index.json", { cache: "no-cache" }).then((r) => {
+      if (!r.ok) throw 0;
+      return r.json();
+    }).then((d) => {
+      if (!d || !Array.isArray(d.recipes)) throw 0;
+      ON = { st: "ok", l: d.recipes };
+      if (tab == "r" && RV == "online") draw2();
+    }).catch(() => {
+      ON = { st: "err" };
+      if (tab == "r" && RV == "online") draw2();
+    });
+  }, ogrid2 = function() {
+    const L = ON.l.filter((it) => hit({ n: it.n, z: it.z || "", c: it.c || [] }, OQ));
+    return L.length ? '<div class="grid">'.concat(L.map((it) => {
+      const k = ON.l.indexOf(it), loc = isLocal(it) >= 0;
+      return '<div class="rc" data-a="odet" data-v="'.concat(k, '">').concat(loc ? '<span class="obg">\u2713 gespeichert</span>' : "").concat(it.img ? '<img class="ph" src="rezepte/'.concat(esc(it.img), '" alt="').concat(esc(it.n), '" loading="lazy">') : '<div class="ph noimg"></div>', "<b>").concat(esc(it.n), "</b><small>").concat(esc((it.c || []).join(" \xB7 "))).concat(it.tm ? " \xB7 " + tmTxt(it.tm) : "", "</small></div>");
+    }).join(""), "</div>") : '<p class="note">Kein Online-Rezept gefunden'.concat(OQ ? " f\xFCr \u201E".concat(esc(OQ), "\u201C") : "", ".</p>");
+  }, online2 = function() {
+    $("h").textContent = "Rezepte";
+    if (od) return oview2();
+    if (!ON || ON.st == "load") {
+      loadOnline2();
+      $("sub").textContent = "Online-Sammlung";
+      return rvSeg() + '<p class="note">Online-Rezepte werden geladen \u2026</p>';
+    }
+    if (ON.st == "err") {
+      $("sub").textContent = "Online-Sammlung";
+      return rvSeg() + '<p class="note">Die Online-Sammlung ist gerade nicht erreichbar. Sie braucht beim ersten \xD6ffnen Internet, danach geht sie auch offline.</p><div class="bar"><button class="btn" data-a="oreload">Erneut versuchen</button></div>';
+    }
+    $("sub").textContent = "Online-Sammlung \xB7 ".concat(ON.l.length, " Rezepte");
+    return "".concat(rvSeg(), '<div class="srch"><input type="search" id="oq" value="').concat(esc(OQ), '" placeholder="Online suchen nach Name, Zutat, Kategorie \u2026" aria-label="Online-Rezepte suchen" autocomplete="off"></div><div id="og" style="margin-top:12px">').concat(ogrid2(), '</div><p class="note">Tippe auf ein Rezept, um es anzusehen und in deine Rezepte auf diesem Ger\xE4t zu \xFCbernehmen. Neue Online-Rezepte kommen \xFCber den Ordner \u201Erezepte\u201C im GitHub-Repo dazu.</p>');
+  }, oview2 = function() {
+    const it = od.it, r = od.r, loc = isLocal(it);
+    $("h").textContent = it.n;
+    $("sub").textContent = "Online-Rezept \xB7 " + (it.c || []).join(" \xB7 ");
+    if (!r) return od.err ? '<p class="note">Das Rezept konnte nicht geladen werden.</p><div class="bar"><button class="btn" data-a="oback">Zur\xFCck</button></div>' : '<p class="note">Rezept wird geladen \u2026</p>';
+    const c = r.cr;
+    return '<div class="hero">'.concat(r.img ? '<img class="ph" src="'.concat(r.img, '" alt="').concat(esc(r.n), '">') : "", "</div>").concat(c ? '<p class="cr">Foto: '.concat(esc(c.a), " \xB7 ").concat(esc(c.l), ' \xB7 <a href="').concat(esc(c.u), '" target="_blank" rel="noopener">Quelle</a></p>') : "", '<div class="tags">').concat(r.tm ? '<span class="tag">\u23F1 '.concat(tmTxt(r.tm), "</span>") : "").concat(r.c.map((x) => '<span class="tag">'.concat(esc(x), "</span>")).join(""), '<span class="tag">f\xFCr ').concat(rp(r), ' P.</span></div>\n<div class="bar">').concat(loc >= 0 ? '<button class="btn" data-a="oopen" data-v="'.concat(loc, '">\u2713 Schon gespeichert, \xF6ffnen</button>') : '<button class="btn p" data-a="oimp">In meine Rezepte \xFCbernehmen</button>', '</div>\n<h3 style="margin:14px 0 4px">Zutaten</h3><ul class="zl">').concat(zl(r).map((x) => "<li>".concat(esc(x), "</li>")).join(""), '</ul><h3 style="margin:14px 0 4px">Zubereitung</h3>').concat(r.t ? '<p class="lt">'.concat(esc(r.t), "</p>") : '<p style="margin:0;color:var(--mut)">Keine Anleitung hinterlegt.</p>').concat(r.st && r.st.length ? '<div class="grid steps" style="margin-top:10px">'.concat(r.st.map((u) => '<img class="ph" src="'.concat(u, '" alt="">')).join(""), "</div>") : "").concat(r.l ? '<div class="bar"><a class="btn" style="text-align:center;text-decoration:none" href="'.concat(esc(r.l), '" target="_blank" rel="noopener">Video ansehen</a></div>') : "", '<div class="bar"><button class="btn" data-a="oback">Zur\xFCck zur Online-Sammlung</button></div>');
   }, rgrid2 = function() {
     const L = R.map((r, i) => i).filter((i) => (cat == "Alle" || (cat == FAV ? R[i].fav : R[i].c.includes(cat))) && hit(R[i], Q));
     return L.length ? '<div class="grid">'.concat(L.map((i) => '<div class="rc" data-a="det" data-v="'.concat(i, '"><button class="fv ').concat(R[i].fav ? "on" : "", '" data-a="fav" data-v="').concat(i, '" aria-label="Favorit">').concat(HEART(R[i].fav), "</button>").concat(pic(i), "<b>").concat(esc(R[i].n), "</b><small>").concat(esc(R[i].c.join(" \xB7 "))).concat(R[i].tm ? " \xB7 " + tmTxt(R[i].tm) : "", "</small></div>")).join(""), "</div>") : '<p class="note">Kein Rezept gefunden'.concat(Q ? " f\xFCr \u201E".concat(esc(Q), "\u201C") : "", ".</p>");
@@ -268,10 +311,11 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         return d ? "Zuletzt gekocht ".concat(ago2(d), " (").concat(d.getDate(), ".").concat(d.getMonth() + 1, ".)") : "Noch nie gekocht";
       })(), '</span><button class="lnkb" data-a="cooked" data-v="').concat(det, '">Heute gekocht</button></div><div class="zh"><h3>Zutaten</h3><div class="stp"><button data-a="dp" data-v="-1" aria-label="weniger Personen">\u2212</button><b>').concat(dp, ' P.</b><button data-a="dp" data-v="1" aria-label="mehr Personen">+</button></div></div>').concat(dp != rp(r) ? '<p class="note" style="text-align:left;margin:0 0 4px">Umgerechnet von '.concat(rp(r), " auf ").concat(dp, " Personen</p>") : "", '<ul class="zl">').concat(zl(r).map((x) => "<li>".concat(esc(scaleIng2(x, dp / rp(r))), "</li>")).join(""), '</ul><h3 style="margin:14px 0 4px">Zubereitung</h3>').concat(r.t ? '<p class="lt">'.concat(esc(r.t), "</p>") : '<p style="margin:0;color:var(--mut)">Langtext mit Schritt-Bildern. Hier steht sp\xE4ter die Anleitung.</p>').concat(r.st ? r.st.length ? '<div class="grid steps" style="margin-top:10px">'.concat(r.st.map((u) => '<img class="ph" src="'.concat(u, '" alt="">')).join(""), "</div>") : "" : '<div class="grid steps" style="margin-top:10px">'.concat(pic(det, "", "20% 30%")).concat(pic(det, "", "80% 70%"), "</div>"), '<div class="bar"><button class="btn p" data-a="cook" data-v="').concat(det, '">Kochmodus starten</button></div><div class="bar"><button class="btn" data-a="back">Zur\xFCck</button>').concat(r.l ? '<a class="btn p" style="text-align:center;text-decoration:none" href="'.concat(esc(r.l), '" target="_blank" rel="noopener">Video ansehen</a>') : r.st ? "" : '<button class="btn p" data-a="toast" data-v="\xD6ffnet den Video- oder Instagram-Link">Video ansehen</button>', '</div><div class="bar"><button class="btn" data-a="share" data-v="').concat(det, '">Teilen</button><button class="btn" data-a="edit" data-v="').concat(det, '">Bearbeiten</button><button class="btn" style="color:var(--bad)" data-a="del" data-v="').concat(det, '">L\xF6schen</button></div>');
     }
+    if (RV == "online") return online2();
     $("h").textContent = "Rezepte";
     $("sub").textContent = R.length + " Rezepte gespeichert";
     const cs = ["Alle", ...R.some((r) => r.fav) || cat == FAV ? [FAV] : [], ...CATS];
-    return '<div class="srch"><input type="search" id="rq" value="'.concat(esc(Q), '" placeholder="Suchen nach Name, Zutat, Kategorie \u2026" aria-label="Rezepte suchen" autocomplete="off"></div><div class="chips">').concat(cs.map((c) => '<button class="chip '.concat(c == cat ? "on" : "", '" data-a="cat" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="rg">').concat(rgrid2(), '</div><div class="bar"><button class="btn p" data-a="new">Neues Rezept</button></div><p class="note">Beispielfotos von Wikimedia Commons, Urheber in der Rezeptansicht.</p>');
+    return "".concat(rvSeg(), '<div class="srch"><input type="search" id="rq" value="').concat(esc(Q), '" placeholder="Suchen nach Name, Zutat, Kategorie \u2026" aria-label="Rezepte suchen" autocomplete="off"></div><div class="chips">').concat(cs.map((c) => '<button class="chip '.concat(c == cat ? "on" : "", '" data-a="cat" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="rg">').concat(rgrid2(), '</div><div class="bar"><button class="btn p" data-a="new">Neues Rezept</button></div><p class="note">Beispielfotos von Wikimedia Commons, Urheber in der Rezeptansicht.</p>');
   }, planner2 = function() {
     $("h").textContent = "Planer";
     $("sub").textContent = rsub();
@@ -461,6 +505,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   }, clean2 = function(x) {
     const o = { n: String(x.n || "Ohne Namen"), c: Array.isArray(x.c) ? x.c.map(String) : [], z: String(x.z || "") };
     if (Number.isInteger(x.p) && x.p > 0 && x.p <= 50) o.p = x.p;
+    if (x.cr && typeof x.cr.a == "string" && /^https:\/\//.test(x.cr.u || "")) o.cr = { a: x.cr.a, l: String(x.cr.l || ""), u: x.cr.u };
+    if (typeof x.src == "string") o.src = x.src;
     if (x.fav) o.fav = true;
     if (Number.isInteger(x.tm) && x.tm > 0 && x.tm <= 600) o.tm = x.tm;
     if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(x.lc || "")) o.lc = x.lc;
@@ -582,7 +628,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     dg = null;
   };
-  var scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, shFile = shFile2, offerShare = offerShare2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
+  var scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, loadOnline = loadOnline2, ogrid = ogrid2, online = online2, oview = oview2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, shFile = shFile2, offerShare = offerShare2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
   const R = [
     { n: "Kr\xE4uterlachs mit Erbsen", c: ["Hauptspeise", "Fisch"], z: "300 g Lachsfilet, 1 Bund Kr\xE4uter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone", p: 2, tm: 30 },
     { n: "Kichererbsen-Curry", c: ["Hauptspeise", "Vegetarisch"], z: "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis", p: 2, tm: 30 },
@@ -643,6 +689,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (ck && document.visibilityState == "visible") wakeOn2();
   });
   let Q = "", PQ = "";
+  let RV = "mine", ON = null, OQ = "", od = null;
+  const rvSeg = () => '<div class="seg" style="margin:2px 0 8px"><button class="'.concat(RV != "online" ? "on" : "", '" data-a="rv" data-v="mine">Meine Rezepte</button><button class="').concat(RV == "online" ? "on" : "", '" data-a="rv" data-v="online">Online-Sammlung</button></div>');
+  const isLocal = (it) => R.findIndex((r) => r.src == it.f || norm(r.n) == norm(it.n));
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const hit = (r, q) => {
     if (!q) return true;
@@ -688,6 +737,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     let o;
     try {
       o = __spreadProps(__spreadValues({}, r), { img: r.img || (r.b != null ? await toData(ipath(r.b)) : "") });
+      if (!o.cr && r.b != null && !r.img && CR[r.b]) o.cr = CR[r.b];
+      delete o.src;
       delete o.b;
       delete o.fav;
       delete o.lc;
@@ -739,6 +790,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       tab = v;
       det = null;
       F = null;
+      od = null;
     } else if (a == "cat") cat = v;
     else if (a == "det") {
       det = +v;
@@ -792,6 +844,44 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       sheet2();
       shareFile(r);
       return;
+    } else if (a == "rv") {
+      RV = v;
+      od = null;
+      if (v == "online") loadOnline2(true);
+    } else if (a == "oreload") {
+      loadOnline2(true);
+    } else if (a == "odet") {
+      const it = ON.l[+v];
+      od = { it };
+      fetch("rezepte/" + encodeURIComponent(it.f)).then((r) => {
+        if (!r.ok) throw 0;
+        return r.json();
+      }).then((d) => {
+        if (od && od.it == it) {
+          od.r = clean2(d.recipe);
+          draw2();
+        }
+      }).catch(() => {
+        if (od && od.it == it) {
+          od.err = 1;
+          draw2();
+        }
+      });
+    } else if (a == "oback") {
+      od = null;
+    } else if (a == "oimp") {
+      const x = __spreadProps(__spreadValues({}, od.r), { src: od.it.f });
+      R.push(x);
+      x.c.forEach((c) => {
+        if (!CATS.includes(c)) CATS.push(c);
+      });
+      setM();
+      toast2("\u201E".concat(x.n, "\u201C ist jetzt in deinen Rezepten"));
+    } else if (a == "oopen") {
+      RV = "mine";
+      od = null;
+      det = +v;
+      dp = HP;
     } else if (a == "dp") {
       dp = Math.max(1, Math.min(20, dp + +v));
     } else if (a == "fp") {
@@ -1034,7 +1124,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "share", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "share", "oimp", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
     if (e.target.id == "gnew") {
@@ -1062,6 +1152,11 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (e.target.id == "rcat") RN.c = e.target.value;
   });
   $("m").addEventListener("input", (e) => {
+    if (e.target.id == "oq") {
+      OQ = e.target.value;
+      $("og").innerHTML = ogrid2();
+      return;
+    }
     if (e.target.id == "rq") {
       Q = e.target.value;
       $("rg").innerHTML = rgrid2();
