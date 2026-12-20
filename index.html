@@ -42,6 +42,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .nc{display:flex;gap:6px;margin-top:8px}.nc input{flex:1}.nc .btn{flex:none;padding:10px 14px}
 .err{color:var(--bad);font-size:13px;margin:10px 0 0}
 .lt{white-space:pre-line;margin:0}
+.gl{padding:6px 8px 6px 12px;margin-bottom:6px}.gl button{margin-left:4px;width:34px;height:34px}.gl button:disabled{opacity:.3}
 .sec.ais{color:var(--acc);margin:14px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .f select.sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px inherit;font-family:inherit;background:#fff;color:var(--ink)}
 #ck{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;background:#fff;display:none;flex-direction:column;padding:18px 22px 22px;overflow:auto;-webkit-overflow-scrolling:touch}#ck.on{display:flex}
@@ -310,15 +311,20 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (/^kg$/i.test(u)) return { n: m[3].trim(), q: q * 1e3, u: "g" };
     if (/^l$/i.test(u)) return { n: m[3].trim(), q: q * 1e3, u: "ml" };
     return { n: m[3].trim(), q, u };
-  }, aisleOf2 = function(n) {
-    const k = String(n).toLowerCase();
-    if (AS[k] != null && AISLES[AS[k]]) return AS[k];
+  }, autoAisle2 = function(k) {
     let best = -1, bl = 0;
     for (const [a, ws] of AKW) for (const w of ws.split(" ")) if (w && k.includes(w) && w.length > bl) {
       best = a;
       bl = w.length;
     }
-    return best < 0 ? 11 : best;
+    const n = best < 0 ? OTH : AISLES[best];
+    return AL.includes(n) ? n : OTH;
+  }, aisleOf2 = function(n) {
+    const k = String(n).toLowerCase();
+    return AS[k] && AL.includes(AS[k]) ? AS[k] : autoAisle2(k);
+  }, gsheet2 = function() {
+    $("sb").innerHTML = '<h3>G\xE4nge im Laden</h3><p style="margin:0 0 12px;color:var(--mut);font-size:13px">Lege die Reihenfolge so fest, wie du durch deinen Laden gehst. Die Einkaufsliste wird danach sortiert. Was keinem Gang zugeordnet ist, landet unter \u201E'.concat(OTH, "\u201C.</p>\n").concat(AL.map((g, k) => '<div class="rl gl"><span>'.concat(esc(g), '</span><button data-a="gmv" data-v="').concat(k, '|-1" aria-label="nach oben" ').concat(k ? "" : "disabled", '>\u2191</button><button data-a="gmv" data-v="').concat(k, '|1" aria-label="nach unten" ').concat(k < AL.length - 1 ? "" : "disabled", '>\u2193</button><button data-a="gdel" data-v="').concat(k, '" aria-label="').concat(esc(g), ' l\xF6schen">\xD7</button></div>')).join(""), '\n<div class="nc f"><input type="text" id="gnew" value="').concat(esc(GN), '" placeholder="Neuer Gang, z. B. Bio-Regal" aria-label="Neuer Gang"><button class="btn" data-a="gadd">Hinzuf\xFCgen</button></div>\n<div class="bar"><button class="btn" data-a="greset">Standard wiederherstellen</button><button class="btn p" data-a="close">Fertig</button></div>');
+    $("sh").classList.add("on");
   }, ownList2 = function(wkk) {
     const l = SH.own[wkk] || (SH.own[wkk] = []);
     l.forEach((x, k) => {
@@ -357,8 +363,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     const ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear()), open = it.filter((x) => !x.on), done = it.filter((x) => x.on);
     const sum = (l) => l.reduce((a, x) => a + (x.p || 0), 0), np = it.filter((x) => x.p == null).length;
     const row = (x) => '<div class="sl '.concat(x.on ? "on" : "", '" data-a="chk" data-v="').concat(esc(x.id), '" data-sid="').concat(esc(x.id), '" role="checkbox" aria-checked="').concat(x.on, '">').concat(x.on || SH.mode == "aisle" ? "" : '<span class="hd" aria-label="Ziehen zum Sortieren">'.concat(HD, "</span>"), '<span class="bx">').concat(x.on ? "\u2713" : "", '</span><div class="n">').concat(esc(x.n), "<small>").concat(esc(x.from)).concat(x.q ? " \xB7 " + esc(x.q) : "", '</small></div><button class="pz ').concat(x.p == null ? "no" : "", '" data-a="price" data-v="').concat(esc(x.id), '" aria-label="Preis bearbeiten">').concat(x.p == null ? "+ \u20AC" : eur(x.p), "</button></div>");
-    return '<div class="nv"><button data-a="snav" data-v="-1" aria-label="Vorige Woche">\u2039</button><b>'.concat(ttl, '</b><button data-a="snav" data-v="1" aria-label="N\xE4chste Woche">\u203A</button></div>\n<div class="hh"><span>Mengen f\xFCr</span><div class="stp"><button data-a="hp" data-v="-1" aria-label="weniger Personen">\u2212</button><b>').concat(HP, '</b><button data-a="hp" data-v="1" aria-label="mehr Personen">+</button></div><span>').concat(HP == 1 ? "Person" : "Personen", "</span></div>\n").concat(it.length ? '<div class="tot"><div><small>Summe ca.</small><b>'.concat(eur(sum(it)), "</b></div><div><small>noch offen</small><b>").concat(eur(sum(open)), "</b></div>").concat(np ? "<p>".concat(np, " ").concat(np == 1 ? "Eintrag" : "Eintr\xE4ge", " ohne Preis. Tippe auf \u201E+ \u20AC\u201C.</p>") : "", "</div>") : "", '\n<div class="own f"><input type="text" id="sin" value="').concat(esc(SI), '" placeholder="Eigener Eintrag, z. B. Milch" aria-label="Eigener Eintrag"><input type="text" id="sip" inputmode="decimal" value="').concat(esc(SP), '" placeholder="\u20AC" aria-label="Preis"><button class="btn" data-a="addown">+</button></div>\n').concat(it.length ? "" : '<p class="note">Plane im Planer Gerichte f\xFCr diese Woche, dann erscheinen hier ihre Zutaten.</p>').concat(it.length ? '<div class="seg" style="margin:6px 0 4px"><button class="'.concat(SH.mode != "aisle" ? "on" : "", '" data-a="smode" data-v="own">Eigene Reihenfolge</button><button class="').concat(SH.mode == "aisle" ? "on" : "", '" data-a="smode" data-v="aisle">Nach G\xE4ngen im Laden</button></div>') : "", '<div id="slo">').concat(SH.mode == "aisle" ? AISLES.map((g, a) => {
-      const l = open.filter((x) => aisleOf2(x.n) == a);
+    return '<div class="nv"><button data-a="snav" data-v="-1" aria-label="Vorige Woche">\u2039</button><b>'.concat(ttl, '</b><button data-a="snav" data-v="1" aria-label="N\xE4chste Woche">\u203A</button></div>\n<div class="hh"><span>Mengen f\xFCr</span><div class="stp"><button data-a="hp" data-v="-1" aria-label="weniger Personen">\u2212</button><b>').concat(HP, '</b><button data-a="hp" data-v="1" aria-label="mehr Personen">+</button></div><span>').concat(HP == 1 ? "Person" : "Personen", "</span></div>\n").concat(it.length ? '<div class="tot"><div><small>Summe ca.</small><b>'.concat(eur(sum(it)), "</b></div><div><small>noch offen</small><b>").concat(eur(sum(open)), "</b></div>").concat(np ? "<p>".concat(np, " ").concat(np == 1 ? "Eintrag" : "Eintr\xE4ge", " ohne Preis. Tippe auf \u201E+ \u20AC\u201C.</p>") : "", "</div>") : "", '\n<div class="own f"><input type="text" id="sin" value="').concat(esc(SI), '" placeholder="Eigener Eintrag, z. B. Milch" aria-label="Eigener Eintrag"><input type="text" id="sip" inputmode="decimal" value="').concat(esc(SP), '" placeholder="\u20AC" aria-label="Preis"><button class="btn" data-a="addown">+</button></div>\n').concat(it.length ? "" : '<p class="note">Plane im Planer Gerichte f\xFCr diese Woche, dann erscheinen hier ihre Zutaten.</p>').concat(it.length ? '<div class="seg" style="margin:6px 0 4px"><button class="'.concat(SH.mode != "aisle" ? "on" : "", '" data-a="smode" data-v="own">Eigene Reihenfolge</button><button class="').concat(SH.mode == "aisle" ? "on" : "", '" data-a="smode" data-v="aisle">Nach G\xE4ngen im Laden</button></div>').concat(SH.mode == "aisle" ? '<div style="text-align:right"><button class="lnkb" data-a="gedit">G\xE4nge und Reihenfolge bearbeiten</button></div>' : "") : "", '<div id="slo">').concat(SH.mode == "aisle" ? groups().map((g) => {
+      const l = open.filter((x) => aisleOf2(x.n) == g);
       return l.length ? '<p class="sec ais">'.concat(esc(g), "</p>") + l.map(row).join("") : "";
     }).join("") : open.map(row).join(""), "</div>").concat(done.length ? '<p class="sec">Erledigt ('.concat(done.length, ")</p>").concat(done.map(row).join("")) : "", "\n").concat(it.length ? '<p class="note">'.concat(SH.mode == "aisle" ? "Tippe auf den Preis, um den Gang einer Zutat zu \xE4ndern." : "Halte \u2261 gedr\xFCckt und zieh, um die Liste zu sortieren.", ' Preise gelten f\xFCr alle Wochen.</p><div class="bar"><button class="btn p" data-a="copy">Liste kopieren</button><button class="btn" data-a="unchk" ').concat(done.length ? "" : "disabled", ">Haken entfernen</button></div>") : "");
   }, psheet2 = function() {
@@ -367,7 +373,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       pe = null;
       return sheet2();
     }
-    $("sb").innerHTML = "<h3>".concat(x.own != null ? "Eintrag bearbeiten" : esc(x.n), '</h3><p style="margin:0 0 4px;color:var(--mut);font-size:13px">').concat(x.own != null ? "Eigener Eintrag f\xFCr diese Woche" : "Der Preis gilt f\xFCr diese Zutat in allen Wochen und Rezepten." + (x.q ? " Ben\xF6tigt: " + esc(x.q) + "." : ""), '</p><div class="f">\n').concat(x.own != null ? '<label for="pen">Name</label><input type="text" id="pen" value="'.concat(esc(x.n), '">') : "", '<label for="pep">Preis in \u20AC <small>\xFCberschl\xE4gig, z. B. pro Packung</small></label><input type="text" id="pep" inputmode="decimal" value="').concat(x.p != null ? String(x.p).replace(".", ",") : "", '" placeholder="z. B. 2,49"><label for="pais">Gang im Laden</label><select id="pais" class="sel">').concat(AISLES.map((g, a) => '<option value="'.concat(a, '" ').concat(aisleOf2(x.n) == a ? "selected" : "", ">").concat(esc(g), "</option>")).join(""), '</select></div>\n<div class="bar">').concat(x.own != null ? '<button class="btn" style="color:var(--bad)" data-a="pdel">L\xF6schen</button>' : x.p != null ? '<button class="btn" data-a="pclr">Preis entfernen</button>' : "", '<button class="btn p" data-a="psave">Speichern</button></div><div class="bar"><button class="btn" data-a="close">Abbrechen</button></div>');
+    $("sb").innerHTML = "<h3>".concat(x.own != null ? "Eintrag bearbeiten" : esc(x.n), '</h3><p style="margin:0 0 4px;color:var(--mut);font-size:13px">').concat(x.own != null ? "Eigener Eintrag f\xFCr diese Woche" : "Der Preis gilt f\xFCr diese Zutat in allen Wochen und Rezepten." + (x.q ? " Ben\xF6tigt: " + esc(x.q) + "." : ""), '</p><div class="f">\n').concat(x.own != null ? '<label for="pen">Name</label><input type="text" id="pen" value="'.concat(esc(x.n), '">') : "", '<label for="pep">Preis in \u20AC <small>\xFCberschl\xE4gig, z. B. pro Packung</small></label><input type="text" id="pep" inputmode="decimal" value="').concat(x.p != null ? String(x.p).replace(".", ",") : "", '" placeholder="z. B. 2,49"><label for="pais">Gang im Laden</label><select id="pais" class="sel">').concat(groups().map((g) => "<option ".concat(aisleOf2(x.n) == g ? "selected" : "", ">").concat(esc(g), "</option>")).join(""), '</select></div>\n<div class="bar">').concat(x.own != null ? '<button class="btn" style="color:var(--bad)" data-a="pdel">L\xF6schen</button>' : x.p != null ? '<button class="btn" data-a="pclr">Preis entfernen</button>' : "", '<button class="btn p" data-a="psave">Speichern</button></div><div class="bar"><button class="btn" data-a="close">Abbrechen</button></div>');
     $("sh").classList.add("on");
   }, data2 = function() {
     $("h").textContent = "Daten";
@@ -414,6 +420,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   }, sheet2 = function() {
     const sh = $("sh");
     if (conf) return csheet2();
+    if (gs) return gsheet2();
     if (shr != null) return ssheet2();
     if (pe) return psheet2();
     if (rs) return rsheet2();
@@ -434,6 +441,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     });
   }, seed2 = function() {
     AS = {};
+    AL = [...AISLES];
     TL = { d: "off", n: 30 };
     HP = 2;
     R.splice(0, R.length, ...JSON.parse(JSON.stringify(R0)));
@@ -480,7 +488,11 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       for (const k of Object.keys(d.lock || {})) if (d.lock[k] && plan[k] != null) lock[k] = true;
       SH = { chk: ((_a = d.shop) == null ? void 0 : _a.chk) || {}, own: ((_b = d.shop) == null ? void 0 : _b.own) || {}, ord: ((_c = d.shop) == null ? void 0 : _c.ord) || {}, mode: ((_d = d.shop) == null ? void 0 : _d.mode) == "aisle" ? "aisle" : "own" };
       AS = {};
-      for (const [k, v] of Object.entries(d.aisles || {})) if (Number.isInteger(v) && AISLES[v]) AS[k.toLowerCase()] = v;
+      AL = Array.isArray(d.aisleList) && d.aisleList.length ? d.aisleList.map(String) : [...AISLES];
+      for (const [k, v] of Object.entries(d.aisles || {})) {
+        const n = Number.isInteger(v) ? AISLES[v] : typeof v == "string" ? v : null;
+        if (n) AS[k.toLowerCase()] = n;
+      }
       PR = d.prices ? {} : __spreadValues({}, PR0);
       for (const [k, v] of Object.entries(d.prices || {})) if (typeof v == "number" && v >= 0) PR[k.toLowerCase()] = v;
       TL = d.tl && TLD[d.tl.d] && Number.isInteger(d.tl.n) ? { d: d.tl.d, n: Math.max(5, Math.min(240, d.tl.n)) } : { d: "off", n: 30 };
@@ -491,7 +503,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     draw2();
     sheet2();
   }, stateObj2 = function() {
-    return { app: "rezeptplaner", v: 1, recipes: R, categories: CATS, rules: RU, plan, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS };
+    return { app: "rezeptplaner", v: 1, recipes: R, categories: CATS, rules: RU, plan, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS, aisleList: AL };
   }, openDB2 = function() {
     return new Promise((res, rej) => {
       try {
@@ -553,7 +565,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     dg = null;
   };
-  var scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, aisleOf = aisleOf2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
+  var scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
   const R = [
     { n: "Kr\xE4uterlachs mit Erbsen", c: ["Hauptspeise", "Fisch"], z: "300 g Lachsfilet, 1 Bund Kr\xE4uter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone", p: 2, tm: 30 },
     { n: "Kichererbsen-Curry", c: ["Hauptspeise", "Vegetarisch"], z: "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis", p: 2, tm: 30 },
@@ -636,6 +648,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     [9, "wasser saft wein bier limo cola sprudel"],
     [10, "sp\xFClmittel papier folie seife shampoo zahnpasta waschmittel m\xFCllbeutel"]
   ];
+  let AL = [...AISLES], gs = false, GN = "";
+  const OTH = "Sonstiges";
+  const groups = () => AL.includes(OTH) ? AL : [...AL, OTH];
   const eur = (v) => v.toLocaleString("de-DE", { style: "currency", currency: "EUR" }), pp = (t) => {
     t = String(t).replace(/[€\s]/g, "").replace(",", ".");
     const v = parseFloat(t);
@@ -701,6 +716,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       delete plan[pk];
       lock[pk] = false;
     } else if (a == "close") {
+      gs = false;
       shr = null;
       pk = null;
       rs = false;
@@ -799,6 +815,37 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       if (k >= 0) RU[k] = __spreadValues({}, RN);
       else RU.push(__spreadValues({}, RN));
       toast2("Regel gespeichert: " + OPS[RN.op] + " " + RN.n + "\xD7 " + RN.c);
+    } else if (a == "gedit") {
+      gs = true;
+      GN = "";
+    } else if (a == "gmv") {
+      const [k, d] = v.split("|").map(Number), j = k + d;
+      if (j >= 0 && j < AL.length) {
+        const t2 = AL[k];
+        AL[k] = AL[j];
+        AL[j] = t2;
+      }
+    } else if (a == "gdel") {
+      const g = AL[+v];
+      AL.splice(+v, 1);
+      for (const k of Object.keys(AS)) if (AS[k] == g) delete AS[k];
+      toast2("Gang \u201E".concat(g, "\u201C gel\xF6scht"));
+    } else if (a == "gadd") {
+      const n = GN.trim();
+      if (!n) {
+        toast2("Bitte einen Namen eingeben");
+        return;
+      }
+      if (AL.some((g) => g.toLowerCase() == n.toLowerCase())) {
+        toast2("Diesen Gang gibt es schon");
+        return;
+      }
+      AL.push(n);
+      GN = "";
+      toast2("Gang \u201E".concat(n, "\u201C angelegt. Ordne Zutaten im Preis-Fenster zu."));
+    } else if (a == "greset") {
+      AL = [...AISLES];
+      for (const k of Object.keys(AS)) if (!AL.includes(AS[k])) delete AS[k];
     } else if (a == "smode") {
       SH.mode = v == "aisle" ? "aisle" : "own";
     } else if (a == "snav") {
@@ -811,7 +858,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         toast2("Bitte einen g\xFCltigen Preis eingeben, z. B. 2,49");
         return;
       }
-      const ai = +$("pais").value;
+      const ai = $("pais").value;
       if (x.own != null) {
         const o = ownList2(wkk).find((y) => y.id == x.own), n = $("pen").value.trim();
         if (n) o.n = n;
@@ -823,7 +870,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       {
         const k = (x.own != null && $("pen").value.trim() || x.n).toLowerCase();
         delete AS[k];
-        if (aisleOf2(k) != ai) AS[k] = ai;
+        if (autoAisle2(k) != ai) AS[k] = ai;
       }
       pe = null;
     } else if (a == "pclr") {
@@ -860,8 +907,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     } else if (a == "copy") {
       const { w, it } = shopItems2();
       const ln_ = (x) => "- " + (x.q ? x.q + " " : "") + x.n + (x.p != null ? " (" + eur(x.p) + ")" : ""), op_ = it.filter((x) => !x.on);
-      const txt = "Einkaufsliste ".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".\n") + (SH.mode == "aisle" ? AISLES.map((g, a2) => {
-        const l = op_.filter((x) => aisleOf2(x.n) == a2);
+      const txt = "Einkaufsliste ".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".\n") + (SH.mode == "aisle" ? groups().map((g) => {
+        const l = op_.filter((x) => aisleOf2(x.n) == g);
         return l.length ? "\n" + g + "\n" + l.map(ln_).join("\n") : "";
       }).filter(Boolean).join("\n") : op_.map(ln_).join("\n")) + (it.some((x) => !x.on && x.p != null) ? "\nSumme ca. " + eur(it.filter((x) => !x.on).reduce((a2, x) => a2 + (x.p || 0), 0)) : "");
       navigator.clipboard.writeText(txt).then(() => toast2("Liste kopiert, z. B. f\xFCr WhatsApp")).catch(() => toast2("Kopieren wird hier nicht unterst\xFCtzt"));
@@ -971,12 +1018,22 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "share", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "share", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
+    if (e.target.id == "gnew") {
+      GN = e.target.value;
+      return;
+    }
     if (e.target.id == "pq") {
       PQ = e.target.value;
       $("pl").innerHTML = plist2();
+    }
+  });
+  $("sb").addEventListener("keydown", (e) => {
+    if (e.target.id == "gnew" && e.key == "Enter") {
+      e.preventDefault();
+      document.querySelector("[data-a=gadd]").click();
     }
   });
   $("sb").addEventListener("change", (e) => {
