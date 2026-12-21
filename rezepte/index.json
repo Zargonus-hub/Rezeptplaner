@@ -10,7 +10,7 @@
     "Hauptspeise",
     "Fisch"
    ],
-   "z": "300 g Seelachs, 500 g Kartoffeln, 1 Bund Dill, 1 Gurke, 200 g Tomaten",
+   "z": "300 g Seelachs, 500 g Kartoffeln, 1 Bund Dill, 1 Gurke, 200 g Tomaten, 1 Ei, 3 EL Mehl, 60 g Paniermehl, 150 g Joghurt",
    "p": 2,
    "tm": 25,
    "img": "img/fischstaebchen-mit-kartoffeln.jpg"
@@ -33,7 +33,7 @@
     "Hauptspeise",
     "Vegetarisch"
    ],
-   "z": "6 Lasagneplatten, 2 Zucchini, 400 g Tomaten, 250 ml Béchamel, 100 g Käse",
+   "z": "6 Lasagneplatten, 2 Zucchini, 400 g Tomaten, 250 ml Béchamel, 100 g Käse, 1 Zwiebel, 1 Knoblauchzehe",
    "p": 2,
    "tm": 75,
    "img": "img/gemuese-lasagne.jpg"
@@ -44,7 +44,7 @@
    "c": [
     "Hauptspeise"
    ],
-   "z": "300 g Hähnchen, 1 Paprika, 1 Zucchini, 3 EL Sojasoße, 150 g Reis",
+   "z": "300 g Hähnchen, 1 Paprika, 1 Zucchini, 3 EL Sojasoße, 150 g Reis, 1 Knoblauchzehe, 1 Stück Ingwer, 1 TL Speisestärke",
    "p": 2,
    "tm": 25,
    "img": "img/haehnchen-wok-mit-reis.jpg"
@@ -68,7 +68,7 @@
     "Hauptspeise",
     "Vegetarisch"
    ],
-   "z": "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis",
+   "z": "400 g Kichererbsen, 400 ml Kokosmilch, 200 g Spinat, 150 g Reis, 1 Zwiebel, 1 Knoblauchzehe, 2 TL Currypulver, 200 g Tomaten",
    "p": 2,
    "tm": 30,
    "img": "img/kichererbsen-curry.jpg"
@@ -139,7 +139,7 @@
     "Hauptspeise",
     "Vegetarisch"
    ],
-   "z": "200 g Risottoreis, 300 g Champignons, 40 g Parmesan, 1 Bund Thymian",
+   "z": "200 g Risottoreis, 300 g Champignons, 40 g Parmesan, 1 Bund Thymian, 1 Zwiebel, 100 ml Weißwein, 800 ml Gemüsebrühe, 30 g Butter",
    "p": 2,
    "tm": 40,
    "img": "img/pilzrisotto.jpg"
@@ -194,7 +194,7 @@
    "c": [
     "Hauptspeise"
    ],
-   "z": "250 g Spaghetti, 250 g Rinderhack, 400 g Tomaten, 40 g Parmesan",
+   "z": "250 g Spaghetti, 250 g Rinderhack, 400 g Tomaten, 40 g Parmesan, 1 Zwiebel, 1 Karotte, 1 Knoblauchzehe, 1 EL Tomatenmark",
    "p": 2,
    "tm": 45,
    "img": "img/spaghetti-bolognese.jpg"
@@ -218,7 +218,7 @@
     "Dessert",
     "Vegetarisch"
    ],
-   "z": "250 g Mascarpone, 100 g Löffelbiskuit, 100 ml Espresso, 1 EL Kakao",
+   "z": "250 g Mascarpone, 100 g Löffelbiskuit, 100 ml Espresso, 1 EL Kakao, 2 Eier, 50 g Zucker",
    "p": 4,
    "tm": 20,
    "img": "img/tiramisu.jpg"
@@ -229,7 +229,7 @@
    "c": [
     "Hauptspeise"
    ],
-   "z": "2 Kalbsschnitzel, 50 g Paniermehl, 1 Ei, 1 Zitrone",
+   "z": "2 Kalbsschnitzel, 50 g Paniermehl, 1 Ei, 1 Zitrone, 3 EL Mehl, 100 g Butterschmalz",
    "p": 2,
    "tm": 35,
    "img": "img/wiener-schnitzel.jpg"
