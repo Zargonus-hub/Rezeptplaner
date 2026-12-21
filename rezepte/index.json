@@ -4,6 +4,185 @@
  "v": 1,
  "recipes": [
   {
+   "f": "apfelkuechle-mit-vanillesosse.json",
+   "n": "Apfelküchle mit Vanillesoße",
+   "c": [
+    "Hauptspeise",
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "4 säuerliche Äpfel, 150 g Mehl, 2 Eier, 200 ml Milch, 1 EL Zucker, 1 Prise Salz, Butterschmalz zum Ausbacken, 2 EL Zucker mit 1 TL Zimt, 500 ml Milch für die Soße, 1 Päckchen Vanillepuddingpulver, 2 EL Zucker für die Soße",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "backfisch-mit-kartoffelsalat.json",
+   "n": "Backfisch mit Kartoffelsalat",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "4 Seelachs- oder Kabeljaufilets (à 150 g), 150 g Mehl, 200 ml kaltes Bier oder Mineralwasser, 1 Ei, 1 TL Backpulver, Öl zum Ausbacken, 1 Zitrone, 150 g Remoulade, Salz",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "blumenkohl-mit-reis.json",
+   "n": "Blumenkohl mit Reis",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "1 Blumenkohl, 250 g Reis, 30 g Butter, 30 g Mehl, 300 ml Milch, 200 ml Blumenkohlwasser, 100 g Bergkäse, Salz, Muskat",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "bratkartoffeln-mit-speck-und-spiegelei.json",
+   "n": "Bratkartoffeln mit Speck und Spiegelei",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "1 kg festkochende Kartoffeln (am Vortag gekocht), 150 g Speckwürfel, 2 Zwiebeln, 4 Eier, 2 EL Butterschmalz, 1 TL Majoran, 1 Bund Schnittlauch, Salz, Pfeffer",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "brokkoli-nudeln-mit-haehnchen-und-mais.json",
+   "n": "Brokkoli-Nudeln mit Hähnchen und Mais",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "400 g Nudeln (Penne oder Fusilli), 1 Brokkoli, 400 g Hähnchenbrust, 1 Dose Mais, 200 ml Sahne, 100 ml Brühe, 50 g Parmesan, 1 Knoblauchzehe, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "brokkolisuppe.json",
+   "n": "Brokkolisuppe",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch",
+    "Suppen & Eintöpfe"
+   ],
+   "z": "2 Brokkoli, 2 Kartoffeln, 1 Zwiebel, 800 ml Gemüsebrühe, 150 ml Sahne, 50 g Bergkäse oder Parmesan, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "burger.json",
+   "n": "Burger",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "600 g Rinderhack, 4 Burgerbrötchen, 4 Scheiben Cheddar, 1 Tomate, 1 rote Zwiebel, 4 Salatblätter, 2 Gewürzgurken, 4 EL Ketchup, 2 EL Mayonnaise, 1 TL Senf, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "chicken-nuggets-mit-pommes.json",
+   "n": "Chicken Nuggets mit Pommes",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "500 g Hähnchenbrust, 2 Eier, 4 EL Mehl, 100 g Cornflakes oder Paniermehl, 1 TL Paprikapulver, Salz, Pfeffer, Ketchup",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "chili-con-carne.json",
+   "n": "Chili con carne",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "500 g Rinderhack, 2 Zwiebeln, 2 Knoblauchzehen, 1 rote Paprika, 2 EL Tomatenmark, 800 g stückige Tomaten, 1 Dose Kidneybohnen, 1 Dose Mais, 300 ml Rinderbrühe, 2 TL Kreuzkümmel, 2 TL Paprikapulver, 1 TL Chilipulver, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60
+  },
+  {
+   "f": "cordon-bleu.json",
+   "n": "Cordon bleu",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 dünne Schweineschnitzel, 4 Scheiben gekochter Schinken, 4 Scheiben Bergkäse, 2 Eier, 4 EL Mehl, 100 g Paniermehl, Butterschmalz, 1 Zitrone, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "currywurst-mit-pommes.json",
+   "n": "Currywurst mit Pommes",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "8 Brat- oder Currywürste, 1 Zwiebel, 300 ml Ketchup, 100 ml Wasser, 2 EL Currypulver, 1 TL Paprikapulver, 1 EL Zucker, 1 EL Essig",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "dampfnudeln.json",
+   "n": "Dampfnudeln",
+   "c": [
+    "Hauptspeise",
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "500 g Mehl, 1 Würfel Hefe, 250 ml lauwarme Milch, 60 g Zucker, 60 g weiche Butter, 1 Ei, 1 Prise Salz, für den Topf: 150 ml Milch, 30 g Butter, 1 EL Zucker, Vanillesoße",
+   "p": 4,
+   "tm": 120
+  },
+  {
+   "f": "dinnede.json",
+   "n": "Dinnede",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "250 g Mehl, 1/2 Würfel Hefe, 150 ml lauwarmes Wasser, 1 EL Öl, 200 g Schmand, 2 Zwiebeln, 100 g Bergkäse, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 45
+  },
+  {
+   "f": "djuvec-reis.json",
+   "n": "Djuvec-Reis",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "250 g Langkornreis, 1 Zwiebel, 1 rote Paprika, 1 grüne Paprika, 150 g Erbsen, 2 EL Tomatenmark, 2 EL Ajvar, 600 ml Gemüsebrühe, 1 TL Paprikapulver, Salz, Pfeffer",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "fisch-mit-salzkartoffeln-und-spinat.json",
+   "n": "Fisch mit Salzkartoffeln und Spinat",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "4 Fischfilets (Seelachs, Kabeljau oder Lachs), 800 g Kartoffeln, 500 g Blattspinat, 1 Zwiebel, 1 Knoblauchzehe, 100 ml Sahne, 2 EL Butter, 2 EL Mehl, 1 Zitrone, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "fischpaeckchen.json",
+   "n": "Fischpäckchen",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "4 Fischfilets (Lachs oder Seelachs), 2 Karotten, 1 Zucchini, 1 Lauch, 250 g Kirschtomaten, 1 Zitrone, 2 EL Butter, 1 Bund Dill, Salz, Pfeffer, 250 g Reis oder Baguette",
+   "p": 4,
+   "tm": 35
+  },
+  {
    "f": "fischstaebchen-mit-kartoffeln.json",
    "n": "Fischstäbchen mit Kartoffeln",
    "c": [
@@ -16,15 +195,160 @@
    "img": "img/fischstaebchen-mit-kartoffeln.jpg"
   },
   {
+   "f": "flammkuchen-mit-honig-und-rosmarin.json",
+   "n": "Flammkuchen mit Honig und Rosmarin",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "250 g Mehl, 150 ml Wasser, 2 EL Öl, 200 g Crème fraîche, 1 rote Zwiebel, 150 g Ziegenkäse oder Feta, 2 EL Honig, 2 Zweige Rosmarin, 30 g Walnüsse, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "fleischkaeswecken.json",
+   "n": "Fleischkäswecken",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "8 Scheiben Fleischkäse (je ca. 1,5 cm dick), 8 Laugen- oder Kaiserbrötchen, Senf, 4 Gewürzgurken",
+   "p": 4,
+   "tm": 15
+  },
+  {
+   "f": "flaedlesuppe.json",
+   "n": "Flädlesuppe",
+   "c": [
+    "Hauptspeise",
+    "Suppen & Eintöpfe"
+   ],
+   "z": "1,5 l Rinderbrühe, 125 g Mehl, 250 ml Milch, 2 Eier, 1 EL Butter, 1 Bund Schnittlauch, Salz, Muskat",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "forelle-muellerin.json",
+   "n": "Forelle Müllerin",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "4 küchenfertige Forellen, 1 Zitrone, 4 EL Mehl, 100 g Butter, 1 Bund Petersilie, 800 g kleine Kartoffeln, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
+  },
+  {
    "f": "frikadellen-mit-kartoffelsalat.json",
    "n": "Frikadellen mit Kartoffelsalat",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "500 g Hackfleisch, 1 Brötchen, 1 Ei, 2 Zwiebeln, 1 TL Senf, 1 TL Paprikapulver, 2 EL Öl, 1 kg Kartoffeln, 250 ml Gemüsebrühe, 3 EL Essig, 4 EL Rapsöl, 1 Bund Schnittlauch, Salz, Pfeffer",
    "p": 4,
    "tm": 60,
    "img": "img/frikadellen-mit-kartoffelsalat.jpg"
+  },
+  {
+   "f": "gaisburger-marsch.json",
+   "n": "Gaisburger Marsch",
+   "c": [
+    "Hauptspeise",
+    "Fleisch",
+    "Suppen & Eintöpfe"
+   ],
+   "z": "800 g gekochtes Rindfleisch aus der Brühe, 1,5 l Rinderbrühe, 600 g festkochende Kartoffeln, 2 Karotten, 1 Stange Lauch, 2 Zwiebeln, 2 EL Butter, 1 Bund Schnittlauch, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 60
+  },
+  {
+   "f": "gebackener-camembert.json",
+   "n": "Gebackener Camembert",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "4 kleine Camemberts (à 125 g), 2 Eier, 4 EL Mehl, 100 g Paniermehl, Öl zum Ausbacken, 1 Glas Preiselbeeren, 1 Baguette, 1 Kopfsalat",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "gebratene-asiatische-gemuesenudeln.json",
+   "n": "Gebratene asiatische Gemüsenudeln",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "300 g Mie- oder Udonnudeln, 1 Paprika, 2 Karotten, 1 Zucchini, 150 g Sojasprossen, 3 Frühlingszwiebeln, 1 Knoblauchzehe, 1 Stück Ingwer, 4 EL Sojasoße, 1 EL Sweet-Chili-Soße, 1 TL Sesamöl, 2 Eier",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "gebratene-felchen.json",
+   "n": "Gebratene Felchen",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "8 Felchenfilets mit Haut, 3 EL Mehl, 2 EL Butter, 2 EL Öl, 1 Zitrone, 1 Bund Petersilie, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "geduenstetes-gemuese-mit-reis.json",
+   "n": "Gedünstetes Gemüse mit Reis",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "250 g Reis, 1 Brokkoli, 2 Karotten, 1 Kohlrabi, 1 Zucchini, 1 Zwiebel, 2 EL Butter, 200 ml Gemüsebrühe, 100 ml Sahne, 1 Bund Petersilie, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "gefuellte-zucchini.json",
+   "n": "Gefüllte Zucchini",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Zucchini, 300 g Hackfleisch, 1 Zwiebel, 1 Knoblauchzehe, 200 g passierte Tomaten, 100 g Feta oder Reibekäse, 1 TL Oregano, Salz, Pfeffer",
+   "p": 4,
+   "tm": 50
+  },
+  {
+   "f": "gemuese-couscous.json",
+   "n": "Gemüse-Couscous",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "250 g Couscous, 300 ml Gemüsebrühe, 1 Zucchini, 1 Paprika, 1 Zwiebel, 1 Dose Kichererbsen, 1 TL Kreuzkümmel, 1 TL Paprikapulver, 1 Bund Petersilie, 1 Zitrone, 3 EL Olivenöl, 150 g Joghurt, Salz, Pfeffer",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "gemuese-feta-nudelauflauf.json",
+   "n": "Gemüse-Feta-Nudelauflauf",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "400 g Penne, 1 Zucchini, 1 Paprika, 1 Zwiebel, 400 g stückige Tomaten, 200 ml Sahne, 200 g Feta, 150 g Reibekäse, 1 TL Oregano, Salz, Pfeffer",
+   "p": 4,
+   "tm": 45
+  },
+  {
+   "f": "gemuese-gnocchi.json",
+   "n": "Gemüse-Gnocchi",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "800 g Gnocchi aus dem Kühlregal, 1 Zucchini, 1 Paprika, 250 g Kirschtomaten, 100 g Spinat, 1 Knoblauchzehe, 125 g Mozzarella oder 50 g Parmesan, 2 EL Olivenöl, Salz, Pfeffer",
+   "p": 4,
+   "tm": 25
   },
   {
    "f": "gemuese-lasagne.json",
@@ -39,15 +363,205 @@
    "img": "img/gemuese-lasagne.jpg"
   },
   {
+   "f": "gemuesepuffer-mit-bergkaese.json",
+   "n": "Gemüsepuffer mit Bergkäse",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "2 Zucchini, 2 Karotten, 2 Kartoffeln, 1 Zwiebel, 2 Eier, 4 EL Mehl, 100 g Bergkäse, Öl zum Braten, 200 g Kräuterquark, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "gemuesesuppe.json",
+   "n": "Gemüsesuppe",
+   "c": [
+    "Grundrezepte",
+    "Vegetarisch"
+   ],
+   "z": "2 Karotten, 1 Stück Knollensellerie, 1 Stange Lauch, 2 Kartoffeln, 1 Zwiebel, 1 Zucchini, 1 EL Öl, 1,5 l Gemüsebrühe, 1 Lorbeerblatt, 1 Bund Petersilie, Salz, Pfeffer",
+   "p": 4,
+   "tm": 45
+  },
+  {
+   "f": "geschnetzeltes-mit-spaetzle.json",
+   "n": "Geschnetzeltes mit Spätzle",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "600 g Schweine- oder Putenschnitzel, 250 g Champignons, 1 Zwiebel, 200 ml Sahne, 150 ml Brühe, 1 EL Mehl, 1 TL Senf, 1 Bund Petersilie, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "gnocchi-mit-hackfleisch.json",
+   "n": "Gnocchi mit Hackfleisch",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "800 g Gnocchi aus dem Kühlregal, 400 g Hackfleisch, 1 Zwiebel, 1 Knoblauchzehe, 400 g stückige Tomaten, 100 ml Sahne, 125 g Mozzarella, 1 TL Oregano, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "grillen.json",
+   "n": "Grillen",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "8 Bratwürste, 4 Nackensteaks, 2 Paprika, 2 Zucchini, 250 g Champignons, 1 Baguette, 100 g Kräuterbutter, 3 EL Öl, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60
+  },
+  {
+   "f": "grobe-bratwurst-mit-spaetzle-und-salat.json",
+   "n": "Grobe Bratwurst mit Spätzle und Salat",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "8 frische grobe Bratwürste, 2 Zwiebeln, 200 ml Bratensoße, 1 Kopfsalat, 3 EL Essig, 4 EL Öl, 1 TL Senf, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "gyros-pita-mit-tzatziki-und-salat.json",
+   "n": "Gyros-Pita mit Tzatziki und Salat",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "600 g Schweinenacken oder Hähnchen, 2 Zwiebeln, 2 EL Gyrosgewürz, 3 EL Öl, 4 Pitabrote, 500 g griechischer Joghurt, 1 Gurke, 2 Knoblauchzehen, 1 EL Olivenöl, 2 Tomaten, 1/2 Eisbergsalat, Salz",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "hackbaellchen-toskana.json",
+   "n": "Hackbällchen Toskana",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "500 g Hackfleisch, 1 Ei, 2 EL Paniermehl, 1 Zwiebel, 1 Knoblauchzehe, 100 g getrocknete Tomaten in Öl, 200 g Spinat, 200 ml Sahne, 100 ml Brühe, 50 g Parmesan, 1 TL italienische Kräuter, Salz, Pfeffer",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "hefezopf.json",
+   "n": "Hefezopf",
+   "c": [
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "500 g Mehl, 1 Würfel Hefe, 200 ml lauwarme Milch, 80 g Zucker, 80 g weiche Butter, 1 Ei, 1 Prise Salz, 1 Eigelb mit 1 EL Milch zum Bestreichen, 2 EL Hagelzucker",
+   "p": 12,
+   "tm": 150
+  },
+  {
+   "f": "honig-haehnchenbrust.json",
+   "n": "Honig-Hähnchenbrust",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Hähnchenbrustfilets, 3 EL Honig, 3 EL Sojasoße, 1 Knoblauchzehe, 1 TL Senf, 1 EL Sesam, 250 g Reis, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "haehnchen-mit-couscoussalat.json",
+   "n": "Hähnchen mit Couscoussalat",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Hähnchenbrustfilets, 250 g Couscous, 250 ml Gemüsebrühe, 1 Gurke, 250 g Kirschtomaten, 1 rote Paprika, 1 Bund Petersilie, 1 Bund Minze, 1 Zitrone, 5 EL Olivenöl, 1 TL Paprikapulver, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "haehnchen-mit-reis.json",
+   "n": "Hähnchen mit Reis",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Hähnchenbrustfilets, 250 g Reis, 1 Zwiebel, 200 ml Sahne, 200 ml Brühe, 1 TL Paprikapulver, 1 Bund Petersilie, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
    "f": "haehnchen-wok-mit-reis.json",
    "n": "Hähnchen-Wok mit Reis",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "300 g Hähnchen, 1 Paprika, 1 Zucchini, 3 EL Sojasoße, 150 g Reis, 1 Knoblauchzehe, 1 Stück Ingwer, 1 TL Speisestärke",
    "p": 2,
    "tm": 25,
    "img": "img/haehnchen-wok-mit-reis.jpg"
+  },
+  {
+   "f": "haehnchenkeulen.json",
+   "n": "Hähnchenkeulen",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "8 Hähnchenunterschenkel oder 4 ganze Keulen, 3 EL Öl, 2 TL Paprikapulver, 1 TL Currypulver, 1 TL Knoblauchpulver, 1 EL Honig, 1 kg Kartoffeln, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60
+  },
+  {
+   "f": "huehnerfrikassee-mit-reis.json",
+   "n": "Hühnerfrikassee mit Reis",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "1 Suppenhuhn oder 800 g Hähnchenbrust, 1 Bund Suppengrün, 200 g Champignons, 150 g Erbsen, 1 kleines Glas Spargelstücke, 40 g Butter, 40 g Mehl, 100 ml Sahne, 1 Zitrone, 1 Eigelb, 200 g Reis, Salz, Pfeffer",
+   "p": 4,
+   "tm": 70
+  },
+  {
+   "f": "huehnersuppe.json",
+   "n": "Hühnersuppe",
+   "c": [
+    "Hauptspeise",
+    "Fleisch",
+    "Suppen & Eintöpfe"
+   ],
+   "z": "1 Suppenhuhn (ca. 1,5 kg), 1 Bund Suppengrün, 1 Zwiebel, 1 Lorbeerblatt, 5 Pfefferkörner, 150 g Suppennudeln, 1 Bund Petersilie, Salz",
+   "p": 4,
+   "tm": 120
+  },
+  {
+   "f": "kaiserschmarrn.json",
+   "n": "Kaiserschmarrn",
+   "c": [
+    "Hauptspeise",
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "4 Eier, 250 ml Milch, 150 g Mehl, 2 EL Zucker, 1 Prise Salz, 40 g Rosinen, 40 g Butter, Puderzucker, Apfelmus",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "kartoffelbrei.json",
+   "n": "Kartoffelbrei",
+   "c": [
+    "Grundrezepte",
+    "Vegetarisch"
+   ],
+   "z": "1 kg mehligkochende Kartoffeln, 250 ml Milch, 50 g Butter, Salz, Muskat",
+   "p": 4,
+   "tm": 35
   },
   {
    "f": "kartoffelpuffer-mit-apfelmus.json",
@@ -62,6 +576,29 @@
    "img": "img/kartoffelpuffer-mit-apfelmus.jpg"
   },
   {
+   "f": "kartoffelsuppe.json",
+   "n": "Kartoffelsuppe",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch",
+    "Suppen & Eintöpfe"
+   ],
+   "z": "1 kg mehligkochende Kartoffeln, 2 Karotten, 1 Stück Knollensellerie, 1 Stange Lauch, 1 Zwiebel, 2 EL Butter, 1,2 l Gemüsebrühe, 100 ml Sahne, 1 TL Majoran, 1 Bund Petersilie, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 45
+  },
+  {
+   "f": "kassler-mit-sauerkraut.json",
+   "n": "Kassler mit Sauerkraut",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "800 g Kassler (Kotelett oder Nacken), 500 g Sauerkraut, 1 Zwiebel, 1 Apfel, 1 Lorbeerblatt, 5 Wacholderbeeren, 200 ml Brühe, 1 EL Schmalz",
+   "p": 4,
+   "tm": 45
+  },
+  {
    "f": "kichererbsen-curry.json",
    "n": "Kichererbsen-Curry",
    "c": [
@@ -74,15 +611,38 @@
    "img": "img/kichererbsen-curry.jpg"
   },
   {
+   "f": "kohlrabi-mit-reis.json",
+   "n": "Kohlrabi mit Reis",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "3 Kohlrabi, 250 g Reis, 30 g Butter, 30 g Mehl, 250 ml Gemüsebrühe, 150 ml Sahne, 1 Bund Petersilie, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 30
+  },
+  {
    "f": "kohlrouladen.json",
    "n": "Kohlrouladen",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "1 Weißkohl, 500 g Hackfleisch, 1 Brötchen, 1 Ei, 1 Zwiebel, 100 g Speck, 2 EL Öl, 2 EL Tomatenmark, 500 ml Gemüsebrühe, 100 ml Sahne, 1 TL Kümmel, Salz, Pfeffer",
    "p": 4,
    "tm": 90,
    "img": "img/kohlrouladen.jpg"
+  },
+  {
+   "f": "krautkrapfen.json",
+   "n": "Krautkrapfen",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "300 g Mehl, 2 Eier, 1 EL Öl, 500 g Sauerkraut, 150 g Speckwürfel, 1 Zwiebel, 1 TL Kümmel, 400 ml Fleischbrühe, 2 EL Butterschmalz, Salz, Pfeffer",
+   "p": 4,
+   "tm": 90
   },
   {
    "f": "kraeuterlachs-mit-erbsen.json",
@@ -103,7 +663,7 @@
     "Hauptspeise",
     "Vegetarisch"
    ],
-   "z": "400 g Mehl, 4 Eier, 150 ml Wasser, 300 g Bergkäse, 3 Zwiebeln, 40 g Butter, 1 Bund Schnittlauch, Salz, Pfeffer, Muskat",
+   "z": "300 g Bergkäse, 3 Zwiebeln, 40 g Butter, 1 Bund Schnittlauch, Pfeffer, Muskat",
    "p": 4,
    "tm": 50,
    "img": "img/kaesespaetzle.jpg"
@@ -112,7 +672,8 @@
    "f": "koenigsberger-klopse.json",
    "n": "Königsberger Klopse",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "500 g Hackfleisch, 1 Brötchen, 1 Ei, 1 Zwiebel, 1 l Gemüsebrühe, 2 Lorbeerblätter, 40 g Butter, 40 g Mehl, 100 ml Sahne, 3 EL Kapern, 1 Zitrone, 1 Eigelb, 800 g Kartoffeln, Salz, Pfeffer",
    "p": 4,
@@ -120,17 +681,186 @@
    "img": "img/koenigsberger-klopse.jpg"
   },
   {
+   "f": "kuerbissuppe.json",
+   "n": "Kürbissuppe",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch",
+    "Suppen & Eintöpfe"
+   ],
+   "z": "1 Hokkaido-Kürbis (ca. 1 kg), 2 Kartoffeln, 1 Zwiebel, 1 Stück Ingwer, 800 ml Gemüsebrühe, 200 ml Kokosmilch oder Sahne, 2 EL Kürbiskerne, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "lachs-aus-der-pfanne-mit-kartoffelspalten.json",
+   "n": "Lachs aus der Pfanne mit Kartoffelspalten",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "4 Lachsfilets mit Haut, 1 kg Kartoffeln, 4 EL Olivenöl, 1 TL Rosmarin, 1 Zitrone, 1 Bund Dill, 200 g saure Sahne, Salz, Pfeffer",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "linsen-mit-spaetzle-vegetarisch.json",
+   "n": "Linsen mit Spätzle (vegetarisch)",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "300 g Alblinsen oder Tellerlinsen, 1 Zwiebel, 1 Karotte, 1 Stück Knollensellerie, 2 EL Butter, 1 EL Mehl, 1 l Gemüsebrühe, 1 Lorbeerblatt, 1 TL geräuchertes Paprikapulver, 3 EL Rotweinessig, 1 TL Zucker, Salz, Pfeffer",
+   "p": 4,
+   "tm": 55
+  },
+  {
+   "f": "linsen-mit-spaetzle-und-saitenwuerstle.json",
+   "n": "Linsen mit Spätzle und Saitenwürstle",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "300 g Alblinsen oder Tellerlinsen, 1 Zwiebel, 1 Karotte, 1 Stück Knollensellerie, 50 g Speckwürfel, 1 EL Mehl, 1 l Gemüsebrühe, 1 Lorbeerblatt, 3 EL Rotweinessig, 1 TL Zucker, 8 Saitenwürstle, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60
+  },
+  {
+   "f": "makkaroni-mit-kaese.json",
+   "n": "Makkaroni mit Käse",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "400 g Makkaroni, 40 g Butter, 40 g Mehl, 600 ml Milch, 200 g Cheddar oder Bergkäse, 1 TL Senf, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "maultaschen-selbstgemacht.json",
+   "n": "Maultaschen (selbstgemacht)",
+   "c": [
+    "Grundrezepte"
+   ],
+   "z": "300 g Mehl, 3 Eier, 1 EL Öl, 250 g Brät, 200 g Hackfleisch gemischt, 300 g Blattspinat, 1 Brötchen vom Vortag, 1 Zwiebel, 1 Bund Petersilie, 1,5 l Fleischbrühe, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 75
+  },
+  {
+   "f": "maultaschenpfanne.json",
+   "n": "Maultaschenpfanne",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "12 Maultaschen, 2 Zwiebeln, 4 Eier, 2 EL Butterschmalz, 1 Bund Schnittlauch, Salz, Pfeffer",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "maultaschensuppe.json",
+   "n": "Maultaschensuppe",
+   "c": [
+    "Hauptspeise",
+    "Fleisch",
+    "Suppen & Eintöpfe"
+   ],
+   "z": "12 Maultaschen, 1,5 l Rinderbrühe, 1 Karotte, 1 Bund Schnittlauch, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "milchreis.json",
+   "n": "Milchreis",
+   "c": [
+    "Hauptspeise",
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "250 g Milchreis, 1 l Milch, 50 g Zucker, 1 Päckchen Vanillezucker, 1 Prise Salz, 1 EL Butter, Zimt und Zucker, Apfelmus oder Kirschen",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "ofen-pommes.json",
+   "n": "Ofen-Pommes",
+   "c": [
+    "Grundrezepte",
+    "Vegetarisch"
+   ],
+   "z": "1 kg mehligkochende Kartoffeln, 3 EL Öl, 1 TL Paprikapulver, Salz",
+   "p": 4,
+   "tm": 45
+  },
+  {
+   "f": "ofengemuese.json",
+   "n": "Ofengemüse",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "600 g Kartoffeln, 2 Paprika, 1 Zucchini, 2 rote Zwiebeln, 250 g Kirschtomaten, 200 g Feta, 4 EL Olivenöl, 1 TL Rosmarin, 1 TL Thymian, Salz, Pfeffer, 250 g Kräuterquark",
+   "p": 4,
+   "tm": 45
+  },
+  {
+   "f": "ofenschlupfer.json",
+   "n": "Ofenschlupfer",
+   "c": [
+    "Hauptspeise",
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "6 altbackene Brötchen oder 300 g Hefezopf, 4 Äpfel, 50 g Rosinen, 500 ml Milch, 4 Eier, 80 g Zucker, 1 Päckchen Vanillezucker, 1 TL Zimt, 50 g Mandelblättchen, 30 g Butter",
+   "p": 6,
+   "tm": 70
+  },
+  {
+   "f": "paprikaschnitzel.json",
+   "n": "Paprikaschnitzel",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Schweineschnitzel, 2 rote Paprika, 1 gelbe Paprika, 1 Zwiebel, 2 EL Mehl, 1 EL Tomatenmark, 300 ml Brühe, 100 ml Sahne, 1 TL Paprikapulver edelsüß, Salz, Pfeffer",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "parmesan-haehnchen-mit-kartoffeln.json",
+   "n": "Parmesan-Hähnchen mit Kartoffeln",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Hähnchenbrustfilets, 80 g Parmesan, 50 g Paniermehl, 1 Ei, 1 kg kleine Kartoffeln, 3 EL Olivenöl, 1 TL Rosmarin, 1 Knoblauchzehe, Salz, Pfeffer",
+   "p": 4,
+   "tm": 50
+  },
+  {
    "f": "pfannkuchen.json",
    "n": "Pfannkuchen",
    "c": [
     "Hauptspeise",
     "Vegetarisch",
-    "Dessert"
+    "Süßspeisen"
    ],
    "z": "250 g Mehl, 500 ml Milch, 4 Eier, 1 Prise Salz, 2 EL Zucker, 30 g Butter",
    "p": 4,
    "tm": 30,
    "img": "img/pfannkuchen.jpg"
+  },
+  {
+   "f": "pfitzauf.json",
+   "n": "Pfitzauf",
+   "c": [
+    "Hauptspeise",
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "250 g Mehl, 500 ml Milch, 4 Eier, 50 g zerlassene Butter, 1 EL Zucker, 1 Prise Salz, Butter für die Form, Puderzucker",
+   "p": 6,
+   "tm": 50
   },
   {
    "f": "pilzrisotto.json",
@@ -145,10 +875,77 @@
    "img": "img/pilzrisotto.jpg"
   },
   {
+   "f": "pizza.json",
+   "n": "Pizza",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "400 g passierte Tomaten, 1 TL Oregano, 250 g Mozzarella, 150 g Salami, 150 g Champignons, 1 Paprika, Salz, Pfeffer, Olivenöl",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "pizzateig.json",
+   "n": "Pizzateig",
+   "c": [
+    "Grundrezepte",
+    "Vegetarisch"
+   ],
+   "z": "500 g Mehl (Type 00 oder 550), 1/2 Würfel Hefe, 325 ml lauwarmes Wasser, 2 EL Olivenöl, 1 TL Zucker, 2 TL Salz",
+   "p": 4,
+   "tm": 90
+  },
+  {
+   "f": "pizzaweckle.json",
+   "n": "Pizzaweckle",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Brötchen vom Vortag, 200 g gekochter Schinken oder Salami, 1 Paprika, 150 g Champignons, 1 Zwiebel, 200 g Schmand, 150 g Reibekäse, 1 TL Oregano, Salz, Pfeffer",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "puszta-pfanne.json",
+   "n": "Puszta-Pfanne",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "600 g Schweinegeschnetzeltes, 2 rote Paprika, 1 grüne Paprika, 2 Zwiebeln, 2 EL Tomatenmark, 400 g stückige Tomaten, 200 ml Brühe, 2 TL Paprikapulver edelsüß, 1 TL Paprikapulver scharf, 100 g Schmand, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "raclette.json",
+   "n": "Raclette",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "1 kg kleine festkochende Kartoffeln, 800 g Raclettekäse in Scheiben, 200 g gekochter Schinken, 200 g Salami, 1 Glas Cornichons, 1 Glas Silberzwiebeln, 1 Paprika, 200 g Champignons, 1 Dose Mais, Paprikapulver, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "reispfanne.json",
+   "n": "Reispfanne",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "250 g Reis (gern vom Vortag), 1 Paprika, 1 Zucchini, 1 Dose Mais, 150 g Erbsen, 1 Zwiebel, 2 Eier, 3 EL Sojasoße, 1 TL Paprikapulver, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
    "f": "rheinischer-sauerbraten.json",
    "n": "Rheinischer Sauerbraten",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "1 kg Rinderschmorbraten, 500 ml Rotwein, 250 ml Rotweinessig, 2 Zwiebeln, 1 Karotte, 100 g Knollensellerie, 2 Lorbeerblätter, 5 Wacholderbeeren, 3 Nelken, 1 TL Pfefferkörner, 2 EL Öl, 50 g Rosinen, 50 g Printen, 1 EL Zuckerrübensirup, Salz",
    "p": 4,
@@ -156,10 +953,21 @@
    "img": "img/rheinischer-sauerbraten.jpg"
   },
   {
+   "f": "rinderbruehe.json",
+   "n": "Rinderbrühe",
+   "c": [
+    "Grundrezepte"
+   ],
+   "z": "800 g Rinderbrust oder Beinscheibe, 2 Markknochen, 1 Zwiebel, 2 Karotten, 1 Stück Knollensellerie, 1 Stange Lauch, 1 Lorbeerblatt, 5 Pfefferkörner, 1 Bund Petersilie, Salz",
+   "p": 4,
+   "tm": 210
+  },
+  {
    "f": "rindergulasch.json",
    "n": "Rindergulasch",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "1 kg Rindergulasch, 800 g Zwiebeln, 3 EL Öl, 2 EL Paprikapulver edelsüß, 1 TL Paprikapulver rosenscharf, 2 EL Tomatenmark, 2 Zehen Knoblauch, 1 TL Kümmel, 1 TL Majoran, 750 ml Rinderfond, 1 Paprika, Salz, Pfeffer",
    "p": 4,
@@ -170,7 +978,8 @@
    "f": "rinderrouladen.json",
    "n": "Rinderrouladen",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "4 Rinderrouladen, 4 TL Senf, 4 Scheiben Speck, 2 Gewürzgurken, 2 Zwiebeln, 1 Karotte, 100 g Knollensellerie, 2 EL Tomatenmark, 250 ml Rotwein, 500 ml Rinderfond, 2 EL Öl, 1 EL Speisestärke, Salz, Pfeffer, Rouladennadeln",
    "p": 4,
@@ -178,10 +987,88 @@
    "img": "img/rinderrouladen.jpg"
   },
   {
+   "f": "rote-linsen-auflauf.json",
+   "n": "Rote-Linsen-Auflauf",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "250 g rote Linsen, 1 Zwiebel, 2 Karotten, 1 Paprika, 400 g stückige Tomaten, 400 ml Gemüsebrühe, 200 g Feta, 100 g Reibekäse, 1 TL Kreuzkümmel, 1 TL Paprikapulver, Salz, Pfeffer",
+   "p": 4,
+   "tm": 50
+  },
+  {
+   "f": "saitenwuerstle-mit-kartoffelsalat.json",
+   "n": "Saitenwürstle mit Kartoffelsalat",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "8 Saitenwürstle oder Wiener Würstchen, Senf",
+   "p": 4,
+   "tm": 15
+  },
+  {
+   "f": "saure-kutteln.json",
+   "n": "Saure Kutteln",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "800 g vorgekochte Kutteln in Streifen, 2 Zwiebeln, 2 EL Butterschmalz, 3 EL Mehl, 500 ml Fleischbrühe, 150 ml Trollinger oder anderer Rotwein, 3 EL Rotweinessig, 2 Lorbeerblätter, 1 TL Zucker, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60
+  },
+  {
+   "f": "schinken-im-brotteig.json",
+   "n": "Schinken im Brotteig",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "1,5 kg Kasseler oder gepökelter Schinken ohne Knochen, 1 kg Mehl (Roggenmischbrot oder Type 1050), 1 Würfel Hefe, 650 ml lauwarmes Wasser, 2 TL Salz, 1 TL Brotgewürz, 2 EL Senf",
+   "p": 8,
+   "tm": 240
+  },
+  {
+   "f": "schinkennudeln.json",
+   "n": "Schinkennudeln",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "400 g Bandnudeln oder Hörnchennudeln, 200 g gekochter Schinken, 1 Zwiebel, 4 Eier, 2 EL Butter, 1 Bund Schnittlauch, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
+   "f": "schnitzel-mit-pommes-und-salat.json",
+   "n": "Schnitzel mit Pommes und Salat",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Schweineschnitzel, 2 Eier, 4 EL Mehl, 100 g Paniermehl, Butterschmalz, 1 Zitrone, 1 Kopfsalat, 2 Tomaten, 1/2 Gurke, 3 EL Essig, 4 EL Öl, Salz, Pfeffer",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "schupfnudeln-mit-sauerkraut.json",
+   "n": "Schupfnudeln mit Sauerkraut",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "800 g mehligkochende Kartoffeln, 150 g Mehl, 1 Ei, 500 g Sauerkraut, 100 g Speckwürfel, 1 Zwiebel, 2 EL Butterschmalz, Salz, Muskat",
+   "p": 4,
+   "tm": 75
+  },
+  {
    "f": "schweinebraten-mit-kruste.json",
    "n": "Schweinebraten mit Kruste",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "1,5 kg Schweineschulter mit Schwarte, 2 Zwiebeln, 2 Karotten, 100 g Knollensellerie, 500 ml dunkles Bier, 500 ml Gemüsebrühe, 1 TL Kümmel, 1 TL Majoran, 2 Zehen Knoblauch, 1 EL Speisestärke, Salz, Pfeffer",
    "p": 4,
@@ -189,15 +1076,103 @@
    "img": "img/schweinebraten-mit-kruste.jpg"
   },
   {
+   "f": "schweinefilet-mit-gemuese-und-spaetzle.json",
+   "n": "Schweinefilet mit Gemüse und Spätzle",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "600 g Schweinefilet, 2 Karotten, 1 Zucchini, 1 Paprika, 200 ml Sahne, 100 ml Brühe, 1 TL Senf, 1 Zweig Rosmarin, Salz, Pfeffer",
+   "p": 4,
+   "tm": 40
+  },
+  {
+   "f": "schwaebischer-kartoffelsalat.json",
+   "n": "Schwäbischer Kartoffelsalat",
+   "c": [
+    "Grundrezepte"
+   ],
+   "z": "1 kg festkochende Kartoffeln, 1 Zwiebel, 250 ml Gemüsebrühe, 4 EL Weißweinessig, 1 TL Senf, 1 TL Zucker, 4 EL Öl, 1 Bund Schnittlauch, Salz, Pfeffer",
+   "p": 4,
+   "tm": 60
+  },
+  {
+   "f": "schwaebischer-wurstsalat.json",
+   "n": "Schwäbischer Wurstsalat",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "400 g Schwarzwurst oder Lyoner, 2 rote Zwiebeln, 4 Gewürzgurken, 4 EL Weißweinessig, 4 EL Gurkenwasser, 4 EL Öl, 1 TL Senf, 1 Bund Schnittlauch, Salz, Pfeffer, Bauernbrot",
+   "p": 4,
+   "tm": 20
+  },
+  {
+   "f": "semmelknoedel.json",
+   "n": "Semmelknödel",
+   "c": [
+    "Grundrezepte",
+    "Vegetarisch"
+   ],
+   "z": "6 altbackene Brötchen, 250 ml Milch, 1 Zwiebel, 1 EL Butter, 3 Eier, 1 Bund Petersilie, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 45
+  },
+  {
+   "f": "senfeier-mit-kartoffeln.json",
+   "n": "Senfeier mit Kartoffeln",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "8 Eier, 800 g Kartoffeln, 40 g Butter, 40 g Mehl, 400 ml Gemüsebrühe, 200 ml Milch, 3 EL mittelscharfer Senf, 1 EL körniger Senf, 1 TL Zucker, 1 Bund Schnittlauch, Salz, Pfeffer",
+   "p": 4,
+   "tm": 30
+  },
+  {
    "f": "spaghetti-bolognese.json",
    "n": "Spaghetti Bolognese",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "250 g Spaghetti, 250 g Rinderhack, 400 g Tomaten, 40 g Parmesan, 1 Zwiebel, 1 Karotte, 1 Knoblauchzehe, 1 EL Tomatenmark",
    "p": 2,
    "tm": 45,
    "img": "img/spaghetti-bolognese.jpg"
+  },
+  {
+   "f": "spaghetti-mit-garnelen.json",
+   "n": "Spaghetti mit Garnelen",
+   "c": [
+    "Hauptspeise",
+    "Fisch"
+   ],
+   "z": "400 g Spaghetti, 400 g Garnelen (geschält), 3 Knoblauchzehen, 1 rote Chilischote, 250 g Kirschtomaten, 100 ml Weißwein, 4 EL Olivenöl, 1 Bund Petersilie, 1 Zitrone, Salz, Pfeffer",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "spaghetti-mit-tomaten-und-rucola-salat.json",
+   "n": "Spaghetti mit Tomaten und Rucola-Salat",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "400 g Spaghetti, 500 g Kirschtomaten, 2 Knoblauchzehen, 4 EL Olivenöl, 1 Bund Basilikum, 50 g Parmesan, 100 g Rucola, 1 EL Balsamico, Salz, Pfeffer",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "spinat-kartoffelbrei-auflauf.json",
+   "n": "Spinat-Kartoffelbrei-Auflauf",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "500 g Blattspinat, 1 Zwiebel, 1 Knoblauchzehe, 4 Eier, 150 g Reibekäse, 100 ml Sahne, Salz, Pfeffer, Muskat",
+   "p": 4,
+   "tm": 50
   },
   {
    "f": "spinat-quiche.json",
@@ -212,10 +1187,31 @@
    "img": "img/spinat-quiche.jpg"
   },
   {
+   "f": "spaetzle.json",
+   "n": "Spätzle",
+   "c": [
+    "Grundrezepte"
+   ],
+   "z": "400 g Mehl, 4 Eier, 150 ml Mineralwasser, 1 TL Salz, 1 EL Butter",
+   "p": 4,
+   "tm": 35
+  },
+  {
+   "f": "suesskartoffeln-mit-dip.json",
+   "n": "Süßkartoffeln mit Dip",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "1,2 kg Süßkartoffeln, 3 EL Olivenöl, 1 TL Paprikapulver geräuchert, 250 g Kräuterquark oder griechischer Joghurt, 1 Knoblauchzehe, 1 Bund Schnittlauch, 1 Zitrone, Salz, Pfeffer",
+   "p": 4,
+   "tm": 45
+  },
+  {
    "f": "tiramisu.json",
    "n": "Tiramisu",
    "c": [
-    "Dessert",
+    "Süßspeisen",
     "Vegetarisch"
    ],
    "z": "250 g Mascarpone, 100 g Löffelbiskuit, 100 ml Espresso, 1 EL Kakao, 2 Eier, 50 g Zucker",
@@ -224,15 +1220,94 @@
    "img": "img/tiramisu.jpg"
   },
   {
+   "f": "toast-hawaii.json",
+   "n": "Toast Hawaii",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "8 Scheiben Toastbrot, 2 EL Butter, 8 Scheiben gekochter Schinken, 8 Ananasscheiben aus der Dose, 8 Scheiben Käse (Gouda oder Emmentaler), 4 Cocktailkirschen",
+   "p": 4,
+   "tm": 20
+  },
+  {
+   "f": "tortellini-in-tomaten-sahne-sosse.json",
+   "n": "Tortellini in Tomaten-Sahne-Soße",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "500 g Käsetortellini aus dem Kühlregal, 1 Zwiebel, 1 Knoblauchzehe, 400 g stückige Tomaten, 150 ml Sahne, 1 TL italienische Kräuter, 50 g Parmesan, Salz, Pfeffer",
+   "p": 4,
+   "tm": 20
+  },
+  {
+   "f": "waffeln.json",
+   "n": "Waffeln",
+   "c": [
+    "Hauptspeise",
+    "Süßspeisen",
+    "Vegetarisch"
+   ],
+   "z": "250 g weiche Butter, 150 g Zucker, 1 Päckchen Vanillezucker, 4 Eier, 500 g Mehl, 1 TL Backpulver, 400 ml Milch, Puderzucker",
+   "p": 4,
+   "tm": 30
+  },
+  {
    "f": "wiener-schnitzel.json",
    "n": "Wiener Schnitzel",
    "c": [
-    "Hauptspeise"
+    "Hauptspeise",
+    "Fleisch"
    ],
    "z": "2 Kalbsschnitzel, 50 g Paniermehl, 1 Ei, 1 Zitrone, 3 EL Mehl, 100 g Butterschmalz",
    "p": 2,
    "tm": 35,
    "img": "img/wiener-schnitzel.jpg"
+  },
+  {
+   "f": "wraps.json",
+   "n": "Wraps",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "8 Weizentortillas, 1 Dose Kidneybohnen, 1 Dose Mais, 1 Paprika, 2 Tomaten, 1/2 Eisbergsalat, 1 Avocado, 150 g Reibekäse, 200 g Schmand, 1 TL Kreuzkümmel, 1 Limette, Salz, Pfeffer",
+   "p": 4,
+   "tm": 25
+  },
+  {
+   "f": "zwiebelkuchen.json",
+   "n": "Zwiebelkuchen",
+   "c": [
+    "Hauptspeise",
+    "Vegetarisch"
+   ],
+   "z": "300 g Mehl, 1/2 Würfel Hefe, 150 ml lauwarme Milch, 50 g weiche Butter, 1 kg Zwiebeln, 2 EL Butter, 200 g Schmand, 3 Eier, 1 TL Kümmel, Salz, Pfeffer, Muskat",
+   "p": 8,
+   "tm": 90
+  },
+  {
+   "f": "zwiebelrostbraten-mit-spaetzle.json",
+   "n": "Zwiebelrostbraten mit Spätzle",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Scheiben Rinderroastbeef à 200 g, 4 Zwiebeln, 2 EL Mehl, 3 EL Butterschmalz, 250 ml Rinderfond, 100 ml Rotwein, 1 TL Senf, Salz, Pfeffer",
+   "p": 4,
+   "tm": 50
+  },
+  {
+   "f": "zwiebelschnitzel.json",
+   "n": "Zwiebelschnitzel",
+   "c": [
+    "Hauptspeise",
+    "Fleisch"
+   ],
+   "z": "4 Schweineschnitzel, 4 Zwiebeln, 2 EL Mehl, 300 ml Bratensoße oder Brühe, 2 EL Butterschmalz, Salz, Pfeffer",
+   "p": 4,
+   "tm": 35
   }
  ]
 }
