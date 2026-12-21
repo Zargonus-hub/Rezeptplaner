@@ -459,6 +459,13 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     it.sort((a, b) => pos(a.id) - pos(b.id) || a.k - b.k);
     it.forEach((x) => x.on = !!SH.chk[wkk + "|" + x.id]);
     return { w, wkk, days, it };
+  }, shopText2 = function() {
+    const { w, it } = shopItems2();
+    const ln_ = (x) => "- " + (x.q ? x.q + " " : "") + x.n + (x.p != null ? " (" + eur(x.p) + ")" : ""), op_ = it.filter((x) => !x.on);
+    return "Einkaufsliste ".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".\n") + (SH.mode == "aisle" ? groups().map((g) => {
+      const l = op_.filter((x) => aisleOf2(x.n) == g);
+      return l.length ? "\n" + g + "\n" + l.map(ln_).join("\n") : "";
+    }).filter(Boolean).join("\n") : op_.map(ln_).join("\n")) + (op_.some((x) => x.p != null) ? "\n\nSumme ca. " + eur(op_.reduce((a, x) => a + (x.p || 0), 0)) : "");
   }, shop2 = function() {
     const { w, wkk, days, it } = shopItems2();
     $("h").textContent = "Einkauf";
@@ -469,7 +476,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return '<div class="nv"><button data-a="snav" data-v="-1" aria-label="Vorige Woche">\u2039</button><b>'.concat(ttl, '</b><button data-a="snav" data-v="1" aria-label="N\xE4chste Woche">\u203A</button></div>\n<div class="hh"><span>Mengen f\xFCr ').concat(HP, " ").concat(HP == 1 ? "Person" : "Personen", '</span><button class="lnkb" data-a="goset" data-v="hh">\xE4ndern</button></div>\n').concat(it.length ? '<div class="tot"><div><small>Summe ca.</small><b>'.concat(eur(sum(it)), "</b></div><div><small>noch offen</small><b>").concat(eur(sum(open)), "</b></div>").concat(np ? "<p>".concat(np, " ").concat(np == 1 ? "Eintrag" : "Eintr\xE4ge", " ohne Preis. Tippe auf \u201E+ \u20AC\u201C.</p>") : "", "</div>") : "", '\n<div class="own f"><input type="text" id="sin" value="').concat(esc(SI), '" placeholder="Eigener Eintrag, z. B. Milch" aria-label="Eigener Eintrag"><input type="text" id="sip" inputmode="decimal" value="').concat(esc(SP), '" placeholder="\u20AC" aria-label="Preis"><button class="btn" data-a="addown">+</button></div>\n').concat(it.length ? "" : '<p class="note">Plane im Planer Gerichte f\xFCr diese Woche, dann erscheinen hier ihre Zutaten.</p>').concat(it.length ? '<div class="seg" style="margin:6px 0 4px"><button class="'.concat(SH.mode != "aisle" ? "on" : "", '" data-a="smode" data-v="own">Eigene Reihenfolge</button><button class="').concat(SH.mode == "aisle" ? "on" : "", '" data-a="smode" data-v="aisle">Nach G\xE4ngen im Laden</button></div>').concat(SH.mode == "aisle" ? '<div style="text-align:right"><button class="lnkb" data-a="gedit">G\xE4nge und Reihenfolge bearbeiten</button></div>' : "") : "", '<div id="slo">').concat(SH.mode == "aisle" ? groups().map((g) => {
       const l = open.filter((x) => aisleOf2(x.n) == g);
       return l.length ? '<p class="sec ais">'.concat(esc(g), "</p>") + l.map(row).join("") : "";
-    }).join("") : open.map(row).join(""), "</div>").concat(done.length ? '<p class="sec">Erledigt ('.concat(done.length, ")</p>").concat(done.map(row).join("")) : "", "\n").concat(it.length ? '<p class="note">'.concat(SH.mode == "aisle" ? "Tippe auf den Preis, um den Gang einer Zutat zu \xE4ndern." : "Halte \u2261 gedr\xFCckt und zieh, um die Liste zu sortieren.", ' Preise gelten f\xFCr alle Wochen.</p><div class="bar"><button class="btn p" data-a="copy">Liste kopieren</button><button class="btn" data-a="unchk" ').concat(done.length ? "" : "disabled", ">Haken entfernen</button></div>") : "");
+    }).join("") : open.map(row).join(""), "</div>").concat(done.length ? '<p class="sec">Erledigt ('.concat(done.length, ")</p>").concat(done.map(row).join("")) : "", "\n").concat(it.length ? '<p class="note">'.concat(SH.mode == "aisle" ? "Tippe auf den Preis, um den Gang einer Zutat zu \xE4ndern." : "Halte \u2261 gedr\xFCckt und zieh, um die Liste zu sortieren.", ' Preise gelten f\xFCr alle Wochen.</p><div class="bar"><button class="btn p" data-a="sshare">').concat(SHR, ' Teilen</button><button class="btn" data-a="copy">Kopieren</button></div><div class="bar"><button class="btn" data-a="unchk" ').concat(done.length ? "" : "disabled", ">Haken entfernen</button></div>") : "");
   }, psheet2 = function() {
     const { it, wkk } = shopItems2(), x = it.find((y) => y.id == pe);
     if (!x) {
@@ -538,7 +545,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     $("m").innerHTML = tab == "r" ? recipes2() : tab == "p" ? planner2() : tab == "s" ? shop2() : data2();
     const bk = tab == "r" ? F ? ["cancel", "Abbrechen"] : det != null ? ["back", rb ? "Zur\xFCck zum Planer" : "Zur\xFCck"] : RV == "online" && od ? ["oback", "Zur\xFCck zur Online-Sammlung"] : null : null;
     $("hbk").innerHTML = bk ? '<button class="hbk" data-a="'.concat(bk[0], '">\u2039 ').concat(bk[1], "</button>") : "";
-    $("ha").innerHTML = tab != "r" ? "" : F ? '<button class="btn p hbtn" data-a="save">Speichern</button>' : det == null && RV != "online" ? '<button class="btn p hbtn" data-a="new">+ Neues Rezept</button>' : "";
+    $("ha").innerHTML = tab == "s" ? '<button class="btn p hbtn" data-a="sshare">'.concat(SHR, "Teilen</button>") : tab != "r" ? "" : F ? '<button class="btn p hbtn" data-a="save">Speichern</button>' : det == null && RV != "online" ? '<button class="btn p hbtn" data-a="new">+ Neues Rezept</button>' : "";
     save2();
     document.querySelectorAll("nav button").forEach((b) => {
       const on = b.dataset.v == tab;
@@ -758,7 +765,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     dg = null;
   };
-  var newId = newId2, ensureIds = ensureIds2, byId = byId2, baseRefs = baseRefs2, scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, csteps0 = csteps02, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, loadOnline = loadOnline2, ogrid = ogrid2, online = online2, oview = oview2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, shopItems = shopItems2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, shFile = shFile2, offerShare = offerShare2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
+  var newId = newId2, ensureIds = ensureIds2, byId = byId2, baseRefs = baseRefs2, scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, csteps0 = csteps02, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, loadOnline = loadOnline2, ogrid = ogrid2, online = online2, oview = oview2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, shopItems = shopItems2, shopText = shopText2, shop = shop2, psheet = psheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, shFile = shFile2, offerShare = offerShare2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
   const NB = typeof IMGS != "undefined" ? IMGS.length : 20;
   const R = [
     { "n": "Kr\xE4uterlachs mit Erbsen", "c": ["Hauptspeise", "Fisch"], "z": "300 g Lachsfilet, 1 Bund Kr\xE4uter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone", "t": "Saftiger Ofenlachs mit Kr\xE4uterkruste, dazu Erbsen und Kartoffeln.", "p": 2, "tm": 30, "ss": [{ "t": "Kartoffeln sch\xE4len, in gleich gro\xDFe St\xFCcke schneiden und in Salzwasser etwa 20 Minuten weich kochen." }, { "t": "Backofen auf 200 \xB0C Ober-/Unterhitze vorheizen. Kr\xE4uter waschen, trocken sch\xFCtteln und fein hacken. Zitronenschale abreiben, Zitrone halbieren." }, { "t": "Lachsfilet trocken tupfen, mit Salz und Pfeffer w\xFCrzen und in eine gefettete Auflaufform legen. Mit etwas Zitronensaft betr\xE4ufeln." }, { "t": "Kr\xE4uter mit Zitronenschale und 1 EL \xD6l mischen und auf dem Lachs verteilen. Im Ofen 12 bis 15 Minuten garen, bis der Fisch innen gerade nicht mehr glasig ist." }, { "t": "Erbsen in wenig Salzwasser 4 Minuten garen, abgie\xDFen und mit etwas Butter und Pfeffer schwenken." }, { "t": "Kartoffeln abgie\xDFen, kurz ausdampfen lassen und mit Lachs, Erbsen und Zitronenspalten servieren." }] },
@@ -986,6 +993,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return isFinite(v) && v >= 0 ? Math.round(v * 100) / 100 : null;
   };
   const PR0 = { "lachsfilet": 7.99, "kr\xE4uter": 1.29, "erbsen": 1.49, "kartoffeln": 2.49, "zitrone": 0.59, "kichererbsen": 0.99, "kokosmilch": 1.79, "spinat": 1.99, "reis": 1.69, "spaghetti": 1.29, "rinderhack": 4.99, "tomaten": 1.99, "parmesan": 3.49, "risottoreis": 2.29, "champignons": 1.99, "thymian": 1.29, "kalbsschnitzel": 9.99, "paniermehl": 0.99, "ei": 2.49, "seelachs": 3.99, "dill": 0.99, "gurke": 0.79, "lasagneplatten": 1.49, "zucchini": 1.29, "b\xE9chamel": 1.49, "k\xE4se": 2.29, "h\xE4hnchen": 5.99, "paprika": 1.99, "sojaso\xDFe": 2.19, "m\xFCrbeteig": 1.69, "eier": 2.49, "sahne": 0.99, "mascarpone": 2.49, "l\xF6ffelbiskuit": 1.59, "espresso": 4.99, "kakao": 2.49 };
+  const SHR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>';
   const HD = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
   let last = null, dbOk = true, conf = null, instEv = null;
   const standalone = () => window.navigator.standalone === true || window.matchMedia && matchMedia("(display-mode: standalone)").matches;
@@ -1299,14 +1307,15 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     } else if (a == "unchk") {
       const wkk = key(mon(cur));
       Object.keys(SH.chk).filter((x) => x.startsWith(wkk + "|")).forEach((x) => delete SH.chk[x]);
-    } else if (a == "copy") {
-      const { w, it } = shopItems2();
-      const ln_ = (x) => "- " + (x.q ? x.q + " " : "") + x.n + (x.p != null ? " (" + eur(x.p) + ")" : ""), op_ = it.filter((x) => !x.on);
-      const txt = "Einkaufsliste ".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".\n") + (SH.mode == "aisle" ? groups().map((g) => {
-        const l = op_.filter((x) => aisleOf2(x.n) == g);
-        return l.length ? "\n" + g + "\n" + l.map(ln_).join("\n") : "";
-      }).filter(Boolean).join("\n") : op_.map(ln_).join("\n")) + (it.some((x) => !x.on && x.p != null) ? "\nSumme ca. " + eur(it.filter((x) => !x.on).reduce((a2, x) => a2 + (x.p || 0), 0)) : "");
-      navigator.clipboard.writeText(txt).then(() => toast2("Liste kopiert, z. B. f\xFCr WhatsApp")).catch(() => toast2("Kopieren wird hier nicht unterst\xFCtzt"));
+    } else if (a == "copy" || a == "sshare") {
+      const txt = shopText2();
+      if (a == "sshare" && navigator.share) {
+        navigator.share({ title: txt.split("\n")[0], text: txt }).catch((x) => {
+          if (!(x && x.name == "AbortError")) toast2("Teilen hat nicht geklappt");
+        });
+        return;
+      }
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast2("Liste kopiert, z. B. f\xFCr WhatsApp")).catch(() => toast2("Kopieren wird hier nicht unterst\xFCtzt"));
       return;
     } else if (a == "exp") {
       exportData();
