@@ -532,11 +532,11 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       return;
     }
     const [y, mo, dd] = pk.split("-").map(Number), d = new Date(y, mo - 1, dd), cur_ = plan[pk], L = R.map((r, i) => i).filter((i) => (pc == "Alle" || R[i].c.includes(pc)) && hit(R[i], PQ));
-    $("sb").innerHTML = "<h3>".concat(WD[(d.getDay() + 6) % 7], ", ").concat(dd, ". ").concat(MN[mo - 1], '</h3><p style="margin:0 0 8px;color:var(--mut);font-size:13px">').concat(cur_ != null ? "Aktuell: " + esc(R[cur_].n) : "Noch kein Gericht", '</p><div class="srch"><input type="search" id="pq" value="').concat(esc(PQ), '" placeholder="Gericht suchen \u2026" aria-label="Gericht suchen" autocomplete="off"></div><div class="chips">').concat(["Alle", ...CATS].map((c) => '<button class="chip '.concat(c == pc ? "on" : "", '" data-a="pc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="pl">').concat(plist2(), '</div><div class="bar">').concat(cur_ != null ? '<button class="btn '.concat(lock[pk] ? "p" : "", '" data-a="slock">').concat(lock[pk] ? "Gesperrt" : "Sperren", '</button><button class="btn" data-a="clr">Leeren</button>') : "", '<button class="btn" data-a="close">Fertig</button></div>');
+    $("sb").innerHTML = "<h3>".concat(WD[(d.getDay() + 6) % 7], ", ").concat(dd, ". ").concat(MN[mo - 1], '</h3><p style="margin:0 0 8px;color:var(--mut);font-size:13px">').concat(cur_ != null ? "Aktuell: " + esc(R[cur_].n) : "Noch kein Gericht", "</p>").concat(cur_ != null ? '<button class="btn p" style="width:100%;margin:0 0 12px" data-a="pdet" data-v="'.concat(cur_, '">Rezept und Zutaten ansehen \u203A</button>') : "", '<div class="srch"><input type="search" id="pq" value="').concat(esc(PQ), '" placeholder="Gericht suchen \u2026" aria-label="Gericht suchen" autocomplete="off"></div><div class="chips">').concat(["Alle", ...CATS].map((c) => '<button class="chip '.concat(c == pc ? "on" : "", '" data-a="pc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="pl">').concat(plist2(), '</div><div class="bar">').concat(cur_ != null ? '<button class="btn '.concat(lock[pk] ? "p" : "", '" data-a="slock">').concat(lock[pk] ? "Gesperrt" : "Sperren", '</button><button class="btn" data-a="clr">Leeren</button>') : "", '<button class="btn" data-a="close">Fertig</button></div>');
     sh.classList.add("on");
   }, draw2 = function() {
     $("m").innerHTML = tab == "r" ? recipes2() : tab == "p" ? planner2() : tab == "s" ? shop2() : data2();
-    const bk = tab == "r" ? F ? ["cancel", "Abbrechen"] : det != null ? ["back", "Zur\xFCck"] : RV == "online" && od ? ["oback", "Zur\xFCck zur Online-Sammlung"] : null : null;
+    const bk = tab == "r" ? F ? ["cancel", "Abbrechen"] : det != null ? ["back", rb ? "Zur\xFCck zum Planer" : "Zur\xFCck"] : RV == "online" && od ? ["oback", "Zur\xFCck zur Online-Sammlung"] : null : null;
     $("hbk").innerHTML = bk ? '<button class="hbk" data-a="'.concat(bk[0], '">\u2039 ').concat(bk[1], "</button>") : "";
     $("ha").innerHTML = tab != "r" ? "" : F ? '<button class="btn p hbtn" data-a="save">Speichern</button>' : det == null && RV != "online" ? '<button class="btn p hbtn" data-a="new">+ Neues Rezept</button>' : "";
     save2();
@@ -1022,6 +1022,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     toast2("Rezeptdatei gespeichert: " + fn);
   }
   let pk = null, pc = "Alle";
+  let rb = 0;
   document.body.addEventListener("click", (e) => {
     if (e.target.closest("a") || Date.now() - noClick < 400) return;
     const t = e.target.closest("[data-a]");
@@ -1055,6 +1056,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       det = null;
       F = null;
       od = null;
+      rb = 0;
     } else if (a == "cat") cat = v;
     else if (a == "det") {
       det = +v;
@@ -1152,8 +1154,21 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       F.p = Math.max(1, Math.min(20, F.p + +v));
     } else if (a == "hp") {
       HP = Math.max(1, Math.min(20, HP + +v));
-    } else if (a == "back") det = null;
-    else if (a == "view") view = v;
+    } else if (a == "back") {
+      det = null;
+      if (rb) {
+        tab = "p";
+        rb = 0;
+      }
+    } else if (a == "pdet") {
+      det = +v;
+      dp = HP;
+      tab = "r";
+      F = null;
+      pk = null;
+      rb = 1;
+      $("m").scrollTop = 0;
+    } else if (a == "view") view = v;
     else if (a == "wv") {
       WV = v == "grid" ? "grid" : "list";
     } else if (a == "goset") {
