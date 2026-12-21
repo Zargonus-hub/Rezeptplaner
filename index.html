@@ -416,12 +416,11 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (/^l$/i.test(u)) return { n: m[3].trim(), q: q * 1e3, u: "ml" };
     return { n: m[3].trim(), q, u };
   }, autoAisle2 = function(k) {
-    let best = -1, bl = 0;
+    let n = OTH, bl = 0;
     for (const [a, ws] of AKW) for (const w of ws.split(" ")) if (w && k.includes(w) && w.length > bl) {
-      best = a;
+      n = a;
       bl = w.length;
     }
-    const n = best < 0 ? OTH : AISLES[best];
     return AL.includes(n) ? n : OTH;
   }, aisleOf2 = function(n) {
     const k = String(n).toLowerCase();
@@ -586,7 +585,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (x.t) o.t = String(x.t);
     if (/^https?:\/\//.test(x.l || "")) o.l = x.l;
     if (/^data:image\//.test(x.img || "")) o.img = x.img;
-    else if (Number.isInteger(x.b) && x.b >= 0 && x.b < NB) o.b = x.b;
+    else if (Number.isInteger(x.b) && x.b >= 0 && (x.b < NB || R0.some((r) => r.b === x.b))) o.b = x.b;
     if (Array.isArray(x.st)) o.st = x.st.filter((u) => /^data:image\//.test(u));
     return o;
   }, applyState2 = function(d) {
@@ -612,7 +611,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       AS = {};
       AL = Array.isArray(d.aisleList) && d.aisleList.length ? d.aisleList.map(String) : [...AISLES];
       for (const [k, v] of Object.entries(d.aisles || {})) {
-        const n = Number.isInteger(v) ? AISLES[v] : typeof v == "string" ? v : null;
+        const n = Number.isInteger(v) ? AISLES1[v] : typeof v == "string" ? v : null;
         if (n) AS[k.toLowerCase()] = n;
       }
       PR = d.prices ? {} : __spreadValues({}, PR0);
@@ -634,6 +633,15 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         });
         if (up) setTimeout(() => toast2(up + " Rezepte haben jetzt Schritt-f\xFCr-Schritt-Anleitungen"), 1400);
       }
+      if (sd2 < 5 && AL.join("|") == AISLES1.join("|")) AL = [...AISLES];
+      if (sd2 < 6) R.forEach((r) => {
+        if (r.img || r.b != null) return;
+        const o = R0.find((x) => x.n == r.n && x.v0 >= 4 && x.b != null);
+        if (o) {
+          r.b = o.b;
+          if (r.st && !r.st.length) r.st = [];
+        }
+      });
       if (sd2 < 4) {
         const rn = (c) => c == "Dessert" ? "S\xFC\xDFspeisen" : c;
         R.forEach((r) => {
@@ -878,7 +886,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   });
   const CR = [{ "a": "HaJunkiyada", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Salmon_with_garlic_and_herbs%2C_crushed_potatoes_and_peas.jpg" }, { "a": "Tony Webster", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Indian_Food_-_Chana_Masala_and_Naan_%2853372325644%29.jpg" }, { "a": "hozinja", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Spaghetti_bolognese_%28hozinja%29.jpg" }, { "a": "Charles Haynes", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Risotto_%2814775679432%29.jpg" }, { "a": "Leipnizkeks", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Wiener_Schnitzel.jpg" }, { "a": "Mateusz Gie\u0142czy\u0144ski", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Fish_sticks_dinner.JPG" }, { "a": "Schellenberg", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Lasagna_al_forno.jpg" }, { "a": "Jon Sullivan", "l": "Gemeinfrei", "u": "https://commons.wikimedia.org/wiki/File:Chicken_stir_fry.jpg" }, { "a": "Hadonos", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Quiche_se_%C5%A1pen%C3%A1tem.jpg" }, { "a": "Sharon Chen", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-2_%2829906187781%29.jpg" }, { "a": "Benreis", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Roulade_Kloesse_Zur_Linde_Wilmersreuth.JPG" }, { "a": "Jameres", "l": "Gemeinfrei", "u": "https://commons.wikimedia.org/wiki/File:Sauerbraten_with_potato_dumplings.jpg" }, { "a": "Benreis", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Rindergulasch_mit_Polenta.jpg" }, { "a": "Elmschrat", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:1-K%C3%B6nigsberger_Klopse.jpg" }, { "a": "Wiki der Wikinger", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:K%C3%A4sesp%C3%A4tzle.jpg" }, { "a": "Martin van Baal", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Reibekuchen_mit_Apfelmus.jpg" }, { "a": "Jan Homann", "l": "Gemeinfrei", "u": "https://commons.wikimedia.org/wiki/File:Pfannkuchen_mit_Zucker.jpg" }, { "a": "Rainer Zenz", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Buletten.jpg" }, { "a": "Dr. Bernd Gross", "l": "CC BY-SA 3.0 de", "u": "https://commons.wikimedia.org/wiki/File:Kohlroulade.JPG" }, { "a": "Kobako", "l": "CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:Schweinsbraten.jpg" }];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-  const IMG = typeof IMGS != "undefined" ? IMGS : null, ipath = (i) => IMG ? IMG[i] : "img/".concat(i, ".jpg");
+  const IMG = typeof IMGS != "undefined" ? IMGS : null, ipath = (i) => IMG ? i < IMG.length ? IMG[i] : "img/r/".concat(i, ".jpg") : "img/".concat(i, ".jpg");
   const NOIMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Crect width='100' height='80' fill='%23f8e7ef'/%3E%3Cg transform='translate%2832 18%29 scale%281.5%29' fill='none' stroke='%23c98aa6' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 11.2 17.2 3.6'/%3E%3Cellipse cx='18' cy='2.6' rx='1.3' ry='1.9' transform='rotate%2832 18 2.6%29' fill='%23c98aa6'/%3E%3Cpath d='M4.5 11h15v5.5a3.5 3.5 0 0 1-3.5 3.5H8a3.5 3.5 0 0 1-3.5-3.5z' fill='%23c98aa6'/%3E%3Cpath d='M3 11h18M2.3 13.2h2.2M19.5 13.2h2.2'/%3E%3C/g%3E%3C/svg%3E";
   const src = (i) => R[i].img || (R[i].b != null ? ipath(R[i].b) : NOIMG), pic = (i, c = "", pos = "") => '<img class="ph '.concat(c, '" src="').concat(src(i), '" alt="').concat(esc(R[i].n), '" loading="lazy"').concat(pos ? ' style="object-position:'.concat(pos, '"') : "", ">");
   const LOCK = (on) => '<svg viewBox="0 0 24 24" fill="none" stroke="'.concat(on ? "#9b2457" : "#b0ada5", '" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2" ').concat(on ? 'fill="#9b2457"' : "", '/><path d="M8 11V7a4 4 0 0 1 8 0').concat(on ? "v4" : "", '"/></svg>');
@@ -949,19 +957,25 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   };
   const fq = (q, u) => q == null ? "" : u == "g" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " kg" : u == "ml" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " l" : (+q.toFixed(2) + "").replace(".", ",") + (u ? " " + u : "");
   let SH = { chk: {}, own: {}, ord: {} }, SI = "", SP = "", PR = {}, pe = null, AS = {};
-  const AISLES = ["Obst & Gem\xFCse", "Brot & Backwaren", "K\xFChlregal", "Fleisch & Fisch", "Tiefk\xFChl", "Nudeln, Reis & Getreide", "Konserven & So\xDFen", "Gew\xFCrze, \xD6l & Backzutaten", "S\xFC\xDFes & Kaffee", "Getr\xE4nke", "Drogerie & Haushalt", "Sonstiges"];
+  const AISLES = ["Gew\xFCrze", "Obst & Gem\xFCse", "Fleisch & Fisch", "Brot & Backwaren", "Nudeln, Reis & Getreide", "Konserven & So\xDFen", "S\xFC\xDFigkeiten", "Drogerie & Haushalt", "Butter, Joghurt, Parmesan", "Kaffee, M\xFCsli und Haferflocken", "Milch und Sahne", "K\xE4se und Wurst", "Backzutaten", "Maultaschen, Gnocchi, Sp\xE4tzle", "Sonstiges", "Tiefk\xFChl"];
+  const AISLES1 = ["Obst & Gem\xFCse", "Brot & Backwaren", "K\xFChlregal", "Fleisch & Fisch", "Tiefk\xFChl", "Nudeln, Reis & Getreide", "Konserven & So\xDFen", "Gew\xFCrze, \xD6l & Backzutaten", "S\xFC\xDFes & Kaffee", "Getr\xE4nke", "Drogerie & Haushalt", "Sonstiges"];
   const AKW = [
-    [0, "apfel \xE4pfel birne banane zitrone limette orange beere traube kiwi mango ananas obst salat tomate gurke paprika zucchini aubergine karotte m\xF6hre kartoffel zwiebel knoblauch lauch porree sellerie spinat brokkoli blumenkohl kohl pilz champignon erbse bohne mais k\xFCrbis rucola avocado ingwer kr\xE4uter petersilie schnittlauch basilikum dill thymian rosmarin minze koriander radieschen spargel fenchel rote bete s\xFC\xDFkartoffel fr\xFChlingszwiebel schalotte chili"],
-    [1, "brot br\xF6tchen toast baguette brezel croissant wrap tortilla fladenbrot"],
-    [2, "milch sahne schmand quark joghurt butter k\xE4se parmesan mozzarella feta mascarpone ricotta frischk\xE4se ei eier cr\xE8me creme b\xE9chamel m\xFCrbeteig bl\xE4tterteig hefeteig pizzateig tofu margarine"],
-    [3, "fleisch hack rind schwein h\xE4hnchen huhn pute kalb schnitzel wurst schinken speck salami lachs fisch seelachs thunfisch garnele kabeljau forelle filet bratwurst lamm"],
-    [4, "tiefk\xFChl tk- gefroren eis fischst\xE4bchen pommes"],
-    [5, "nudel spaghetti penne lasagne reis risotto couscous bulgur quinoa haferflocken m\xFCsli linsen kichererbse graupen gnocchi sp\xE4tzle tortellini"],
-    [6, "dose passiert konserve kokosmilch tomatenmark ketchup senf mayonnaise br\xFChe fond sojaso\xDFe so\xDFe sauce pesto oliven kapern"],
-    [7, "salz pfeffer gew\xFCrz paprikapulver curry zimt muskat oregano \xF6l essig mehl zucker backpulver hefe vanille st\xE4rke paniermehl semmelbr\xF6sel honig sirup"],
-    [8, "schokolade kakao keks biskuit l\xF6ffelbiskuit kaffee espresso tee marmelade nuss mandel"],
-    [9, "wasser saft wein bier limo cola sprudel"],
-    [10, "sp\xFClmittel papier folie seife shampoo zahnpasta waschmittel m\xFCllbeutel"]
+    ["Gew\xFCrze", "salz pfeffer gew\xFCrz paprikapulver currypulver curry zimt muskat oregano kreuzk\xFCmmel k\xFCmmel majoran lorbeer wacholder pfefferk\xF6rner chilipulver knoblauchpulver gyrosgew\xFCrz brotgew\xFCrz kr\xE4uter italienische nelken \xF6l oliven\xF6l sesam\xF6l essig weinessig rotweinessig wei\xDFweinessig balsamico"],
+    ["Obst & Gem\xFCse", "apfel \xE4pfel birne banane zitrone limette orange beere traube kiwi mango ananas obst salat kopfsalat tomate gurke paprika zucchini aubergine karotte m\xF6hre kartoffel zwiebel knoblauch lauch porree sellerie suppengr\xFCn spinat brokkoli blumenkohl kohl wirsing kohlrabi pilz champignon erbse bohne k\xFCrbis hokkaido rucola avocado ingwer petersilie schnittlauch basilikum dill thymian rosmarin minze koriander radieschen spargel fenchel bete s\xFC\xDFkartoffel fr\xFChlingszwiebel schalotte chili sprossen"],
+    ["Fleisch & Fisch", "fleisch hack hackfleisch rind rinder schwein h\xE4hnchen huhn suppenhuhn pute kalb schnitzel roastbeef schmorbraten nacken kotelett filet br\xE4t kutteln kassler kasseler bratwurst bratw\xFCrste curryw\xFCrste knochen markknochen lamm lachs fisch seelachs thunfisch garnele kabeljau forelle felchen"],
+    ["Brot & Backwaren", "brot br\xF6tchen toast toastbrot baguette brezel laugen croissant wrap tortilla pita fladenbrot hefezopf weckle burgerbr\xF6tchen"],
+    ["Nudeln, Reis & Getreide", "nudel nudeln spaghetti penne makkaroni bandnudeln h\xF6rnchennudeln suppennudeln lasagne reis milchreis risotto couscous bulgur quinoa linsen kichererbse graupen mie udon"],
+    ["Konserven & So\xDFen", "dose konserve passiert st\xFCckige tomatenmark kokosmilch ketchup senf mayonnaise remoulade br\xFChe rinderbr\xFChe gem\xFCsebr\xFChe fleischbr\xFChe h\xFChnerbr\xFChe fond rinderfond sojaso\xDFe so\xDFe chili-so\xDFe sauce pesto oliven kapern ajvar mais kidneybohnen gew\xFCrzgurken gurkenwasser cornichons silberzwiebeln preiselbeeren sauerkraut apfelmus kompott kirschen spargelst\xFCcke ananasscheiben"],
+    ["S\xFC\xDFigkeiten", "schokolade keks gummi chips"],
+    ["Drogerie & Haushalt", "rouladennadeln sp\xFClmittel papier backpapier folie alufolie seife shampoo zahnpasta waschmittel m\xFCllbeutel"],
+    ["Butter, Joghurt, Parmesan", "butter kr\xE4uterbutter butterschmalz schmalz margarine joghurt parmesan"],
+    ["Kaffee, M\xFCsli und Haferflocken", "kaffee espresso tee m\xFCsli haferflocken cornflakes marmelade honig"],
+    ["Milch und Sahne", "milch sahne schmand quark kr\xE4uterquark saure sahne cr\xE8me creme fra\xEEche frischk\xE4se mascarpone ricotta b\xE9chamel ei eier"],
+    ["K\xE4se und Wurst", "k\xE4se bergk\xE4se gouda emmentaler cheddar mozzarella feta ziegenk\xE4se camembert raclettek\xE4se wurst w\xFCrstchen wienerle saitenw\xFCrstle schinken speck speckw\xFCrfel salami lyoner schwarzwurst fleischk\xE4se leberk\xE4se"],
+    ["Backzutaten", "mehl zucker puderzucker hagelzucker vanillezucker backpulver hefe vanille puddingpulver st\xE4rke speisest\xE4rke paniermehl semmelbr\xF6sel kakao rosinen mandel mandelbl\xE4ttchen waln\xFCsse nuss n\xFCsse sesam k\xFCrbiskerne l\xF6ffelbiskuit printen"],
+    ["Maultaschen, Gnocchi, Sp\xE4tzle", "maultaschen gnocchi sp\xE4tzle schupfnudeln tortellini pizzateig bl\xE4tterteig m\xFCrbeteig tofu"],
+    ["Tiefk\xFChl", "tiefk\xFChl tk- gefroren eis fischst\xE4bchen pommes"],
+    ["Sonstiges", "wein rotwein wei\xDFwein bier wasser mineralwasser saft trollinger"]
   ];
   let AL = [...AISLES], gs = false, GN = "";
   const OTH = "Sonstiges";
@@ -1565,7 +1579,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
   });
   const R0 = JSON.parse(JSON.stringify(R)), C0 = [...CATS], RU0 = JSON.parse(JSON.stringify(RU));
-  const SDV = 4;
+  const SDV = 5;
   let idb = null, ready = false, st = null;
   const toData = (u) => fetch(u).then((r) => r.blob()).then((b) => new Promise((res) => {
     const rd = new FileReader();
