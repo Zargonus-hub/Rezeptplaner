@@ -27,6 +27,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .btn.xfer{width:100%;margin:0 0 12px;border-color:#ebc2d5;color:var(--acc);background:#fbf1f6;font-weight:700}
 .lsl{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.btn.lsb{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%}.btn.lsb small{color:var(--mut);font-weight:500}
 .sl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sl.lp{background:#fbf1f6;transition:background .3s .15s}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;align-items:center}.sug:empty{display:none}.sgl{font-size:12px;color:var(--mut);width:100%}.chip.sg{padding:5px 11px;font-size:13px;color:var(--acc);border-color:#ebc2d5;background:#fbf1f6}
 .nvh{border:0;background:none;color:var(--acc);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0}.day.t{background:#fbf1f6;border-radius:14px;box-shadow:inset 3px 0 0 var(--acc);padding-left:8px;padding-right:4px}.day.t .d{color:var(--acc)}
 .day{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.day .t{width:54px;height:54px;border-radius:14px;flex:none;background:var(--bg)}.day .d{width:30px;font-weight:700;font-size:13px}.day .d small{display:block;color:var(--mut);font-weight:400}.day .n{flex:1;font-weight:600;font-size:14px}
 .lk{border:0;background:none;cursor:pointer;padding:8px;border-radius:10px}.lk svg{width:20px;height:20px;display:block}.lk.on{background:#f8e7ef} .mlk{position:absolute;top:2px;right:2px;width:24px;height:24px;padding:4px;border:0;border-radius:50%;background:rgba(255,255,255,.88);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0003}.mlk svg{width:15px;height:15px;display:block}.mlk.on{background:#f8e7ef}@media(max-width:599px){.mlk{width:20px;height:20px;padding:3px;top:1px;right:1px}.mlk svg{width:13px;height:13px}}
@@ -439,6 +440,21 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       if (typeof x == "string") l[k] = { id: "o" + k + Date.now(), n: x, p: null };
     });
     return l;
+  }, hrec2 = function(n, p, b) {
+    const k = n.trim().toLowerCase();
+    if (!k) return;
+    const o = SH.hist[k] || (SH.hist[k] = { n: n.trim(), c: 0, t: 0 });
+    if (b) o.c++;
+    o.t = Date.now();
+    if (p != null) o.p = p;
+    const ks = Object.keys(SH.hist);
+    if (ks.length > 400) ks.sort((a, b2) => SH.hist[a].c - SH.hist[b2].c || SH.hist[a].t - SH.hist[b2].t).slice(0, ks.length - 400).forEach((x) => delete SH.hist[x]);
+  }, sugs2 = function() {
+    const { it } = shopItems2(), have = new Set(it.filter((x) => !x.on).map((x) => x.n.toLowerCase())), q = SI.trim().toLowerCase();
+    let l = Object.entries(SH.hist).filter(([k]) => !have.has(k) && (!q || k.includes(q)) && k != q);
+    l.sort((a, b) => (q ? b[0].startsWith(q) - a[0].startsWith(q) : 0) || b[1].c - a[1].c || b[1].t - a[1].t);
+    l = l.slice(0, q ? 8 : 6);
+    return l.length ? '<span class="sgl">'.concat(q ? "Passt dazu" : "Schon mal gekauft", "</span>") + l.map(([k, o]) => '<button class="chip sg" data-a="sugadd" data-v="'.concat(esc(k), '">+ ').concat(esc(o.n), "</button>")).join("") : "";
   }, curL2 = function() {
     return SH.cur != "w" && SH.lists.find((l) => l.id == SH.cur) || null;
   }, vkey2 = function() {
@@ -467,7 +483,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       wkk = "L:" + L.id;
       it = ownList2(wkk).map((x) => {
         var _a;
-        return { id: "own|" + x.id, n: x.n, q: x.q || "", from: x.f || "Eigener Eintrag", own: x.id, p: (_a = x.p) != null ? _a : null };
+        return { id: "own|" + x.id, n: x.n, q: x.q || "", from: x.f || "", own: x.id, p: (_a = x.p) != null ? _a : null };
       });
     } else {
       wkk = key(w[0]);
@@ -510,7 +526,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     $("sub").textContent = L ? "".concat(it.length, " ").concat(it.length == 1 ? "Eintrag" : "Eintr\xE4ge", " in \u201E").concat(L.n, "\u201C") : days.length ? "".concat(it.length, " Eintr\xE4ge f\xFCr ").concat(days.length, " geplante Gerichte") : "Noch nichts geplant in dieser Woche";
     const ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear()), open = it.filter((x) => !x.on), done = it.filter((x) => x.on);
     const sum = (l) => l.reduce((a, x) => a + (x.p || 0), 0), np = it.filter((x) => x.p == null).length;
-    const row = (x) => '<div class="sl '.concat(x.on ? "on" : "", '" data-a="chk" data-v="').concat(esc(x.id), '" data-sid="').concat(esc(x.id), '" role="checkbox" aria-checked="').concat(x.on, '">').concat(x.on || SH.mode == "aisle" ? "" : '<span class="hd" aria-label="Ziehen zum Sortieren">'.concat(HD, "</span>"), '<span class="bx">').concat(x.on ? "\u2713" : "", '</span><div class="n">').concat(esc(x.n), "<small>").concat(esc(x.from)).concat(x.q ? " \xB7 " + esc(x.q) : "", '</small></div><button class="pz ').concat(x.p == null ? "no" : "", '" data-a="price" data-v="').concat(esc(x.id), '" aria-label="Preis bearbeiten">').concat(x.p == null ? "+ \u20AC" : eur(x.p), "</button></div>");
+    const row = (x) => '<div class="sl '.concat(x.on ? "on" : "", '" data-a="chk" data-v="').concat(esc(x.id), '" data-sid="').concat(esc(x.id), '" role="checkbox" aria-checked="').concat(x.on, '">').concat(x.on || SH.mode == "aisle" ? "" : '<span class="hd" aria-label="Ziehen zum Sortieren">'.concat(HD, "</span>"), '<span class="bx">').concat(x.on ? "\u2713" : "", '</span><div class="n">').concat(esc(x.n), "<small>").concat(esc([x.from, x.q].filter(Boolean).join(" \xB7 ")), '</small></div><button class="pz ').concat(x.p == null ? "no" : "", '" data-a="price" data-v="').concat(esc(x.id), '" aria-label="Preis bearbeiten">').concat(x.p == null ? "+ \u20AC" : eur(x.p), "</button></div>");
     const chips = '<div class="chips lsc"><button class="chip '.concat(L ? "" : "on", '" data-a="slist" data-v="w">Wochenplan</button>').concat(SH.lists.map((l) => {
       const n = lopen2(l);
       return '<button class="chip '.concat(L && L.id == l.id ? "on" : "", '" data-a="slist" data-v="').concat(esc(l.id), '">').concat(esc(l.n)).concat(n ? '<span class="cnt">'.concat(n, "</span>") : "", "</button>");
@@ -518,7 +534,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return chips + (L ? '<div class="nv cur lhd"><div class="nvt"><b>'.concat(esc(L.n), '</b><button class="nvh" data-a="ledit">Liste bearbeiten</button></div></div>') : "") + "".concat(L ? "" : (() => {
       const isC = key(w[0]) == key(mon(today));
       return '<div class="nv '.concat(isC ? "cur" : "", '"><button data-a="snav" data-v="-1" aria-label="Vorige Woche">\u2039</button><div class="nvt"><b>').concat(ttl, "</b>").concat(isC ? '<span class="nvb">Diese Woche</span>' : '<button class="nvh" data-a="today">Zur aktuellen Woche</button>', '</div><button data-a="snav" data-v="1" aria-label="N\xE4chste Woche">\u203A</button></div>');
-    })(), "\n").concat(L ? "" : '<div class="hh"><span>Mengen f\xFCr '.concat(HP, " ").concat(HP == 1 ? "Person" : "Personen", '</span><button class="lnkb" data-a="goset" data-v="hh">\xE4ndern</button></div>'), "\n").concat(it.length ? '<div class="tot"><div><small>Summe ca.</small><b>'.concat(eur(sum(it)), "</b></div><div><small>noch offen</small><b>").concat(eur(sum(open)), "</b></div>").concat(np ? "<p>".concat(np, " ").concat(np == 1 ? "Eintrag" : "Eintr\xE4ge", " ohne Preis. Tippe auf \u201E+ \u20AC\u201C.</p>") : "", "</div>") : "").concat(!L && open.length ? '<button class="btn xfer" data-a="xfer">In eine Einkaufsliste \xFCbertragen \u203A</button>' : "", '\n<div class="own f"><input type="text" id="sin" value="').concat(esc(SI), '" placeholder="').concat(L ? "Artikel hinzuf\xFCgen" : "Eigener Eintrag", ', z. B. Milch" aria-label="Eintrag hinzuf\xFCgen" autocomplete="off"><input type="text" id="sip" inputmode="decimal" value="').concat(esc(SP), '" placeholder="\u20AC" aria-label="Preis"><button class="btn" data-a="addown">+</button></div>\n').concat(it.length ? "" : '<p class="note">'.concat(L ? "Diese Liste ist noch leer. \xDCbertrage Artikel aus dem Wochenplan oder trage oben welche ein." : "Plane im Planer Gerichte f\xFCr diese Woche, dann erscheinen hier ihre Zutaten.", "</p>")).concat(it.length ? '<div class="seg" style="margin:6px 0 4px"><button class="'.concat(SH.mode != "aisle" ? "on" : "", '" data-a="smode" data-v="own">Eigene Reihenfolge</button><button class="').concat(SH.mode == "aisle" ? "on" : "", '" data-a="smode" data-v="aisle">Nach G\xE4ngen im Laden</button></div>').concat(SH.mode == "aisle" ? '<div style="text-align:right"><button class="lnkb" data-a="gedit">G\xE4nge und Reihenfolge bearbeiten</button></div>' : "") : "", '<div id="slo">').concat(SH.mode == "aisle" ? groups().map((g) => {
+    })(), "\n").concat(L ? "" : '<div class="hh"><span>Mengen f\xFCr '.concat(HP, " ").concat(HP == 1 ? "Person" : "Personen", '</span><button class="lnkb" data-a="goset" data-v="hh">\xE4ndern</button></div>'), "\n").concat(it.length ? '<div class="tot"><div><small>Summe ca.</small><b>'.concat(eur(sum(it)), "</b></div><div><small>noch offen</small><b>").concat(eur(sum(open)), "</b></div>").concat(np ? "<p>".concat(np, " ").concat(np == 1 ? "Eintrag" : "Eintr\xE4ge", " ohne Preis. Tippe auf \u201E+ \u20AC\u201C.</p>") : "", "</div>") : "").concat(!L && open.length ? '<button class="btn xfer" data-a="xfer">In eine Einkaufsliste \xFCbertragen \u203A</button>' : "", '\n<div class="own f"><input type="text" id="sin" value="').concat(esc(SI), '" placeholder="').concat(L ? "Artikel hinzuf\xFCgen" : "Eigener Eintrag", ', z. B. Milch" aria-label="Eintrag hinzuf\xFCgen" autocomplete="off"><input type="text" id="sip" inputmode="decimal" value="').concat(esc(SP), '" placeholder="\u20AC" aria-label="Preis"><button class="btn" data-a="addown">+</button></div><div class="sug" id="sug">').concat(sugs2(), "</div>\n").concat(it.length ? "" : '<p class="note">'.concat(L ? "Diese Liste ist noch leer. \xDCbertrage Artikel aus dem Wochenplan oder trage oben welche ein." : "Plane im Planer Gerichte f\xFCr diese Woche, dann erscheinen hier ihre Zutaten.", "</p>")).concat(it.length ? '<div class="seg" style="margin:6px 0 4px"><button class="'.concat(SH.mode != "aisle" ? "on" : "", '" data-a="smode" data-v="own">Eigene Reihenfolge</button><button class="').concat(SH.mode == "aisle" ? "on" : "", '" data-a="smode" data-v="aisle">Nach G\xE4ngen im Laden</button></div>').concat(SH.mode == "aisle" ? '<div style="text-align:right"><button class="lnkb" data-a="gedit">G\xE4nge und Reihenfolge bearbeiten</button></div>' : "") : "", '<div id="slo">').concat(SH.mode == "aisle" ? groups().map((g) => {
       const l = open.filter((x) => aisleOf2(x.n) == g);
       return l.length ? '<p class="sec ais">'.concat(esc(g), "</p>") + l.map(row).join("") : "";
     }).join("") : open.map(row).join(""), "</div>").concat(done.length ? '<p class="sec">Erledigt ('.concat(done.length, ")</p>").concat(done.map(row).join("")) : "", "\n").concat(it.length ? '<p class="note">'.concat(SH.mode == "aisle" ? "Tippe auf den Preis, um den Gang einer Zutat zu \xE4ndern." : "Halte \u2261 gedr\xFCckt und zieh, um die Liste zu sortieren.", ' Lang auf einen Artikel tippen, um ihn auf eine andere Liste zu verschieben.</p><div class="bar"><button class="btn p" data-a="sshare">').concat(SHR, ' Teilen</button><button class="btn" data-a="copy">Kopieren</button></div><div class="bar"><button class="btn" data-a="unchk" ').concat(done.length ? "" : "disabled", ">Haken entfernen</button></div>") : "");
@@ -634,7 +650,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     RU = JSON.parse(JSON.stringify(RU0));
     plan = {};
     lock = {};
-    SH = { chk: {}, own: {}, ord: {}, lists: [], cur: "w" };
+    SH = { chk: {}, own: {}, ord: {}, lists: [], cur: "w", hist: {} };
     PR = __spreadValues({}, PR0);
     setM();
     const c0 = cur, v0 = view;
@@ -668,7 +684,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (Array.isArray(x.st)) o.st = x.st.filter((u) => /^data:image\//.test(u));
     return o;
   }, applyState2 = function(d) {
-    var _a, _b, _c, _d, _e, _f;
+    var _a, _b, _c, _d, _e, _f, _g;
     hist = [];
     det = null;
     F = null;
@@ -686,7 +702,12 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       lock = {};
       for (const [k, v] of Object.entries(d.plan || {})) if (Number.isInteger(v) && v >= 0 && v < R.length) plan[k] = v;
       for (const k of Object.keys(d.lock || {})) if (d.lock[k] && plan[k] != null) lock[k] = true;
-      SH = { chk: ((_a = d.shop) == null ? void 0 : _a.chk) || {}, own: ((_b = d.shop) == null ? void 0 : _b.own) || {}, ord: ((_c = d.shop) == null ? void 0 : _c.ord) || {}, mode: ((_d = d.shop) == null ? void 0 : _d.mode) == "aisle" ? "aisle" : "own", lists: Array.isArray((_e = d.shop) == null ? void 0 : _e.lists) ? d.shop.lists.filter((l) => l && typeof l.id == "string").map((l) => ({ id: l.id, n: String(l.n || "Liste") })) : [], cur: typeof ((_f = d.shop) == null ? void 0 : _f.cur) == "string" ? d.shop.cur : "w" };
+      SH = { chk: ((_a = d.shop) == null ? void 0 : _a.chk) || {}, own: ((_b = d.shop) == null ? void 0 : _b.own) || {}, ord: ((_c = d.shop) == null ? void 0 : _c.ord) || {}, mode: ((_d = d.shop) == null ? void 0 : _d.mode) == "aisle" ? "aisle" : "own", lists: Array.isArray((_e = d.shop) == null ? void 0 : _e.lists) ? d.shop.lists.filter((l) => l && typeof l.id == "string").map((l) => ({ id: l.id, n: String(l.n || "Liste") })) : [], cur: typeof ((_f = d.shop) == null ? void 0 : _f.cur) == "string" ? d.shop.cur : "w", hist: {} };
+      for (const [k, o] of Object.entries(((_g = d.shop) == null ? void 0 : _g.hist) || {})) if (o && typeof o.n == "string") {
+        const y = { n: o.n, c: Number.isInteger(o.c) && o.c > 0 ? o.c : 0, t: +o.t || 0 };
+        if (typeof o.p == "number" && o.p >= 0) y.p = o.p;
+        SH.hist[k.toLowerCase()] = y;
+      }
       AS = {};
       AL = Array.isArray(d.aisleList) && d.aisleList.length ? d.aisleList.map(String) : [...AISLES];
       for (const [k, v] of Object.entries(d.aisles || {})) {
@@ -837,7 +858,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     dg = null;
   };
-  var newId = newId2, ensureIds = ensureIds2, byId = byId2, baseRefs = baseRefs2, scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, csteps0 = csteps02, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, loadOnline = loadOnline2, ogrid = ogrid2, online = online2, oview = oview2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, curL = curL2, vkey = vkey2, mkList = mkList2, lopen = lopen2, putL = putL2, shopItems = shopItems2, shopText = shopText2, shop = shop2, psheet = psheet2, lsheet = lsheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, shFile = shFile2, offerShare = offerShare2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
+  var newId = newId2, ensureIds = ensureIds2, byId = byId2, baseRefs = baseRefs2, scaleIng = scaleIng2, weeks = weeks2, weights = weights2, wpick = wpick2, rnd = rnd2, toast = toast2, credit = credit2, form = form2, shrink = shrink2, lastCooked = lastCooked2, ago = ago2, csteps = csteps2, csteps0 = csteps02, wakeOn = wakeOn2, wakeOff = wakeOff2, cook = cook2, loadOnline = loadOnline2, ogrid = ogrid2, online = online2, oview = oview2, rgrid = rgrid2, recipes = recipes2, planner = planner2, ing = ing2, autoAisle = autoAisle2, aisleOf = aisleOf2, gsheet = gsheet2, ownList = ownList2, hrec = hrec2, sugs = sugs2, curL = curL2, vkey = vkey2, mkList = mkList2, lopen = lopen2, putL = putL2, shopItems = shopItems2, shopText = shopText2, shop = shop2, psheet = psheet2, lsheet = lsheet2, data = data2, csheet = csheet2, rsheet = rsheet2, rtext = rtext2, ssheet = ssheet2, dlFile = dlFile2, shareText = shareText2, plist = plist2, sheet = sheet2, draw = draw2, seed = seed2, clean = clean2, applyState = applyState2, stateObj = stateObj2, openDB = openDB2, save = save2, shFile = shFile2, offerShare = offerShare2, dTarget = dTarget2, dStart = dStart2, dEnd = dEnd2;
   const NB = typeof IMGS != "undefined" ? IMGS.length : 20;
   const R = [
     { "n": "Kr\xE4uterlachs mit Erbsen", "c": ["Hauptspeise", "Fisch"], "z": "300 g Lachsfilet, 1 Bund Kr\xE4uter, 300 g Erbsen, 500 g Kartoffeln, 1 Zitrone", "t": "Saftiger Ofenlachs mit Kr\xE4uterkruste, dazu Erbsen und Kartoffeln.", "p": 2, "tm": 30, "ss": [{ "t": "Kartoffeln sch\xE4len, in gleich gro\xDFe St\xFCcke schneiden und in Salzwasser etwa 20 Minuten weich kochen." }, { "t": "Backofen auf 200 \xB0C Ober-/Unterhitze vorheizen. Kr\xE4uter waschen, trocken sch\xFCtteln und fein hacken. Zitronenschale abreiben, Zitrone halbieren." }, { "t": "Lachsfilet trocken tupfen, mit Salz und Pfeffer w\xFCrzen und in eine gefettete Auflaufform legen. Mit etwas Zitronensaft betr\xE4ufeln." }, { "t": "Kr\xE4uter mit Zitronenschale und 1 EL \xD6l mischen und auf dem Lachs verteilen. Im Ofen 12 bis 15 Minuten garen, bis der Fisch innen gerade nicht mehr glasig ist." }, { "t": "Erbsen in wenig Salzwasser 4 Minuten garen, abgie\xDFen und mit etwas Butter und Pfeffer schwenken." }, { "t": "Kartoffeln abgie\xDFen, kurz ausdampfen lassen und mit Lachs, Erbsen und Zitronenspalten servieren." }] },
@@ -1035,7 +1056,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return norm(q).split(/\s+/).filter(Boolean).every((w) => h.includes(w));
   };
   const fq = (q, u) => q == null ? "" : u == "g" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " kg" : u == "ml" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " l" : (+q.toFixed(2) + "").replace(".", ",") + (u ? " " + u : "");
-  let SH = { chk: {}, own: {}, ord: {}, lists: [], cur: "w" }, LS = null, SI = "", SP = "", PR = {}, pe = null, AS = {};
+  let SH = { chk: {}, own: {}, ord: {}, lists: [], cur: "w", hist: {} }, LS = null, SI = "", SP = "", PR = {}, pe = null, AS = {};
   const AISLES = ["Gew\xFCrze", "Obst & Gem\xFCse", "Fleisch & Fisch", "Brot & Backwaren", "Nudeln, Reis & Getreide", "Konserven & So\xDFen", "S\xFC\xDFigkeiten", "Drogerie & Haushalt", "Butter, Joghurt, Parmesan", "Kaffee, M\xFCsli und Haferflocken", "Milch und Sahne", "K\xE4se und Wurst", "Backzutaten", "Maultaschen, Gnocchi, Sp\xE4tzle", "Sonstiges", "Tiefk\xFChl"];
   const AISLES1 = ["Obst & Gem\xFCse", "Brot & Backwaren", "K\xFChlregal", "Fleisch & Fisch", "Tiefk\xFChl", "Nudeln, Reis & Getreide", "Konserven & So\xDFen", "Gew\xFCrze, \xD6l & Backzutaten", "S\xFC\xDFes & Kaffee", "Getr\xE4nke", "Drogerie & Haushalt", "Sonstiges"];
   const AKW = [
@@ -1114,6 +1135,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   });
   let rb = 0;
   document.body.addEventListener("click", (e) => {
+    var _a, _b;
     if (e.target.closest("a") || Date.now() - noClick < 400) return;
     const t = e.target.closest("[data-a]");
     if (!t) return;
@@ -1444,6 +1466,10 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     } else if (a == "chk") {
       if (e.target.closest(".hd,.pz")) return;
       const id = vkey2() + "|" + v;
+      if (!SH.chk[id]) {
+        const x = shopItems2().it.find((y) => y.id == v);
+        if (x) hrec2(x.n, x.p, 1);
+      }
       if (e.target.closest(".x")) return;
       SH.chk[id] ? delete SH.chk[id] : SH.chk[id] = 1;
     } else if (a == "addown") {
@@ -1458,8 +1484,17 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         return;
       }
       ownList2(vkey2()).push({ id: "o" + Date.now().toString(36), n, p: pv });
+      hrec2(n, pv, 0);
       SI = "";
       SP = "";
+    } else if (a == "sugadd") {
+      const o = SH.hist[v];
+      if (!o) return;
+      const p = (_b = (_a = o.p) != null ? _a : PR[v]) != null ? _b : null;
+      ownList2(vkey2()).push({ id: "o" + Date.now().toString(36), n: o.n, p });
+      hrec2(o.n, null, 0);
+      SI = "";
+      toast2("\u201E".concat(o.n, "\u201C hinzugef\xFCgt"));
     } else if (a == "unchk") {
       const wkk = vkey2();
       Object.keys(SH.chk).filter((x) => x.startsWith(wkk + "|")).forEach((x) => delete SH.chk[x]);
@@ -1614,7 +1649,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "share", "oimp", "mv", "wv", "goset", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel", "lnew", "xfer", "mvq", "ledit", "lmvx", "lren", "ldel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "share", "oimp", "mv", "wv", "goset", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel", "lnew", "xfer", "mvq", "sugadd", "ledit", "lmvx", "lren", "ldel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
     if (e.target.id == "gnew") {
@@ -1664,7 +1699,10 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     const k = e.target.dataset.k;
     if (F && k) F[k] = e.target.value;
-    if (e.target.id == "sin") SI = e.target.value;
+    if (e.target.id == "sin") {
+      SI = e.target.value;
+      $("sug").innerHTML = sugs2();
+    }
     if (e.target.id == "sip") SP = e.target.value;
   });
   $("m").addEventListener("keydown", (e) => {
