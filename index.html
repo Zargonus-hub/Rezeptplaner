@@ -23,7 +23,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink);flex:1}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .bar{display:flex;gap:8px;margin-top:14px}
 .seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:10px}.seg button{flex:1;border:0;background:none;padding:8px;border-radius:10px;font:600 13px inherit;font-family:inherit;cursor:pointer;color:var(--mut)}.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0001}
-.nv{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.nv button{border:1px solid var(--line);background:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px}.nv b{font-size:15px}
+.nv{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.nv>button{border:1px solid var(--line);background:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px}.nv b{font-size:15px}.nvt{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}.nv.cur{background:linear-gradient(180deg,#f8e7ef,#fbf1f6);border-radius:18px;padding:8px;box-shadow:inset 0 0 0 1.5px #ebc2d5}.nv.cur b{color:var(--acc)}.nvb{font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:2px 9px;letter-spacing:.02em}.nvh{border:0;background:none;color:var(--acc);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0}.day.t{background:#fbf1f6;border-radius:14px;box-shadow:inset 3px 0 0 var(--acc);padding-left:8px;padding-right:4px}.day.t .d{color:var(--acc)}
 .day{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.day .t{width:54px;height:54px;border-radius:14px;flex:none;background:var(--bg)}.day .d{width:30px;font-weight:700;font-size:13px}.day .d small{display:block;color:var(--mut);font-weight:400}.day .n{flex:1;font-weight:600;font-size:14px}
 .lk{border:0;background:none;cursor:pointer;padding:8px;border-radius:10px}.lk svg{width:20px;height:20px;display:block}.lk.on{background:#f8e7ef} .mlk{position:absolute;top:2px;right:2px;width:24px;height:24px;padding:4px;border:0;border-radius:50%;background:rgba(255,255,255,.88);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0003}.mlk svg{width:15px;height:15px;display:block}.mlk.on{background:#f8e7ef}@media(max-width:599px){.mlk{width:20px;height:20px;padding:3px;top:1px;right:1px}.mlk svg{width:13px;height:13px}}
 .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mh{text-align:center;font-size:11px;color:var(--mut)}.mc{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg)}.mi{position:relative;padding-top:80%}.mi img{position:absolute;top:0;left:0;width:100%;height:100%}.mn{display:block;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:9px;line-height:1.25;font-weight:600;padding:3px 4px 4px;min-height:calc(2.5em + 7px);word-break:break-word;hyphens:auto;-webkit-hyphens:auto}.mc span{position:absolute;top:2px;left:4px;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000a}.mc.o{opacity:.3}.mc.l{outline:2.5px solid var(--acc);outline-offset:-2.5px}.mc.t span{background:var(--acc);border-radius:4px;padding:0 3px;text-shadow:none}
@@ -386,7 +386,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear());
       body = wvSeg() + w.map((d, i) => {
         const k = key(d), r = plan[k];
-        return '<div class="day" data-dk="'.concat(k, '"><div class="d">').concat(WD[i], "<small>").concat(d.getDate(), '.</small></div><div class="pk" data-a="pick" data-v="').concat(k, '">').concat(r != null ? pic(r, "t") : '<div class="t"></div>', '<div class="n">').concat(r != null ? esc(R[r].n) : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', '</div></div><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), "</button></div>");
+        return '<div class="day '.concat(k == key(today) ? "t" : "", '" data-dk="').concat(k, '"><div class="d">').concat(WD[i], "<small>").concat(d.getDate(), '.</small></div><div class="pk" data-a="pick" data-v="').concat(k, '">').concat(r != null ? pic(r, "t") : '<div class="t"></div>', '<div class="n">').concat(r != null ? esc(R[r].n) : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', '</div></div><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), "</button></div>");
       }).join("");
     } else {
       ttl = MN[cur.getMonth()] + " " + cur.getFullYear();
@@ -404,7 +404,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         return '<span class="'.concat(okR(r, k) ? "ok" : "bad", '">').concat(esc(r.c), " ").concat(k, "\xD7</span>");
       }).concat(TL.d != "off" ? ['<span class="'.concat(tb ? "bad" : "ok", '">Zeitlimit ').concat(tb ? tb + "\xD7 \xFCberschritten" : "eingehalten", "</span>")] : []).join(" \xB7 ");
     }).filter(Boolean).join("<br>") : "";
-    return '<div class="seg"><button class="'.concat(view == "w" ? "on" : "", '" data-a="view" data-v="w">Woche</button><button class="').concat(view == "m" ? "on" : "", '" data-a="view" data-v="m">Monat</button></div><div class="nv"><button data-a="nav" data-v="-1">\u2039</button><b>').concat(ttl, '</b><button data-a="nav" data-v="1">\u203A</button></div>').concat(body, '<div class="bar"><button class="btn p" data-a="rnd">Zuf\xE4llig f\xFCllen</button><button class="btn" data-a="undo" ').concat(hist.length ? "" : "disabled", '>R\xFCckg\xE4ngig</button></div><p class="note">Tippe auf ein Gericht, um es zu \xE4ndern').concat(view == "w" ? ", aufs Schloss, um es zu behalten" : "", '. Halte es gedr\xFCckt und zieh es auf einen anderen Tag, um zu tauschen. Zuf\xE4llig f\xFCllen bevorzugt Favoriten und meidet, was es in den letzten zwei Wochen gab.</p><div class="rules"><button class="lnk" data-a="rules">Regeln bearbeiten</button><b>Regeln</b><br>').concat(ru || (RU.length || TL.d != "off" ? "Plan noch nicht vollst\xE4ndig" : "Noch keine Regeln angelegt"), "</div>");
+    const isC = view == "w" ? key(mon(cur)) == key(mon(today)) : cur.getMonth() == today.getMonth() && cur.getFullYear() == today.getFullYear();
+    return '<div class="seg"><button class="'.concat(view == "w" ? "on" : "", '" data-a="view" data-v="w">Woche</button><button class="').concat(view == "m" ? "on" : "", '" data-a="view" data-v="m">Monat</button></div><div class="nv ').concat(isC ? "cur" : "", '"><button data-a="nav" data-v="-1" aria-label="Zur\xFCck">\u2039</button><div class="nvt"><b>').concat(ttl, "</b>").concat(isC ? '<span class="nvb">'.concat(view == "w" ? "Diese Woche" : "Dieser Monat", "</span>") : '<button class="nvh" data-a="today">'.concat(view == "w" ? "Zur aktuellen Woche" : "Zum aktuellen Monat", "</button>"), '</div><button data-a="nav" data-v="1" aria-label="Weiter">\u203A</button></div>').concat(body, '<div class="bar"><button class="btn p" data-a="rnd">Zuf\xE4llig f\xFCllen</button><button class="btn" data-a="undo" ').concat(hist.length ? "" : "disabled", '>R\xFCckg\xE4ngig</button></div><p class="note">Tippe auf ein Gericht, um es zu \xE4ndern').concat(view == "w" ? ", aufs Schloss, um es zu behalten" : "", '. Halte es gedr\xFCckt und zieh es auf einen anderen Tag, um zu tauschen. Zuf\xE4llig f\xFCllen bevorzugt Favoriten und meidet, was es in den letzten zwei Wochen gab.</p><div class="rules"><button class="lnk" data-a="rules">Regeln bearbeiten</button><b>Regeln</b><br>').concat(ru || (RU.length || TL.d != "off" ? "Plan noch nicht vollst\xE4ndig" : "Noch keine Regeln angelegt"), "</div>");
   }, ing2 = function(x) {
     var _a;
     x = x.trim();
@@ -473,7 +474,10 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     const ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear()), open = it.filter((x) => !x.on), done = it.filter((x) => x.on);
     const sum = (l) => l.reduce((a, x) => a + (x.p || 0), 0), np = it.filter((x) => x.p == null).length;
     const row = (x) => '<div class="sl '.concat(x.on ? "on" : "", '" data-a="chk" data-v="').concat(esc(x.id), '" data-sid="').concat(esc(x.id), '" role="checkbox" aria-checked="').concat(x.on, '">').concat(x.on || SH.mode == "aisle" ? "" : '<span class="hd" aria-label="Ziehen zum Sortieren">'.concat(HD, "</span>"), '<span class="bx">').concat(x.on ? "\u2713" : "", '</span><div class="n">').concat(esc(x.n), "<small>").concat(esc(x.from)).concat(x.q ? " \xB7 " + esc(x.q) : "", '</small></div><button class="pz ').concat(x.p == null ? "no" : "", '" data-a="price" data-v="').concat(esc(x.id), '" aria-label="Preis bearbeiten">').concat(x.p == null ? "+ \u20AC" : eur(x.p), "</button></div>");
-    return '<div class="nv"><button data-a="snav" data-v="-1" aria-label="Vorige Woche">\u2039</button><b>'.concat(ttl, '</b><button data-a="snav" data-v="1" aria-label="N\xE4chste Woche">\u203A</button></div>\n<div class="hh"><span>Mengen f\xFCr ').concat(HP, " ").concat(HP == 1 ? "Person" : "Personen", '</span><button class="lnkb" data-a="goset" data-v="hh">\xE4ndern</button></div>\n').concat(it.length ? '<div class="tot"><div><small>Summe ca.</small><b>'.concat(eur(sum(it)), "</b></div><div><small>noch offen</small><b>").concat(eur(sum(open)), "</b></div>").concat(np ? "<p>".concat(np, " ").concat(np == 1 ? "Eintrag" : "Eintr\xE4ge", " ohne Preis. Tippe auf \u201E+ \u20AC\u201C.</p>") : "", "</div>") : "", '\n<div class="own f"><input type="text" id="sin" value="').concat(esc(SI), '" placeholder="Eigener Eintrag, z. B. Milch" aria-label="Eigener Eintrag"><input type="text" id="sip" inputmode="decimal" value="').concat(esc(SP), '" placeholder="\u20AC" aria-label="Preis"><button class="btn" data-a="addown">+</button></div>\n').concat(it.length ? "" : '<p class="note">Plane im Planer Gerichte f\xFCr diese Woche, dann erscheinen hier ihre Zutaten.</p>').concat(it.length ? '<div class="seg" style="margin:6px 0 4px"><button class="'.concat(SH.mode != "aisle" ? "on" : "", '" data-a="smode" data-v="own">Eigene Reihenfolge</button><button class="').concat(SH.mode == "aisle" ? "on" : "", '" data-a="smode" data-v="aisle">Nach G\xE4ngen im Laden</button></div>').concat(SH.mode == "aisle" ? '<div style="text-align:right"><button class="lnkb" data-a="gedit">G\xE4nge und Reihenfolge bearbeiten</button></div>' : "") : "", '<div id="slo">').concat(SH.mode == "aisle" ? groups().map((g) => {
+    return "".concat((() => {
+      const isC = key(w[0]) == key(mon(today));
+      return '<div class="nv '.concat(isC ? "cur" : "", '"><button data-a="snav" data-v="-1" aria-label="Vorige Woche">\u2039</button><div class="nvt"><b>').concat(ttl, "</b>").concat(isC ? '<span class="nvb">Diese Woche</span>' : '<button class="nvh" data-a="today">Zur aktuellen Woche</button>', '</div><button data-a="snav" data-v="1" aria-label="N\xE4chste Woche">\u203A</button></div>');
+    })(), '\n<div class="hh"><span>Mengen f\xFCr ').concat(HP, " ").concat(HP == 1 ? "Person" : "Personen", '</span><button class="lnkb" data-a="goset" data-v="hh">\xE4ndern</button></div>\n').concat(it.length ? '<div class="tot"><div><small>Summe ca.</small><b>'.concat(eur(sum(it)), "</b></div><div><small>noch offen</small><b>").concat(eur(sum(open)), "</b></div>").concat(np ? "<p>".concat(np, " ").concat(np == 1 ? "Eintrag" : "Eintr\xE4ge", " ohne Preis. Tippe auf \u201E+ \u20AC\u201C.</p>") : "", "</div>") : "", '\n<div class="own f"><input type="text" id="sin" value="').concat(esc(SI), '" placeholder="Eigener Eintrag, z. B. Milch" aria-label="Eigener Eintrag"><input type="text" id="sip" inputmode="decimal" value="').concat(esc(SP), '" placeholder="\u20AC" aria-label="Preis"><button class="btn" data-a="addown">+</button></div>\n').concat(it.length ? "" : '<p class="note">Plane im Planer Gerichte f\xFCr diese Woche, dann erscheinen hier ihre Zutaten.</p>').concat(it.length ? '<div class="seg" style="margin:6px 0 4px"><button class="'.concat(SH.mode != "aisle" ? "on" : "", '" data-a="smode" data-v="own">Eigene Reihenfolge</button><button class="').concat(SH.mode == "aisle" ? "on" : "", '" data-a="smode" data-v="aisle">Nach G\xE4ngen im Laden</button></div>').concat(SH.mode == "aisle" ? '<div style="text-align:right"><button class="lnkb" data-a="gedit">G\xE4nge und Reihenfolge bearbeiten</button></div>' : "") : "", '<div id="slo">').concat(SH.mode == "aisle" ? groups().map((g) => {
       const l = open.filter((x) => aisleOf2(x.n) == g);
       return l.length ? '<p class="sec ais">'.concat(esc(g), "</p>") + l.map(row).join("") : "";
     }).join("") : open.map(row).join(""), "</div>").concat(done.length ? '<p class="sec">Erledigt ('.concat(done.length, ")</p>").concat(done.map(row).join("")) : "", "\n").concat(it.length ? '<p class="note">'.concat(SH.mode == "aisle" ? "Tippe auf den Preis, um den Gang einer Zutat zu \xE4ndern." : "Halte \u2261 gedr\xFCckt und zieh, um die Liste zu sortieren.", ' Preise gelten f\xFCr alle Wochen.</p><div class="bar"><button class="btn p" data-a="sshare">').concat(SHR, ' Teilen</button><button class="btn" data-a="copy">Kopieren</button></div><div class="bar"><button class="btn" data-a="unchk" ').concat(done.length ? "" : "disabled", ">Haken entfernen</button></div>") : "");
@@ -914,7 +918,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   const rp = (r) => r.p || 2, zl = (r) => r.z.split(/\n|,(?!\d)/).map((x) => x.trim()).filter(Boolean);
   const cnt = (u) => !/^(g|ml|EL|TL)$/i.test(u || "");
   const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], MN = ["Januar", "Februar", "M\xE4rz", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-  const today = /* @__PURE__ */ new Date();
+  let today = /* @__PURE__ */ new Date();
   today.setHours(0, 0, 0, 0);
   let tab = "r", cat = "Alle", det = null, view = "w", cur = new Date(today), plan = {}, lock = {}, hist = [];
   const $ = (id) => document.getElementById(id), key = (d) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), add = (d, n) => {
@@ -1030,6 +1034,16 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     toast2("Rezeptdatei gespeichert: " + fn);
   }
   let pk = null, pc = "Alle";
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    const n = /* @__PURE__ */ new Date();
+    n.setHours(0, 0, 0, 0);
+    if (key(n) != key(today)) {
+      today = n;
+      cur = new Date(today);
+      draw2();
+    }
+  });
   let rb = 0;
   document.body.addEventListener("click", (e) => {
     if (e.target.closest("a") || Date.now() - noClick < 400) return;
@@ -1060,11 +1074,14 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       conf = null;
       pe = null;
     } else if (a == "tab") {
+      if (v != tab && (v == "p" || v == "s")) cur = new Date(today);
       tab = v;
       det = null;
       F = null;
       od = null;
       rb = 0;
+    } else if (a == "today") {
+      cur = new Date(today);
     } else if (a == "cat") cat = v;
     else if (a == "det") {
       det = +v;
