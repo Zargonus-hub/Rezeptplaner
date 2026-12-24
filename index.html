@@ -259,24 +259,46 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     $("h").textContent = F.edit != null ? "Rezept bearbeiten" : "Neues Rezept";
     $("sub").textContent = "Titelbild, Bilder, Text, Zutaten, Link, Kategorien";
     const f = F;
-    return '<div class="f"><label>Titelbild <small>optional</small></label><div class="drop">'.concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<img src="'.concat(f.img || src(f.edit), '" alt="">') : CAM + "Foto aufnehmen oder ausw\xE4hlen", '<input type="file" accept="image/*" id="fimg" aria-label="Titelbild w\xE4hlen"></div>').concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<div style="text-align:right"><button class="lnkb" data-a="rmimg">Titelbild entfernen</button></div>' : "", '\n<label for="fn">Name</label><input type="text" id="fn" data-k="n" value="').concat(esc(f.n), '" placeholder="z. B. Ofenkartoffeln mit Quark">\n<label>Kategorien <small>mehrere m\xF6glich</small></label><div class="chips" style="flex-wrap:wrap;margin:0">').concat(CATS.map((c) => '<button class="chip '.concat(f.c.includes(c) ? "on" : "", '" data-a="fc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div>\n<button class="chip ').concat(f.sb ? "on" : "", '" style="margin:8px 0 0" data-a="fsb">').concat(f.sb ? "\u2713 " : "", 'Im Planer eine Beilage dazu planen</button><div class="nc"><input type="text" id="fnc" data-k="nc" value="').concat(esc(f.nc), '" placeholder="Neue Kategorie, z. B. Suppe"><button class="btn" data-a="addcat">Hinzuf\xFCgen</button></div>\n<label>Portionen <small>f\xFCr wie viele Personen gelten die Mengen</small></label><div class="stp" style="display:inline-flex"><button data-a="fp" data-v="-1" aria-label="weniger">\u2212</button><b>').concat(f.p, '</b><button data-a="fp" data-v="1" aria-label="mehr">+</button></div>\n<label>Zubereitungszeit <small>gesamt, in Minuten</small></label><div class="stp" style="display:inline-flex"><button data-a="ftm" data-v="-5" aria-label="weniger">\u2212</button><b style="min-width:80px">').concat(f.tm ? tmTxt(f.tm) : "keine", '</b><button data-a="ftm" data-v="5" aria-label="mehr">+</button></div>\n<label for="fz">Zutaten <small>eine pro Zeile oder mit Komma, Mengen vorne, z. B. 200 g Mehl</small></label><textarea id="fz" data-k="z" placeholder="500 g Kartoffeln&#10;250 g Quark&#10;Schnittlauch">').concat(esc(f.z), '</textarea>\n<div class="zbh"><label style="margin:0">Zubereitung</label><label class="sw"><input type="checkbox" id="fsm" ').concat(f.sm ? "checked" : "", "><i></i>Schritt f\xFCr Schritt</label></div>\n").concat(f.sm ? "".concat(f.ss.map((s, k) => '<div class="sst"><div class="ssh"><b>Schritt '.concat(k + 1, '</b><span><button data-a="ssmv" data-v="').concat(k, '|-1" aria-label="nach oben" ').concat(k ? "" : "disabled", '>\u2191</button><button data-a="ssmv" data-v="').concat(k, '|1" aria-label="nach unten" ').concat(k < f.ss.length - 1 ? "" : "disabled", '>\u2193</button><button data-a="ssdel" data-v="').concat(k, '" aria-label="Schritt l\xF6schen">\xD7</button></span></div><textarea data-ss="').concat(k, '" placeholder="').concat(s.ref ? "Optional: Hinweis zum Grundrezept" : "Was ist in diesem Schritt zu tun?", '">').concat(esc(s.t), '</textarea><select class="sel ssr" data-ssr="').concat(k, '" aria-label="Grundrezept f\xFCr Schritt ').concat(k + 1, '"><option value="">Kein Grundrezept</option>').concat(R.map((r, i) => i).filter((i) => R[i].c.includes(GR) && R[i].id != (f.edit != null && R[f.edit] ? R[f.edit].id : null)).map((i) => '<option value="'.concat(esc(R[i].id), '" ').concat(s.ref == R[i].id ? "selected" : "", ">Grundrezept: ").concat(esc(R[i].n), "</option>")).join(""), '</select><div class="ssi">').concat(s.img ? '<div class="th"><img src="'.concat(s.img, '" alt=""><button data-a="ssrm" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>') : '<label class="add" aria-label="Bild zu Schritt '.concat(k + 1, '">+<input type="file" accept="image/*" data-ssi="').concat(k, '"></label>'), "<small>").concat(s.img ? "Bild geh\xF6rt zu Schritt " + (k + 1) : "Bild zu diesem Schritt (optional)", "</small></div></div>")).join(""), '<div class="bar" style="margin-top:4px"><button class="btn" data-a="ssadd">+ Schritt hinzuf\xFCgen</button></div>') : '<textarea id="ft" data-k="t" style="min-height:130px" placeholder="Schritt f\xFCr Schritt beschreiben ...">'.concat(esc(f.t), '</textarea>\n<label>Bilder zur Beschreibung</label><div class="thumbs">').concat(f.st.map((u, k) => '<div class="th"><img src="'.concat(u, '" alt=""><button data-a="rmst" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>')).join(""), '<label class="add" style="margin:0" aria-label="Bilder hinzuf\xFCgen">+<input type="file" accept="image/*" multiple id="fst"></label></div>'), '\n<label for="fl">Video- oder Social-Media-Link</label><input type="url" id="fl" data-k="l" value="').concat(esc(f.l), '" placeholder="https://www.instagram.com/...">\n').concat(f.err ? '<p class="err">'.concat(esc(f.err), "</p>") : "", '<div class="bar"><button class="btn" data-a="cancel">Abbrechen</button><button class="btn p" data-a="save">Speichern</button></div><p class="note">Wird auf diesem Ger\xE4t gespeichert.</p></div>');
+    return '<div class="f"><label>Titelbild <small>optional</small></label><div class="drop">'.concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<img src="'.concat(f.img || src(f.edit), '" alt="">') : CAM + "Foto aufnehmen oder ausw\xE4hlen", '<input type="file" accept="image/*" id="fimg" aria-label="Titelbild w\xE4hlen"></div>').concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<div style="text-align:right"><button class="lnkb" data-a="rmimg">Titelbild entfernen</button></div>' : "", '\n<label for="fn">Name</label><input type="text" id="fn" data-k="n" value="').concat(esc(f.n), '" placeholder="z. B. Ofenkartoffeln mit Quark">\n<label>Kategorien <small>mehrere m\xF6glich</small></label><div class="chips" style="flex-wrap:wrap;margin:0">').concat(CATS.map((c) => '<button class="chip '.concat(f.c.includes(c) ? "on" : "", '" data-a="fc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div>\n<button class="chip ').concat(f.sb ? "on" : "", '" style="margin:8px 0 0" data-a="fsb">').concat(f.sb ? "\u2713 " : "", 'Im Planer eine Beilage dazu planen</button><div class="nc"><input type="text" id="fnc" data-k="nc" value="').concat(esc(f.nc), '" placeholder="Neue Kategorie, z. B. Suppe"><button class="btn" data-a="addcat">Hinzuf\xFCgen</button></div>\n<label>Portionen <small>f\xFCr wie viele Personen gelten die Mengen</small></label><div class="stp" style="display:inline-flex"><button data-a="fp" data-v="-1" aria-label="weniger">\u2212</button><b>').concat(f.p, '</b><button data-a="fp" data-v="1" aria-label="mehr">+</button></div>\n<label>Zubereitungszeit <small>gesamt, in Minuten</small></label><div class="stp" style="display:inline-flex"><button data-a="ftm" data-v="-5" aria-label="weniger">\u2212</button><b style="min-width:80px">').concat(f.tm ? tmTxt(f.tm) : "keine", '</b><button data-a="ftm" data-v="5" aria-label="mehr">+</button></div>\n<label for="fz">Zutaten <small>eine pro Zeile oder mit Komma, Mengen vorne, z. B. 200 g Mehl</small></label><textarea id="fz" data-k="z" placeholder="500 g Kartoffeln&#10;250 g Quark&#10;Schnittlauch">').concat(esc(f.z), '</textarea>\n<div class="zbh"><label style="margin:0">Zubereitung</label><label class="sw"><input type="checkbox" id="fsm" ').concat(f.sm ? "checked" : "", "><i></i>Schritt f\xFCr Schritt</label></div>\n").concat(f.sm ? "".concat(f.ss.map((s, k) => '<div class="sst"><div class="ssh"><b>Schritt '.concat(k + 1, '</b><span><button data-a="ssmv" data-v="').concat(k, '|-1" aria-label="nach oben" ').concat(k ? "" : "disabled", '>\u2191</button><button data-a="ssmv" data-v="').concat(k, '|1" aria-label="nach unten" ').concat(k < f.ss.length - 1 ? "" : "disabled", '>\u2193</button><button data-a="ssdel" data-v="').concat(k, '" aria-label="Schritt l\xF6schen">\xD7</button></span></div><textarea data-ss="').concat(k, '" placeholder="').concat(s.ref ? "Optional: Hinweis zum Grundrezept" : "Was ist in diesem Schritt zu tun?", '">').concat(esc(s.t), '</textarea><select class="sel ssr" data-ssr="').concat(k, '" aria-label="Grundrezept f\xFCr Schritt ').concat(k + 1, '"><option value="">Kein Grundrezept</option>').concat(R.map((r, i) => i).filter((i) => R[i].c.includes(GR) && R[i].id != (f.edit != null && R[f.edit] ? R[f.edit].id : null)).map((i) => '<option value="'.concat(esc(R[i].id), '" ').concat(s.ref == R[i].id ? "selected" : "", ">Grundrezept: ").concat(esc(R[i].n), "</option>")).join(""), '</select><button class="lnkb ssx" style="').concat(s.ref ? "" : "display:none;", 'margin:2px 0 6px" data-a="ssnoref" data-v="').concat(k, '">\xD7 Grundrezept entfernen</button><div class="ssi">').concat(s.img ? '<div class="th"><img src="'.concat(s.img, '" alt=""><button data-a="ssrm" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>') : '<label class="add" aria-label="Bild zu Schritt '.concat(k + 1, '">+<input type="file" accept="image/*" data-ssi="').concat(k, '"></label>'), "<small>").concat(s.img ? "Bild geh\xF6rt zu Schritt " + (k + 1) : "Bild zu diesem Schritt (optional)", "</small></div></div>")).join(""), '<div class="bar" style="margin-top:4px"><button class="btn" data-a="ssadd">+ Schritt hinzuf\xFCgen</button></div>') : '<textarea id="ft" data-k="t" style="min-height:130px" placeholder="Schritt f\xFCr Schritt beschreiben ...">'.concat(esc(f.t), '</textarea>\n<label>Bilder zur Beschreibung</label><div class="thumbs">').concat(f.st.map((u, k) => '<div class="th"><img src="'.concat(u, '" alt=""><button data-a="rmst" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>')).join(""), '<label class="add" style="margin:0" aria-label="Bilder hinzuf\xFCgen">+<input type="file" accept="image/*" multiple id="fst"></label></div>'), '\n<label for="fl">Video- oder Social-Media-Link</label><input type="url" id="fl" data-k="l" value="').concat(esc(f.l), '" placeholder="https://www.instagram.com/...">\n').concat(f.err ? '<p class="err">'.concat(esc(f.err), "</p>") : "", '<div class="bar"><button class="btn" data-a="cancel">Abbrechen</button><button class="btn p" data-a="save">Speichern</button></div><p class="note">Wird auf diesem Ger\xE4t gespeichert.</p></div>');
   }, shrink2 = function(file) {
     return new Promise((res) => {
-      const rd = new FileReader();
-      rd.onload = () => {
-        const im = new Image();
-        im.onload = () => {
-          const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas");
-          c.width = Math.round(im.width * k);
-          c.height = Math.round(im.height * k);
-          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-          res(c.toDataURL("image/jpeg", 0.82));
-        };
-        im.onerror = () => res("");
-        im.src = rd.result;
+      let done = false;
+      const fin = (v) => {
+        if (done) return;
+        done = true;
+        clearTimeout(to);
+        try {
+          U && URL.revokeObjectURL(U);
+        } catch (x) {
+        }
+        res(v);
       };
-      rd.onerror = () => res("");
-      rd.readAsDataURL(file);
+      const to = setTimeout(() => fin(""), 2e4);
+      let U = null;
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(im.width * k));
+          c.height = Math.max(1, Math.round(im.height * k));
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          fin(c.toDataURL("image/jpeg", 0.82));
+        } catch (x) {
+          fin("");
+        }
+      };
+      im.onerror = () => fin("");
+      try {
+        U = URL.createObjectURL(file);
+        im.src = U;
+      } catch (x) {
+        const rd = new FileReader();
+        rd.onload = () => {
+          im.src = rd.result;
+        };
+        rd.onerror = () => fin("");
+        rd.readAsDataURL(file);
+      }
     });
   }, lastCooked2 = function(i) {
     let b = R[i].lc ? pk2d(R[i].lc) : null;
@@ -1098,6 +1120,28 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return a.length ? "Regeln: " + a.join(", ") : "Keine Regeln, alles ist erlaubt";
   };
   const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  let busy = 0;
+  async function addPic(t, fn) {
+    if (busy) {
+      t.value = "";
+      return;
+    }
+    busy = 1;
+    toast2("Foto wird geladen \u2026");
+    const fs = [...t.files];
+    t.value = "";
+    let ok = 0;
+    for (const fl of fs) {
+      const u = await shrink2(fl);
+      if (u && F) {
+        fn(u);
+        ok++;
+      }
+    }
+    busy = 0;
+    if (!ok) toast2("Das Foto lie\xDF sich nicht laden. Bitte ein anderes w\xE4hlen.");
+    draw2();
+  }
   const HEART = (on) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="'.concat(on ? "#9b2457" : "none", '" stroke="').concat(on ? "#9b2457" : "currentColor", '" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>');
   const pk2d = (k) => {
     const [y, m, d] = k.split("-").map(Number);
@@ -1709,6 +1753,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       }
     } else if (a == "ssrm") {
       F.ss[+v].img = "";
+    } else if (a == "ssnoref") {
+      if (F.ss[+v]) delete F.ss[+v].ref;
     } else if (a == "rmimg") {
       F.img = "";
       F.rmimg = true;
@@ -1762,7 +1808,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "share", "oimp", "mv", "wv", "goset", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel", "pickb", "pickm", "fsb", "lnew", "xfer", "mvq", "sugadd", "ledit", "lmvx", "lren", "ldel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "share", "oimp", "mv", "wv", "goset", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel", "pickb", "pickm", "fsb", "ssnoref", "ssrm", "ssadd", "ssdel", "ssmv", "fdb", "lnew", "xfer", "mvq", "sugadd", "ledit", "lmvx", "lren", "ldel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
     if (e.target.id == "gnew") {
@@ -1885,28 +1931,29 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       return;
     }
     if (t.dataset.ssr != null) {
-      const s = F.ss[+t.dataset.ssr];
+      const k = +t.dataset.ssr, s = F.ss[k];
+      if (!s) return;
       if (t.value) s.ref = t.value;
       else delete s.ref;
-      draw2();
+      const box = t.closest(".sst"), ta = box && box.querySelector("textarea"), bx = box && box.querySelector(".ssx");
+      if (ta) ta.placeholder = s.ref ? "Optional: Hinweis zum Grundrezept" : "Was ist in diesem Schritt zu tun?";
+      if (bx) bx.style.display = s.ref ? "" : "none";
       return;
     }
-    if (t.dataset.ssi != null && t.files[0]) {
-      const k = +t.dataset.ssi, u = await shrink2(t.files[0]);
-      if (u && F && F.ss[k]) F.ss[k].img = u;
-      draw2();
+    if (t.dataset.ssi != null && t.files && t.files.length) {
+      const k = +t.dataset.ssi;
+      addPic(t, (u) => {
+        if (F.ss[k]) F.ss[k].img = u;
+      });
       return;
     }
-    if (t.id == "fimg" && t.files[0]) {
-      F.img = await shrink2(t.files[0]);
-      F.err = "";
-      draw2();
-    } else if (t.id == "fst" && t.files.length) {
-      for (const fl of t.files) {
-        const u = await shrink2(fl);
-        if (u) F.st.push(u);
-      }
-      draw2();
+    if (t.id == "fimg" && t.files && t.files.length) {
+      addPic(t, (u) => {
+        F.img = u;
+        F.err = "";
+      });
+    } else if (t.id == "fst" && t.files && t.files.length) {
+      addPic(t, (u) => F.st.push(u));
     }
   });
   $("m").addEventListener("keydown", (e) => {
