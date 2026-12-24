@@ -1308,8 +1308,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       } else {
         plan[pk] = +v;
         lock[pk] = true;
-        if (R[+v].c.includes(PH)) delete side[pk];
-        if (needB(+v) && dbIdx(+v) >= 0) side[pk] = dbIdx(+v);
+        if (!needB(+v)) delete side[pk];
+        else if (dbIdx(+v) >= 0) side[pk] = dbIdx(+v);
         toast2(R[+v].n + " eingeplant und gesperrt");
       }
     } else if (a == "slock") lock[pk] = !lock[pk];
