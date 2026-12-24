@@ -605,7 +605,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     return [r.n, [r.c.join(", "), "f\xFCr ".concat(rp(r), " ").concat(rp(r) == 1 ? "Person" : "Personen"), r.tm ? tmTxt(r.tm) : ""].filter(Boolean).join(" \xB7 "), "", "Zutaten:", ...z.map((x) => "- " + x), ...r.t ? ["", "Zubereitung:", r.t] : [], ...r.l ? ["", "Video: " + r.l] : [], "", "Geteilt aus dem Rezeptplaner"].join("\n");
   }, ssheet2 = function() {
     const r = R[shr];
-    $("sb").innerHTML = "<h3>\u201E".concat(esc(r.n), '\u201C teilen</h3><p style="margin:0 0 12px;color:var(--mut);font-size:13px">Als Text, z. B. f\xFCr WhatsApp oder Mail, oder als Rezeptdatei mit Bildern, die man im Rezeptplaner unter Daten \u2192 Import wieder einlesen kann.</p><div class="bar" style="flex-direction:column"><button class="btn p" data-a="shtxt">Als Text teilen</button><button class="btn" data-a="shfile">Als Rezeptdatei teilen (mit Bildern)</button><button class="btn" data-a="close">Abbrechen</button></div>');
+    $("sb").innerHTML = "<h3>\u201E".concat(esc(r.n), '\u201C teilen</h3><p style="margin:0 0 12px;color:var(--mut);font-size:13px">Als Text, z. B. f\xFCr WhatsApp oder Mail, oder als Rezeptdatei mit Bildern, die man im Rezeptplaner unter Einstellungen \u2192 Import wieder einlesen kann.</p><div class="bar" style="flex-direction:column"><button class="btn p" data-a="shtxt">Als Text teilen</button><button class="btn" data-a="shfile">Als Rezeptdatei teilen (mit Bildern)</button><button class="btn" data-a="close">Abbrechen</button></div>');
     $("sh").classList.add("on");
   }, dlFile2 = function(blob, fn) {
     const u = URL.createObjectURL(blob), ln = document.createElement("a");
