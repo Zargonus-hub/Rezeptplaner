@@ -28,6 +28,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .lsl{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.btn.lsb{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%}.btn.lsb small{color:var(--mut);font-weight:500}
 .sl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sl.lp{background:#fbf1f6;transition:background .3s .15s}
 .sug{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;align-items:center}.sug:empty{display:none}.sgl{font-size:12px;color:var(--mut);width:100%}.chip.sg{padding:5px 11px;font-size:13px;color:var(--acc);border-color:#ebc2d5;background:#fbf1f6}
+.sbx{display:block;font-size:12px;font-weight:600;color:var(--acc);margin-top:2px;cursor:pointer}.sbx.add{color:var(--mut);font-weight:500}.sbx.g{font-size:11px}
 .nvh{border:0;background:none;color:var(--acc);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0}.day.t{background:#fbf1f6;border-radius:14px;box-shadow:inset 3px 0 0 var(--acc);padding-left:8px;padding-right:4px}.day.t .d{color:var(--acc)}
 .day{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.day .t{width:54px;height:54px;border-radius:14px;flex:none;background:var(--bg)}.day .d{width:30px;font-weight:700;font-size:13px}.day .d small{display:block;color:var(--mut);font-weight:400}.day .n{flex:1;font-weight:600;font-size:14px}
 .lk{border:0;background:none;cursor:pointer;padding:8px;border-radius:10px}.lk svg{width:20px;height:20px;display:block}.lk.on{background:#f8e7ef} .mlk{position:absolute;top:2px;right:2px;width:24px;height:24px;padding:4px;border:0;border-radius:50%;background:rgba(255,255,255,.88);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0003}.mlk svg{width:15px;height:15px;display:block}.mlk.on{background:#f8e7ef}@media(max-width:599px){.mlk{width:20px;height:20px;padding:3px;top:1px;right:1px}.mlk svg{width:13px;height:13px}}
@@ -228,6 +229,20 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       w.forEach((d, i) => {
         if (!past(d)) plan[key(d)] = res[i];
       });
+      const used = new Set(w.map((d) => side[key(d)]).filter((x) => x != null));
+      w.forEach((d) => {
+        const k = key(d);
+        if (past(d) || lock[k] && plan[k] != null) return;
+        if (!needB(plan[k]) || !MB.length) {
+          delete side[k];
+          return;
+        }
+        const pool = MB.filter((i) => !used.has(i));
+        const c = pool.length ? pool : MB;
+        const x = c[Math.floor(Math.random() * c.length)];
+        side[k] = x;
+        used.add(x);
+      });
     });
     draw2();
     if (bad) toast2("Nicht alle Regeln lassen sich erf\xFCllen");
@@ -244,7 +259,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     $("h").textContent = F.edit != null ? "Rezept bearbeiten" : "Neues Rezept";
     $("sub").textContent = "Titelbild, Bilder, Text, Zutaten, Link, Kategorien";
     const f = F;
-    return '<div class="f"><label>Titelbild <small>optional</small></label><div class="drop">'.concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<img src="'.concat(f.img || src(f.edit), '" alt="">') : CAM + "Foto aufnehmen oder ausw\xE4hlen", '<input type="file" accept="image/*" id="fimg" aria-label="Titelbild w\xE4hlen"></div>').concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<div style="text-align:right"><button class="lnkb" data-a="rmimg">Titelbild entfernen</button></div>' : "", '\n<label for="fn">Name</label><input type="text" id="fn" data-k="n" value="').concat(esc(f.n), '" placeholder="z. B. Ofenkartoffeln mit Quark">\n<label>Kategorien <small>mehrere m\xF6glich</small></label><div class="chips" style="flex-wrap:wrap;margin:0">').concat(CATS.map((c) => '<button class="chip '.concat(f.c.includes(c) ? "on" : "", '" data-a="fc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div>\n<div class="nc"><input type="text" id="fnc" data-k="nc" value="').concat(esc(f.nc), '" placeholder="Neue Kategorie, z. B. Suppe"><button class="btn" data-a="addcat">Hinzuf\xFCgen</button></div>\n<label>Portionen <small>f\xFCr wie viele Personen gelten die Mengen</small></label><div class="stp" style="display:inline-flex"><button data-a="fp" data-v="-1" aria-label="weniger">\u2212</button><b>').concat(f.p, '</b><button data-a="fp" data-v="1" aria-label="mehr">+</button></div>\n<label>Zubereitungszeit <small>gesamt, in Minuten</small></label><div class="stp" style="display:inline-flex"><button data-a="ftm" data-v="-5" aria-label="weniger">\u2212</button><b style="min-width:80px">').concat(f.tm ? tmTxt(f.tm) : "keine", '</b><button data-a="ftm" data-v="5" aria-label="mehr">+</button></div>\n<label for="fz">Zutaten <small>eine pro Zeile oder mit Komma, Mengen vorne, z. B. 200 g Mehl</small></label><textarea id="fz" data-k="z" placeholder="500 g Kartoffeln&#10;250 g Quark&#10;Schnittlauch">').concat(esc(f.z), '</textarea>\n<div class="zbh"><label style="margin:0">Zubereitung</label><label class="sw"><input type="checkbox" id="fsm" ').concat(f.sm ? "checked" : "", "><i></i>Schritt f\xFCr Schritt</label></div>\n").concat(f.sm ? "".concat(f.ss.map((s, k) => '<div class="sst"><div class="ssh"><b>Schritt '.concat(k + 1, '</b><span><button data-a="ssmv" data-v="').concat(k, '|-1" aria-label="nach oben" ').concat(k ? "" : "disabled", '>\u2191</button><button data-a="ssmv" data-v="').concat(k, '|1" aria-label="nach unten" ').concat(k < f.ss.length - 1 ? "" : "disabled", '>\u2193</button><button data-a="ssdel" data-v="').concat(k, '" aria-label="Schritt l\xF6schen">\xD7</button></span></div><textarea data-ss="').concat(k, '" placeholder="').concat(s.ref ? "Optional: Hinweis zum Grundrezept" : "Was ist in diesem Schritt zu tun?", '">').concat(esc(s.t), '</textarea><select class="sel ssr" data-ssr="').concat(k, '" aria-label="Grundrezept f\xFCr Schritt ').concat(k + 1, '"><option value="">Kein Grundrezept</option>').concat(R.map((r, i) => i).filter((i) => R[i].c.includes(GR) && R[i].id != (f.edit != null && R[f.edit] ? R[f.edit].id : null)).map((i) => '<option value="'.concat(esc(R[i].id), '" ').concat(s.ref == R[i].id ? "selected" : "", ">Grundrezept: ").concat(esc(R[i].n), "</option>")).join(""), '</select><div class="ssi">').concat(s.img ? '<div class="th"><img src="'.concat(s.img, '" alt=""><button data-a="ssrm" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>') : '<label class="add" aria-label="Bild zu Schritt '.concat(k + 1, '">+<input type="file" accept="image/*" data-ssi="').concat(k, '"></label>'), "<small>").concat(s.img ? "Bild geh\xF6rt zu Schritt " + (k + 1) : "Bild zu diesem Schritt (optional)", "</small></div></div>")).join(""), '<div class="bar" style="margin-top:4px"><button class="btn" data-a="ssadd">+ Schritt hinzuf\xFCgen</button></div>') : '<textarea id="ft" data-k="t" style="min-height:130px" placeholder="Schritt f\xFCr Schritt beschreiben ...">'.concat(esc(f.t), '</textarea>\n<label>Bilder zur Beschreibung</label><div class="thumbs">').concat(f.st.map((u, k) => '<div class="th"><img src="'.concat(u, '" alt=""><button data-a="rmst" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>')).join(""), '<label class="add" style="margin:0" aria-label="Bilder hinzuf\xFCgen">+<input type="file" accept="image/*" multiple id="fst"></label></div>'), '\n<label for="fl">Video- oder Social-Media-Link</label><input type="url" id="fl" data-k="l" value="').concat(esc(f.l), '" placeholder="https://www.instagram.com/...">\n').concat(f.err ? '<p class="err">'.concat(esc(f.err), "</p>") : "", '<div class="bar"><button class="btn" data-a="cancel">Abbrechen</button><button class="btn p" data-a="save">Speichern</button></div><p class="note">Wird auf diesem Ger\xE4t gespeichert.</p></div>');
+    return '<div class="f"><label>Titelbild <small>optional</small></label><div class="drop">'.concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<img src="'.concat(f.img || src(f.edit), '" alt="">') : CAM + "Foto aufnehmen oder ausw\xE4hlen", '<input type="file" accept="image/*" id="fimg" aria-label="Titelbild w\xE4hlen"></div>').concat(f.img || f.edit != null && !f.rmimg && src(f.edit) != NOIMG ? '<div style="text-align:right"><button class="lnkb" data-a="rmimg">Titelbild entfernen</button></div>' : "", '\n<label for="fn">Name</label><input type="text" id="fn" data-k="n" value="').concat(esc(f.n), '" placeholder="z. B. Ofenkartoffeln mit Quark">\n<label>Kategorien <small>mehrere m\xF6glich</small></label><div class="chips" style="flex-wrap:wrap;margin:0">').concat(CATS.map((c) => '<button class="chip '.concat(f.c.includes(c) ? "on" : "", '" data-a="fc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div>\n<button class="chip ').concat(f.sb ? "on" : "", '" style="margin:8px 0 0" data-a="fsb">').concat(f.sb ? "\u2713 " : "", 'Im Planer eine Beilage dazu planen</button><div class="nc"><input type="text" id="fnc" data-k="nc" value="').concat(esc(f.nc), '" placeholder="Neue Kategorie, z. B. Suppe"><button class="btn" data-a="addcat">Hinzuf\xFCgen</button></div>\n<label>Portionen <small>f\xFCr wie viele Personen gelten die Mengen</small></label><div class="stp" style="display:inline-flex"><button data-a="fp" data-v="-1" aria-label="weniger">\u2212</button><b>').concat(f.p, '</b><button data-a="fp" data-v="1" aria-label="mehr">+</button></div>\n<label>Zubereitungszeit <small>gesamt, in Minuten</small></label><div class="stp" style="display:inline-flex"><button data-a="ftm" data-v="-5" aria-label="weniger">\u2212</button><b style="min-width:80px">').concat(f.tm ? tmTxt(f.tm) : "keine", '</b><button data-a="ftm" data-v="5" aria-label="mehr">+</button></div>\n<label for="fz">Zutaten <small>eine pro Zeile oder mit Komma, Mengen vorne, z. B. 200 g Mehl</small></label><textarea id="fz" data-k="z" placeholder="500 g Kartoffeln&#10;250 g Quark&#10;Schnittlauch">').concat(esc(f.z), '</textarea>\n<div class="zbh"><label style="margin:0">Zubereitung</label><label class="sw"><input type="checkbox" id="fsm" ').concat(f.sm ? "checked" : "", "><i></i>Schritt f\xFCr Schritt</label></div>\n").concat(f.sm ? "".concat(f.ss.map((s, k) => '<div class="sst"><div class="ssh"><b>Schritt '.concat(k + 1, '</b><span><button data-a="ssmv" data-v="').concat(k, '|-1" aria-label="nach oben" ').concat(k ? "" : "disabled", '>\u2191</button><button data-a="ssmv" data-v="').concat(k, '|1" aria-label="nach unten" ').concat(k < f.ss.length - 1 ? "" : "disabled", '>\u2193</button><button data-a="ssdel" data-v="').concat(k, '" aria-label="Schritt l\xF6schen">\xD7</button></span></div><textarea data-ss="').concat(k, '" placeholder="').concat(s.ref ? "Optional: Hinweis zum Grundrezept" : "Was ist in diesem Schritt zu tun?", '">').concat(esc(s.t), '</textarea><select class="sel ssr" data-ssr="').concat(k, '" aria-label="Grundrezept f\xFCr Schritt ').concat(k + 1, '"><option value="">Kein Grundrezept</option>').concat(R.map((r, i) => i).filter((i) => R[i].c.includes(GR) && R[i].id != (f.edit != null && R[f.edit] ? R[f.edit].id : null)).map((i) => '<option value="'.concat(esc(R[i].id), '" ').concat(s.ref == R[i].id ? "selected" : "", ">Grundrezept: ").concat(esc(R[i].n), "</option>")).join(""), '</select><div class="ssi">').concat(s.img ? '<div class="th"><img src="'.concat(s.img, '" alt=""><button data-a="ssrm" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>') : '<label class="add" aria-label="Bild zu Schritt '.concat(k + 1, '">+<input type="file" accept="image/*" data-ssi="').concat(k, '"></label>'), "<small>").concat(s.img ? "Bild geh\xF6rt zu Schritt " + (k + 1) : "Bild zu diesem Schritt (optional)", "</small></div></div>")).join(""), '<div class="bar" style="margin-top:4px"><button class="btn" data-a="ssadd">+ Schritt hinzuf\xFCgen</button></div>') : '<textarea id="ft" data-k="t" style="min-height:130px" placeholder="Schritt f\xFCr Schritt beschreiben ...">'.concat(esc(f.t), '</textarea>\n<label>Bilder zur Beschreibung</label><div class="thumbs">').concat(f.st.map((u, k) => '<div class="th"><img src="'.concat(u, '" alt=""><button data-a="rmst" data-v="').concat(k, '" aria-label="Bild entfernen">\xD7</button></div>')).join(""), '<label class="add" style="margin:0" aria-label="Bilder hinzuf\xFCgen">+<input type="file" accept="image/*" multiple id="fst"></label></div>'), '\n<label for="fl">Video- oder Social-Media-Link</label><input type="url" id="fl" data-k="l" value="').concat(esc(f.l), '" placeholder="https://www.instagram.com/...">\n').concat(f.err ? '<p class="err">'.concat(esc(f.err), "</p>") : "", '<div class="bar"><button class="btn" data-a="cancel">Abbrechen</button><button class="btn p" data-a="save">Speichern</button></div><p class="note">Wird auf diesem Ger\xE4t gespeichert.</p></div>');
   }, shrink2 = function(file) {
     return new Promise((res) => {
       const rd = new FileReader();
@@ -391,20 +406,20 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear());
       body = wvSeg() + '<div class="wg">' + w.map((d, i) => {
         const k = key(d), r = plan[k];
-        return '<div class="wc '.concat(lock[k] ? "l" : "", " ").concat(k == key(today) ? "t" : "", '" data-dk="').concat(k, '"><div class="wch"><b>').concat(WD[i], " ").concat(d.getDate(), '.</b><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), '</button></div><div class="pk2" data-a="pick" data-v="').concat(k, '"><div class="mi">').concat(r != null ? pic(r) : "", '</div><div class="wn">').concat(r != null ? esc(R[r].n) : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', "</div></div></div>");
+        return '<div class="wc '.concat(lock[k] ? "l" : "", " ").concat(k == key(today) ? "t" : "", '" data-dk="').concat(k, '"><div class="wch"><b>').concat(WD[i], " ").concat(d.getDate(), '.</b><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), '</button></div><div class="pk2" data-a="pick" data-v="').concat(k, '"><div class="mi">').concat(r != null ? pic(r) : "", '</div><div class="wn">').concat(r != null ? esc(R[r].n) + sbl(k, "g") : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', "</div></div></div>");
       }).join("") + "</div>";
     } else if (view == "w") {
       const w = ws[0];
       ttl = "".concat(w[0].getDate(), ".").concat(w[0].getMonth() + 1, ". \u2013 ").concat(w[6].getDate(), ".").concat(w[6].getMonth() + 1, ".").concat(w[6].getFullYear());
       body = wvSeg() + w.map((d, i) => {
         const k = key(d), r = plan[k];
-        return '<div class="day '.concat(k == key(today) ? "t" : "", '" data-dk="').concat(k, '"><div class="d">').concat(WD[i], "<small>").concat(d.getDate(), '.</small></div><div class="pk" data-a="pick" data-v="').concat(k, '">').concat(r != null ? pic(r, "t") : '<div class="t"></div>', '<div class="n">').concat(r != null ? esc(R[r].n) : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', '</div></div><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), "</button></div>");
+        return '<div class="day '.concat(k == key(today) ? "t" : "", '" data-dk="').concat(k, '"><div class="d">').concat(WD[i], "<small>").concat(d.getDate(), '.</small></div><div class="pk" data-a="pick" data-v="').concat(k, '">').concat(r != null ? pic(r, "t") : '<div class="t"></div>', '<div class="n">').concat(r != null ? esc(R[r].n) + sbl(k) : '<span style="color:var(--mut)">+ Gericht w\xE4hlen</span>', '</div></div><button class="lk ').concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="Sperren">').concat(LOCK(lock[k]), "</button></div>");
       }).join("");
     } else {
       ttl = MN[cur.getMonth()] + " " + cur.getFullYear();
       body = '<div class="seg sm">'.concat(Object.entries(MVS).map(([k, v]) => '<button class="'.concat(MV == k ? "on" : "", '" data-a="mv" data-v="').concat(k, '">').concat(v, "</button>")).join(""), "</div>") + '<div class="mg mv-' + MV + '">' + WD.map((x) => '<div class="mh">'.concat(x, "</div>")).join("") + ws.flat().map((d) => {
         const k = key(d), r = plan[k];
-        return '<div data-dk="'.concat(k, '" class="mc ').concat(d.getMonth() != cur.getMonth() ? "o" : "", " ").concat(lock[k] ? "l" : "", " ").concat(k == key(today) ? "t" : "", '" data-a="pick" data-v="').concat(k, '"><div class="mi">').concat(r != null ? pic(r) : "", "<span>").concat(d.getDate(), '</span></div><em class="mn">').concat(r != null ? esc(R[r].n) : "", "</em>").concat(r != null ? '<button class="mlk '.concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="').concat(lock[k] ? "Entsperren" : "Sperren", '">').concat(LOCK(lock[k]), "</button>") : "", "</div>");
+        return '<div data-dk="'.concat(k, '" class="mc ').concat(d.getMonth() != cur.getMonth() ? "o" : "", " ").concat(lock[k] ? "l" : "", " ").concat(k == key(today) ? "t" : "", '" data-a="pick" data-v="').concat(k, '"><div class="mi">').concat(r != null ? pic(r) : "", "<span>").concat(d.getDate(), '</span></div><em class="mn">').concat(r != null ? esc(R[r].n) + (side[k] != null ? " + " + esc(R[side[k]].n) : "") : "", "</em>").concat(r != null ? '<button class="mlk '.concat(lock[k] ? "on" : "", '" data-a="lock" data-v="').concat(k, '" aria-label="').concat(lock[k] ? "Entsperren" : "Sperren", '">').concat(LOCK(lock[k]), "</button>") : "", "</div>");
       }).join("") + "</div>";
     }
     const ru = RU.length || TL.d != "off" ? ws.map((w) => {
@@ -501,8 +516,9 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     } else {
       wkk = key(w[0]);
       days = w.map((d) => plan[key(d)]).filter((x) => x != null);
+      const sides = w.map((d) => plan[key(d)] != null ? side[key(d)] : null).filter((x) => x != null);
       const M2 = {};
-      days.forEach((i0) => [i0, ...baseRefs2(R[i0])].forEach((i) => zl(R[i]).forEach((x) => {
+      [...days, ...sides].forEach((i0) => [i0, ...baseRefs2(R[i0])].forEach((i) => zl(R[i]).forEach((x) => {
         const g = ing2(x), k = HP / rp(R[i]), id = g.n.toLowerCase() + "|" + g.u.toLowerCase();
         const o = M2[id] || (M2[id] = { n: g.n, u: g.u, q: null, cnt: 0, from: /* @__PURE__ */ new Set() });
         if (g.q != null) o.q = (o.q || 0) + g.q * k;
@@ -591,7 +607,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     const np = Object.keys(plan).length;
     return '<div class="chips setnav">'.concat(SECS.map(([k, v]) => '<button class="chip" data-a="goset" data-v="'.concat(k, '">').concat(v, "</button>")).join(""), '</div>\n<h2 class="sh2" id="set-hh">Haushalt</h2><div class="dcard"><h3>Personen im Haushalt</h3><p>Die Einkaufsliste rechnet alle Mengen auf diese Personenzahl um. In der Rezeptansicht ist sie die Vorgabe.</p><div class="hh" style="margin:0"><div class="stp" style="background:#fff"><button data-a="hp" data-v="-1" aria-label="weniger Personen">\u2212</button><b>').concat(HP, '</b><button data-a="hp" data-v="1" aria-label="mehr Personen">+</button></div><span>').concat(HP == 1 ? "Person" : "Personen", '</span></div></div>\n<h2 class="sh2" id="set-rg">Planer-Regeln</h2><div class="dcard"><h3>Regeln und Zeitlimit</h3><p>').concat(esc(rsub()), '</p><div class="bar"><button class="btn" data-a="rules">Regeln bearbeiten</button></div></div>\n<h2 class="sh2" id="set-kat">Kategorien</h2><div class="dcard"><h3>Kategorien</h3><p>Beim L\xF6schen verschwindet die Kategorie aus allen Rezepten und Regeln. Die Rezepte selbst bleiben erhalten.</p>').concat(CATS.map((c) => {
       const k = R.filter((r) => r.c.includes(c)).length;
-      return '<div class="rl" style="background:#fff"><span>'.concat(esc(c), '<small style="display:block;font-weight:400;color:var(--mut);font-size:12px">').concat(k, " ").concat(k == 1 ? "Rezept" : "Rezepte").concat(c == "Hauptspeise" ? " \xB7 wird vom Planer gebraucht" : c == GR ? " \xB7 f\xFCr Grundrezepte in Schritten" : c == PH ? " \xB7 planbar, aber nie per Zufall" : "", "</small></span>").concat(c == "Hauptspeise" || c == GR || c == PH ? "" : '<button data-a="cdel" data-v="'.concat(esc(c), '" aria-label="').concat(esc(c), ' l\xF6schen">\xD7</button>'), "</div>");
+      return '<div class="rl" style="background:#fff"><span>'.concat(esc(c), '<small style="display:block;font-weight:400;color:var(--mut);font-size:12px">').concat(k, " ").concat(k == 1 ? "Rezept" : "Rezepte").concat(c == "Hauptspeise" ? " \xB7 wird vom Planer gebraucht" : c == BE ? " \xB7 Beilagen im Planer" : c == GR ? " \xB7 f\xFCr Grundrezepte in Schritten" : c == PH ? " \xB7 planbar, aber nie per Zufall" : "", "</small></span>").concat(c == "Hauptspeise" || c == BE || c == GR || c == PH ? "" : '<button data-a="cdel" data-v="'.concat(esc(c), '" aria-label="').concat(esc(c), ' l\xF6schen">\xD7</button>'), "</div>");
     }).join(""), '</div>\n<h2 class="sh2" id="set-gang">G\xE4nge im Laden</h2><p class="note" style="margin:0 0 10px">Jede Einkaufsliste hat ihre eigene Reihenfolge der G\xE4nge. Die Zuordnung der Zutaten zu den G\xE4ngen gilt f\xFCr alle Listen.</p>').concat([{ id: "w", n: "Wochenplan", al: ALG }, ...SH.lists].map((l) => '<div class="dcard"><h3>'.concat(esc(l.n), "</h3><p>").concat((l.al || ALG).map(esc).join(" \u203A "), '</p><div class="bar"><button class="btn" data-a="gedit" data-v="').concat(esc(l.id), '">G\xE4nge bearbeiten</button></div></div>')).join(""), '\n<h2 class="sh2" id="set-bk">Daten & Backup</h2><div class="dcard"><h3>Auf diesem Ger\xE4t</h3><p id="devp">').concat(dbOk ? "Alles wird automatisch im Browser gespeichert".concat(last ? ", zuletzt um " + last.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr" : "", ". Bilder sind mit drin.") : "Dieser Browser erlaubt hier kein dauerhaftes Speichern. Nutze Export, um deine Daten zu sichern.", '</p><div class="stat" style="margin:0"><div><b>').concat(R.length, "</b><small>Rezepte</small></div><div><b>").concat(np, "</b><small>geplante Tage</small></div><div><b>").concat(RU.length, '</b><small>Regeln</small></div></div></div>\n<div class="dcard"><h3>Export</h3><p>Speichert alle Rezepte mit Bildern, Kategorien, Regeln, Plan und Einkaufsliste in einer Datei. F\xFCr Backups und den Umzug auf ein anderes Ger\xE4t. Mit \u201EBackup teilen\u201C schickst du die Datei direkt per WhatsApp, Mail oder in die Cloud.</p><div class="bar"><button class="btn p" data-a="exp">Backup exportieren</button><button class="btn" data-a="bshare">Backup teilen</button></div></div>\n<div class="dcard"><h3>Import</h3><p>L\xE4dt eine Backup-Datei (ersetzt die Daten auf diesem Ger\xE4t) oder eine geteilte Rezeptdatei (wird zu deinen Rezepten hinzugef\xFCgt).</p><div class="bar"><label class="btn fb">Datei w\xE4hlen<input type="file" id="imp" accept=".json,.txt,application/json,text/plain"></label></div></div>\n<h2 class="sh2" id="set-app">App</h2><div class="dcard"><h3>Als App installieren</h3><p>').concat(standalone() ? "L\xE4uft als installierte App und funktioniert auch ohne Internet." : "Einmal installiert, startet der Rezeptplaner wie eine App und funktioniert auch ohne Internet. iPad/iPhone: in Safari auf \u201ETeilen\u201C und dann \u201EZum Home-Bildschirm\u201C. Android: im Chrome-Men\xFC \u201EApp installieren\u201C.", "</p>").concat(instEv && !standalone() ? '<div class="bar"><button class="btn p" data-a="inst">Jetzt installieren</button></div>' : "", '</div>\n<div class="dcard"><h3>Zur\xFCcksetzen</h3><p>L\xF6scht alles auf diesem Ger\xE4t und l\xE4dt die Beispielrezepte neu.</p><div class="bar"><button class="btn" data-a="reset">Auf Beispiele zur\xFCcksetzen</button></div></div>');
   }, csheet2 = function() {
     $("sb").innerHTML = "<h3>".concat(esc(conf.t), '</h3><p style="margin:4px 0 14px;color:var(--mut);font-size:14px">').concat(esc(conf.m), '</p><div class="bar"><button class="btn" data-a="close">Abbrechen</button><button class="btn p" data-a="cok">').concat(esc(conf.ok), "</button></div>");
@@ -625,7 +641,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast2("Rezept als Text kopiert")).catch(() => toast2("Teilen wird hier nicht unterst\xFCtzt"));
     else toast2("Teilen wird hier nicht unterst\xFCtzt");
   }, plist2 = function() {
-    const cur_ = plan[pk], L = R.map((r, i) => i).filter((i) => (pc == "Alle" || R[i].c.includes(pc)) && hit(R[i], PQ));
+    const cur_ = pkS ? side[pk] : plan[pk], L = R.map((r, i) => i).filter((i) => (pc == "Alle" || R[i].c.includes(pc)) && hit(R[i], PQ));
     return L.length ? L.map((i) => '<div class="pr '.concat(i == cur_ ? "on" : "", '" data-a="set" data-v="').concat(i, '">').concat(pic(i), '<div class="n">').concat(esc(R[i].n), "<small>").concat(esc(R[i].c.join(" \xB7 "))).concat(R[i].tm ? " \xB7 " + tmTxt(R[i].tm) : "", "</small></div>").concat(i == cur_ ? '<b style="color:var(--acc)">\u2713</b>' : "", "</div>")).join("") : '<p class="note">Nichts gefunden.</p>';
   }, sheet2 = function() {
     syncAL2();
@@ -640,8 +656,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       sh.classList.remove("on");
       return;
     }
-    const [y, mo, dd] = pk.split("-").map(Number), d = new Date(y, mo - 1, dd), cur_ = plan[pk], L = R.map((r, i) => i).filter((i) => (pc == "Alle" || R[i].c.includes(pc)) && hit(R[i], PQ));
-    $("sb").innerHTML = "<h3>".concat(WD[(d.getDay() + 6) % 7], ", ").concat(dd, ". ").concat(MN[mo - 1], '</h3><p style="margin:0 0 8px;color:var(--mut);font-size:13px">').concat(cur_ != null ? "Aktuell: " + esc(R[cur_].n) : "Noch kein Gericht", "</p>").concat(cur_ != null ? '<button class="btn p" style="width:100%;margin:0 0 12px" data-a="pdet" data-v="'.concat(cur_, '">Rezept und Zutaten ansehen \u203A</button>') : "", '<div class="srch"><input type="search" id="pq" value="').concat(esc(PQ), '" placeholder="Gericht suchen \u2026" aria-label="Gericht suchen" autocomplete="off"></div><div class="chips">').concat(["Alle", ...CATS].map((c) => '<button class="chip '.concat(c == pc ? "on" : "", '" data-a="pc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="pl">').concat(plist2(), '</div><div class="bar">').concat(cur_ != null ? '<button class="btn '.concat(lock[pk] ? "p" : "", '" data-a="slock">').concat(lock[pk] ? "Gesperrt" : "Sperren", '</button><button class="btn" data-a="clr">Leeren</button>') : "", '<button class="btn" data-a="close">Fertig</button></div>');
+    const [y, mo, dd] = pk.split("-").map(Number), d = new Date(y, mo - 1, dd), cur_ = pkS ? side[pk] : plan[pk], L = R.map((r, i) => i).filter((i) => (pc == "Alle" || R[i].c.includes(pc)) && hit(R[i], PQ));
+    $("sb").innerHTML = "<h3>".concat(WD[(d.getDay() + 6) % 7], ", ").concat(dd, ". ").concat(MN[mo - 1]).concat(pkS ? " \xB7 Beilage" : "", '</h3><p style="margin:0 0 8px;color:var(--mut);font-size:13px">').concat(pkS ? (plan[pk] != null ? "Zu: " + esc(R[plan[pk]].n) + " \xB7 " : "") + (cur_ != null ? "Beilage: " + esc(R[cur_].n) : "Noch keine Beilage") : cur_ != null ? "Aktuell: " + esc(R[cur_].n) : "Noch kein Gericht", "</p>").concat(pkS ? '<button class="btn" style="width:100%;margin:0 0 10px" data-a="pickm">\u2039 Zur\xFCck zum Hauptgang</button>' : cur_ != null ? '<button class="btn sbb" style="width:100%;margin:0 0 8px" data-a="pickb" data-v="'.concat(pk, '">').concat(side[pk] != null ? "Beilage: " + esc(R[side[pk]].n) + " \xB7 \xE4ndern" : "+ Beilage w\xE4hlen", " \u203A</button>") : "").concat(cur_ != null ? '<button class="btn p" style="width:100%;margin:0 0 12px" data-a="pdet" data-v="'.concat(cur_, '">Rezept und Zutaten ansehen \u203A</button>') : "", '<div class="srch"><input type="search" id="pq" value="').concat(esc(PQ), '" placeholder="Gericht suchen \u2026" aria-label="Gericht suchen" autocomplete="off"></div><div class="chips">').concat(["Alle", ...CATS].map((c) => '<button class="chip '.concat(c == pc ? "on" : "", '" data-a="pc" data-v="').concat(esc(c), '">').concat(esc(c), "</button>")).join(""), '</div><div id="pl">').concat(plist2(), '</div><div class="bar">').concat(cur_ != null ? '<button class="btn '.concat(lock[pk] ? "p" : "", '" data-a="slock">').concat(lock[pk] ? "Gesperrt" : "Sperren", '</button><button class="btn" data-a="clr">Leeren</button>') : "", '<button class="btn" data-a="close">Fertig</button></div>');
     sh.classList.add("on");
   }, draw2 = function() {
     syncAL2();
@@ -664,6 +680,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     CATS.splice(0, CATS.length, ...C0);
     RU = JSON.parse(JSON.stringify(RU0));
     plan = {};
+    side = {};
     lock = {};
     SH = { chk: {}, own: {}, ord: {}, lists: [], cur: "w", hist: {} };
     DEFL.forEach((n) => mkList2(n));
@@ -691,6 +708,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       if (ss.length) o.ss = ss;
     }
     if (x.fav) o.fav = true;
+    if (x.sb) o.sb = true;
     if (Number.isInteger(x.tm) && x.tm > 0 && x.tm <= 600) o.tm = x.tm;
     if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(x.lc || "")) o.lc = x.lc;
     if (x.t) o.t = String(x.t);
@@ -715,8 +733,10 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       });
       RU = (d.rules || []).filter((r) => OPS[r.op] && r.c).map((r) => ({ op: r.op, n: Math.max(0, Math.min(7, +r.n || 0)), c: String(r.c) }));
       plan = {};
+      side = {};
       lock = {};
       for (const [k, v] of Object.entries(d.plan || {})) if (Number.isInteger(v) && v >= 0 && v < R.length) plan[k] = v;
+      for (const [k, v] of Object.entries(d.side || {})) if (Number.isInteger(v) && v >= 0 && v < R.length && plan[k] != null) side[k] = v;
       for (const k of Object.keys(d.lock || {})) if (d.lock[k] && plan[k] != null) lock[k] = true;
       SH = { chk: ((_a = d.shop) == null ? void 0 : _a.chk) || {}, own: ((_b = d.shop) == null ? void 0 : _b.own) || {}, ord: ((_c = d.shop) == null ? void 0 : _c.ord) || {}, mode: ((_d = d.shop) == null ? void 0 : _d.mode) == "aisle" ? "aisle" : "own", lists: Array.isArray((_e = d.shop) == null ? void 0 : _e.lists) ? d.shop.lists.filter((l) => l && typeof l.id == "string").map((l) => {
         const o = { id: l.id, n: String(l.n || "Liste") };
@@ -773,6 +793,15 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         if (n) setTimeout(() => toast2(n + " Preise mit Aldi S\xFCd abgeglichen"), 1800);
       }
       ALG = AL;
+      if (sd2 < 9) {
+        if (!CATS.includes(BE)) CATS.splice(1, 0, BE);
+        R.forEach((r) => {
+          const o = R0.find((x) => x.n == r.n);
+          if (!o) return;
+          if (o.c.includes(BE) && !r.c.includes(BE)) r.c.push(BE);
+          if (o.sb && r.sb == null) r.sb = true;
+        });
+      }
       if (sd2 < 8) DEFL.forEach((n) => {
         if (!SH.lists.some((l) => l.n.toLowerCase() == n.toLowerCase())) mkList2(n);
       });
@@ -813,7 +842,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     draw2();
     sheet2();
   }, stateObj2 = function() {
-    return { app: "rezeptplaner", v: 1, sd: SDV, recipes: R, categories: CATS, rules: RU, plan, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS, aisleList: ALG, mv: MV, wv: WV };
+    return { app: "rezeptplaner", v: 1, sd: SDV, recipes: R, categories: CATS, rules: RU, plan, side, lock, shop: SH, prices: PR, hh: HP, tl: TL, aisles: AS, aisleList: ALG, mv: MV, wv: WV };
   }, openDB2 = function() {
     return new Promise((res, rej) => {
       try {
@@ -882,6 +911,11 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         const a = plan[dg.k], b = plan[t], la = lock[dg.k], lb = lock[t];
         b == null ? delete plan[dg.k] : plan[dg.k] = b;
         plan[t] = a;
+        {
+          const sa = side[dg.k], sb_ = side[t];
+          sb_ == null ? delete side[dg.k] : side[dg.k] = sb_;
+          sa == null ? delete side[t] : side[t] = sa;
+        }
         lb ? lock[dg.k] = true : delete lock[dg.k];
         la ? lock[t] = true : delete lock[t];
         dg = null;
@@ -1024,12 +1058,14 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   const NOIMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Crect width='100' height='80' fill='%23f8e7ef'/%3E%3Cg transform='translate%2832 18%29 scale%281.5%29' fill='none' stroke='%23c98aa6' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 11.2 17.2 3.6'/%3E%3Cellipse cx='18' cy='2.6' rx='1.3' ry='1.9' transform='rotate%2832 18 2.6%29' fill='%23c98aa6'/%3E%3Cpath d='M4.5 11h15v5.5a3.5 3.5 0 0 1-3.5 3.5H8a3.5 3.5 0 0 1-3.5-3.5z' fill='%23c98aa6'/%3E%3Cpath d='M3 11h18M2.3 13.2h2.2M19.5 13.2h2.2'/%3E%3C/g%3E%3C/svg%3E";
   const src = (i) => R[i].img || (R[i].b != null ? ipath(R[i].b) : NOIMG), pic = (i, c = "", pos = "") => '<img class="ph '.concat(c, '" src="').concat(src(i), '" alt="').concat(esc(R[i].n), '" loading="lazy"').concat(pos ? ' style="object-position:'.concat(pos, '"') : "", ">");
   const LOCK = (on) => '<svg viewBox="0 0 24 24" fill="none" stroke="'.concat(on ? "#9b2457" : "#b0ada5", '" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2" ').concat(on ? 'fill="#9b2457"' : "", '/><path d="M8 11V7a4 4 0 0 1 8 0').concat(on ? "v4" : "", '"/></svg>');
-  const GR = "Grundrezepte", PH = "Platzhalter", CATS = ["Hauptspeise", "Fleisch", "Vegetarisch", "Fisch", "Suppen & Eint\xF6pfe", "S\xFC\xDFspeisen", PH, GR];
-  let M = [];
+  const GR = "Grundrezepte", PH = "Platzhalter", BE = "Beilage", CATS = ["Hauptspeise", BE, "Fleisch", "Vegetarisch", "Fisch", "Suppen & Eint\xF6pfe", "S\xFC\xDFspeisen", PH, GR];
+  let M = [], MB = [];
   const setM = () => {
     ensureIds2();
     M = R.map((r, i) => i).filter((i) => R[i].c.includes("Hauptspeise"));
+    MB = R.map((r, i) => i).filter((i) => R[i].c.includes(BE) && !R[i].c.includes(PH));
   };
+  const needB = (i) => i != null && R[i] && !!R[i].sb;
   const baseIng = (r, k0) => baseRefs2(r).map((k) => {
     const b = R[k];
     return '<p class="gri">F\xFCr das Grundrezept \u201E'.concat(esc(b.n), '\u201C</p><ul class="zl">').concat(zl(b).map((x) => "<li>".concat(esc(scaleIng2(x, k0 / rp(b))), "</li>")).join(""), "</ul>");
@@ -1043,13 +1079,13 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], MN = ["Januar", "Februar", "M\xE4rz", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   let today = /* @__PURE__ */ new Date();
   today.setHours(0, 0, 0, 0);
-  let tab = "r", cat = "Alle", det = null, view = "w", cur = new Date(today), plan = {}, lock = {}, hist = [];
+  let tab = "r", cat = "Alle", det = null, view = "w", cur = new Date(today), plan = {}, side = {}, lock = {}, hist = [];
   const $ = (id) => document.getElementById(id), key = (d) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), add = (d, n) => {
     const x = new Date(d);
     x.setDate(x.getDate() + n);
     return x;
   }, mon = (d) => add(d, -((d.getDay() + 6) % 7)), wk = (s) => [0, 1, 2, 3, 4, 5, 6].map((i) => add(s, i));
-  const snap = () => JSON.stringify({ p: plan, l: lock });
+  const snap = () => JSON.stringify({ p: plan, l: lock, s: side });
   let MV = "both", WV = "list";
   const wvSeg = () => '<div class="seg sm"><button class="'.concat(WV != "grid" ? "on" : "", '" data-a="wv" data-v="list">Liste</button><button class="').concat(WV == "grid" ? "on" : "", '" data-a="wv" data-v="grid">Raster</button></div>');
   const MVS = { both: "Bild & Text", img: "Nur Bild", txt: "Nur Text" };
@@ -1088,6 +1124,10 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (!q) return true;
     const h = norm([r.n, r.z, r.c.join(" "), r.t || ""].join(" "));
     return norm(q).split(/\s+/).filter(Boolean).every((w) => h.includes(w));
+  };
+  const sbl = (k, cls) => {
+    const m = plan[k], b = side[k];
+    return b != null ? '<span class="sbx '.concat(cls || "", '" data-a="pickb" data-v="').concat(k, '">+ ').concat(esc(R[b].n), "</span>") : needB(m) ? '<span class="sbx add '.concat(cls || "", '" data-a="pickb" data-v="').concat(k, '">+ Beilage w\xE4hlen</span>') : "";
   };
   const fq = (q, u) => q == null ? "" : u == "g" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " kg" : u == "ml" && q >= 1e3 ? (+(q / 1e3).toFixed(2) + "").replace(".", ",") + " l" : (+q.toFixed(2) + "").replace(".", ",") + (u ? " " + u : "");
   let SH = { chk: {}, own: {}, ord: {}, lists: [], cur: "w", hist: {} }, LS = null, SI = "", SP = "", PR = {}, pe = null, AS = {};
@@ -1159,7 +1199,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     dlFile2(blob, fn);
     toast2("Rezeptdatei gespeichert: " + fn);
   }
-  let pk = null, pc = "Alle";
+  let pk = null, pkS = false, pc = "Alle";
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     const n = /* @__PURE__ */ new Date();
@@ -1180,23 +1220,50 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     if (a == "close" && t.id == "sh" && e.target !== t) return;
     if (a == "pick") {
       pk = v;
+      pkS = false;
+      pc = "Alle";
+      PQ = "";
+    } else if (a == "pickb") {
+      pk = v || pk;
+      pkS = true;
+      pc = CATS.includes(BE) ? BE : "Alle";
+      PQ = "";
+    } else if (a == "pickm") {
+      pkS = false;
       pc = "Alle";
       PQ = "";
     } else if (a == "pc") pc = v;
     else if (a == "set") {
       hist.push(snap());
-      plan[pk] = +v;
-      lock[pk] = true;
-      toast2(R[+v].n + " eingeplant und gesperrt");
+      if (pkS) {
+        if (plan[pk] == null) {
+          toast2("Bitte zuerst einen Hauptgang w\xE4hlen");
+          return;
+        }
+        side[pk] = +v;
+        lock[pk] = true;
+        toast2(R[+v].n + " als Beilage eingeplant");
+      } else {
+        plan[pk] = +v;
+        lock[pk] = true;
+        if (R[+v].c.includes(PH)) delete side[pk];
+        toast2(R[+v].n + " eingeplant und gesperrt");
+      }
     } else if (a == "slock") lock[pk] = !lock[pk];
     else if (a == "clr") {
       hist.push(snap());
-      delete plan[pk];
-      lock[pk] = false;
+      if (pkS) {
+        delete side[pk];
+      } else {
+        delete plan[pk];
+        delete side[pk];
+        lock[pk] = false;
+      }
     } else if (a == "close") {
       gs = false;
       shr = null;
       pk = null;
+      pkS = false;
       rs = false;
       conf = null;
       pe = null;
@@ -1348,6 +1415,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
         const o = JSON.parse(hist.pop());
         plan = o.p;
         lock = o.l;
+        side = o.s || {};
       }
     } else if (a == "toast") {
       toast2(v);
@@ -1587,17 +1655,22 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       g();
     } else if (a == "edit") {
       const i = +v, x = R[i];
-      F = __spreadProps(__spreadValues({}, nf()), { edit: i, p: rp(x), tm: x.tm || 0, n: x.n, c: [...x.c], z: x.z.split(/,(?!\d)\s*/).map((y) => y.trim()).filter(Boolean).join("\n"), t: x.t || "", l: x.l || "", st: [...x.st || []], sm: !!(x.ss && x.ss.length), ss: (x.ss || []).map((s) => s.ref ? { t: s.t || "", img: s.img || "", ref: s.ref } : { t: s.t || "", img: s.img || "" }) });
+      F = __spreadProps(__spreadValues({}, nf()), { edit: i, p: rp(x), tm: x.tm || 0, n: x.n, c: [...x.c], z: x.z.split(/,(?!\d)\s*/).map((y) => y.trim()).filter(Boolean).join("\n"), t: x.t || "", l: x.l || "", st: [...x.st || []], sb: !!x.sb, sm: !!(x.ss && x.ss.length), ss: (x.ss || []).map((s) => s.ref ? { t: s.t || "", img: s.img || "", ref: s.ref } : { t: s.t || "", img: s.img || "" }) });
       det = null;
     } else if (a == "del") {
-      const i = +v, n = R[i].n, k = Object.values(plan).filter((x) => x == i).length;
+      const i = +v, n = R[i].n, k = Object.values(plan).filter((x) => x == i).length + Object.values(side).filter((x) => x == i).length;
       conf = { t: "Rezept l\xF6schen?", m: "\u201E".concat(n, "\u201C wird gel\xF6scht").concat(k ? " und aus ".concat(k, " geplanten ").concat(k == 1 ? "Tag" : "Tagen", " entfernt") : "", ". Das l\xE4sst sich nicht r\xFCckg\xE4ngig machen."), ok: "L\xF6schen", go: () => {
         R.splice(i, 1);
         for (const [d, x] of Object.entries(plan)) {
           if (x == i) {
             delete plan[d];
             delete lock[d];
+            delete side[d];
           } else if (x > i) plan[d] = x - 1;
+        }
+        for (const [d, x] of Object.entries(side)) {
+          if (x == i) delete side[d];
+          else if (x > i) side[d] = x - 1;
         }
         hist = [];
         setM();
@@ -1611,6 +1684,8 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     } else if (a == "cancel") {
       if (F.edit != null) det = F.edit;
       F = null;
+    } else if (a == "fsb") {
+      F.sb = !F.sb;
     } else if (a == "fc") {
       F.c = F.c.includes(v) ? F.c.filter((x) => x != v) : [...F.c, v];
     } else if (a == "addcat") {
@@ -1652,7 +1727,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
           return y;
         }) : null;
         if (ss) F.t = ss.map((s) => s.t).filter(Boolean).join("\n");
-        const z = F.z.split(/\n|,(?!\d)/).map((x) => x.trim()).filter(Boolean).join(", "), o = { n: F.n.trim(), c: F.c, p: F.p, tm: F.tm || void 0, z, t: F.t.trim(), l: /^https?:\/\//.test(F.l.trim()) ? F.l.trim() : "" };
+        const z = F.z.split(/\n|,(?!\d)/).map((x) => x.trim()).filter(Boolean).join(", "), o = { n: F.n.trim(), c: F.c, p: F.p, tm: F.tm || void 0, sb: F.sb ? true : void 0, z, t: F.t.trim(), l: /^https?:\/\//.test(F.l.trim()) ? F.l.trim() : "" };
         if (F.edit != null) {
           const old = R[F.edit], nr = __spreadValues(__spreadValues({}, old), o);
           if (F.img) nr.img = F.img;
@@ -1687,7 +1762,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
     }
     draw2();
     sheet2();
-    if (!["pick", "pc", "set", "share", "oimp", "mv", "wv", "goset", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel", "lnew", "xfer", "mvq", "sugadd", "ledit", "lmvx", "lren", "ldel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
+    if (!["pick", "pc", "set", "share", "oimp", "mv", "wv", "goset", "rmimg", "ssadd", "ssdel", "ssmv", "ssrm", "gedit", "gmv", "gdel", "gadd", "greset", "smode", "tln", "ftm", "fav", "cooked", "dp", "fp", "hp", "slock", "clr", "close", "fc", "addcat", "rmst", "rules", "rn", "rdel", "radd", "chk", "rmown", "addown", "unchk", "reset", "cok", "del", "price", "psave", "pclr", "pdel", "pickb", "pickm", "fsb", "lnew", "xfer", "mvq", "sugadd", "ledit", "lmvx", "lren", "ldel"].includes(a) && !(a == "save" && F)) $("m").scrollTop = 0;
   });
   $("sb").addEventListener("input", (e) => {
     if (e.target.id == "gnew") {
@@ -1840,8 +1915,20 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       document.querySelector("[data-a=addcat]").click();
     }
   });
+  [
+    { n: "Salzkartoffeln", c: [BE, "Vegetarisch"], p: 4, tm: 25, z: "1 kg festkochende Kartoffeln, 1 TL Salz, 1 EL Butter, 2 EL Petersilie", ss: [{ t: "Kartoffeln sch\xE4len und gr\xF6\xDFere halbieren, damit alle gleich gro\xDF sind." }, { t: "In einen Topf geben, knapp mit Wasser bedecken, salzen und zugedeckt aufkochen." }, { t: "Bei mittlerer Hitze 20 Minuten garen, bis ein Messer leicht hineingleitet." }, { t: "Abgie\xDFen, kurz ausdampfen lassen, mit Butter und gehackter Petersilie schwenken." }], st: [], v0: 9 },
+    { n: "Reis", c: [BE, "Vegetarisch"], p: 4, tm: 20, z: "250 g Langkornreis, 500 ml Wasser, 1 TL Salz, 1 TL Butter", ss: [{ t: "Reis in einem Sieb kalt absp\xFClen, bis das Wasser klar bleibt." }, { t: "Mit Wasser, Salz und Butter in einen Topf geben und aufkochen." }, { t: "Deckel drauf, Hitze auf die kleinste Stufe stellen und 15 Minuten quellen lassen, ohne umzur\xFChren." }, { t: "Vom Herd nehmen, 5 Minuten ruhen lassen und mit einer Gabel auflockern." }], st: [], v0: 9 },
+    { n: "Gemischter Salat", c: [BE, "Vegetarisch"], p: 4, tm: 15, z: "1 Kopfsalat, 1 Gurke, 250 g Kirschtomaten, 1 rote Zwiebel, 3 EL Oliven\xF6l, 2 EL Wei\xDFweinessig, 1 TL Senf, 1 Prise Zucker, Salz, Pfeffer", ss: [{ t: "Salat waschen, trocken schleudern und in mundgerechte St\xFCcke zupfen." }, { t: "Gurke in Scheiben, Tomaten halbiert, Zwiebel in feine Ringe schneiden." }, { t: "\xD6l, Essig, Senf, Zucker, Salz und Pfeffer zu einem Dressing verr\xFChren." }, { t: "Erst kurz vor dem Essen alles mit dem Dressing mischen." }], st: [], v0: 9 }
+  ].forEach((x) => R.push(x));
+  {
+    const bl = ["Sp\xE4tzle", "Schw\xE4bischer Kartoffelsalat", "Semmelkn\xF6del", "Ofen-Pommes", "Kartoffelbrei"], sbn = ["Wiener Schnitzel", "Rinderrouladen", "Rheinischer Sauerbraten", "Rindergulasch", "K\xF6nigsberger Klopse", "Kohlrouladen", "Schweinebraten mit Kruste", "Saure Kutteln", "Forelle M\xFCllerin", "Gebratene Felchen", "Paprikaschnitzel", "Cordon bleu", "Zwiebelschnitzel", "H\xE4hnchenkeulen", "Honig-H\xE4hnchenbrust", "Hackb\xE4llchen Toskana", "Grillen", "Fischp\xE4ckchen"];
+    R.forEach((r) => {
+      if (bl.includes(r.n) && !r.c.includes(BE)) r.c.push(BE);
+      if (sbn.includes(r.n)) r.sb = true;
+    });
+  }
   const R0 = JSON.parse(JSON.stringify(R)), C0 = [...CATS], RU0 = JSON.parse(JSON.stringify(RU));
-  const SDV = 8;
+  const SDV = 9;
   let idb = null, ready = false, st = null;
   const toData = (u) => fetch(u).then((r) => r.blob()).then((b) => new Promise((res) => {
     const rd = new FileReader();
