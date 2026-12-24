@@ -207,20 +207,27 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
   }, rnd2 = function() {
     let bad = 0;
     hist.push(snap());
+    const past = (d) => d < today;
     weeks2().forEach((w) => {
+      if (w.every(past)) return;
       const wt = weights2(w);
       let t = 0, res;
       do {
         res = w.map((d, j) => {
+          var _a;
+          if (past(d)) return (_a = plan[key(d)]) != null ? _a : null;
           if (lock[key(d)] && plan[key(d)] != null) return plan[key(d)];
           const p = wt.filter((x) => tmOk(x[0], j));
           return wpick2(p.length ? p : wt);
         });
         t++;
-        if (RU.every((r) => okR(r, cc(res, r.c))) && res.every((x, j) => tmOk(x, j)) && new Set(res).size >= Math.min(5, M.length)) break;
+        const ids = res.filter((x) => x != null);
+        if (RU.every((r) => okR(r, cc(ids, r.c))) && res.every((x, j) => x == null || tmOk(x, j)) && new Set(ids).size >= Math.min(5, M.length, ids.length)) break;
       } while (t < 1500);
       if (t >= 1500) bad = 1;
-      w.forEach((d, i) => plan[key(d)] = res[i]);
+      w.forEach((d, i) => {
+        if (!past(d)) plan[key(d)] = res[i];
+      });
     });
     draw2();
     if (bad) toast2("Nicht alle Regeln lassen sich erf\xFCllen");
@@ -410,7 +417,7 @@ const IMGS = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
       }).concat(TL.d != "off" ? ['<span class="'.concat(tb ? "bad" : "ok", '">Zeitlimit ').concat(tb ? tb + "\xD7 \xFCberschritten" : "eingehalten", "</span>")] : []).join(" \xB7 ");
     }).filter(Boolean).join("<br>") : "";
     const isC = view == "w" ? key(mon(cur)) == key(mon(today)) : cur.getMonth() == today.getMonth() && cur.getFullYear() == today.getFullYear();
-    return '<div class="seg"><button class="'.concat(view == "w" ? "on" : "", '" data-a="view" data-v="w">Woche</button><button class="').concat(view == "m" ? "on" : "", '" data-a="view" data-v="m">Monat</button></div><div class="nv ').concat(isC ? "cur" : "", '"><button data-a="nav" data-v="-1" aria-label="Zur\xFCck">\u2039</button><div class="nvt"><b>').concat(ttl, "</b>").concat(isC ? '<span class="nvb">'.concat(view == "w" ? "Diese Woche" : "Dieser Monat", "</span>") : '<button class="nvh" data-a="today">'.concat(view == "w" ? "Zur aktuellen Woche" : "Zum aktuellen Monat", "</button>"), '</div><button data-a="nav" data-v="1" aria-label="Weiter">\u203A</button></div>').concat(body, '<div class="bar"><button class="btn p" data-a="rnd">Zuf\xE4llig f\xFCllen</button><button class="btn" data-a="undo" ').concat(hist.length ? "" : "disabled", '>R\xFCckg\xE4ngig</button></div><p class="note">Tippe auf ein Gericht, um es zu \xE4ndern').concat(view == "w" ? ", aufs Schloss, um es zu behalten" : "", '. Halte es gedr\xFCckt und zieh es auf einen anderen Tag, um zu tauschen. Zuf\xE4llig f\xFCllen bevorzugt Favoriten und meidet, was es in den letzten zwei Wochen gab.</p><div class="rules"><button class="lnk" data-a="rules">Regeln bearbeiten</button><b>Regeln</b><br>').concat(ru || (RU.length || TL.d != "off" ? "Plan noch nicht vollst\xE4ndig" : "Noch keine Regeln angelegt"), "</div>");
+    return '<div class="seg"><button class="'.concat(view == "w" ? "on" : "", '" data-a="view" data-v="w">Woche</button><button class="').concat(view == "m" ? "on" : "", '" data-a="view" data-v="m">Monat</button></div><div class="nv ').concat(isC ? "cur" : "", '"><button data-a="nav" data-v="-1" aria-label="Zur\xFCck">\u2039</button><div class="nvt"><b>').concat(ttl, "</b>").concat(isC ? '<span class="nvb">'.concat(view == "w" ? "Diese Woche" : "Dieser Monat", "</span>") : '<button class="nvh" data-a="today">'.concat(view == "w" ? "Zur aktuellen Woche" : "Zum aktuellen Monat", "</button>"), '</div><button data-a="nav" data-v="1" aria-label="Weiter">\u203A</button></div>').concat(body, '<div class="bar"><button class="btn p" data-a="rnd">Zuf\xE4llig f\xFCllen</button><button class="btn" data-a="undo" ').concat(hist.length ? "" : "disabled", '>R\xFCckg\xE4ngig</button></div><p class="note">Tippe auf ein Gericht, um es zu \xE4ndern').concat(view == "w" ? ", aufs Schloss, um es zu behalten" : "", '. Halte es gedr\xFCckt und zieh es auf einen anderen Tag, um zu tauschen. Zuf\xE4llig f\xFCllen bevorzugt Favoriten und meidet, was es in den letzten zwei Wochen gab. Vergangene Tage bleiben, wie sie sind.</p><div class="rules"><button class="lnk" data-a="rules">Regeln bearbeiten</button><b>Regeln</b><br>').concat(ru || (RU.length || TL.d != "off" ? "Plan noch nicht vollst\xE4ndig" : "Noch keine Regeln angelegt"), "</div>");
   }, ing2 = function(x) {
     var _a;
     x = x.trim();
