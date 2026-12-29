@@ -1,0 +1,22 @@
+# Rezeptplaner-Server: ein Container, eine Datenbank-Datei. Einstellungen in server/.env (Vorlage: .env.example).
+services:
+  rezeptplaner:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: rezeptplaner-server
+    restart: unless-stopped
+    # Obergrenze, damit ein Fehler nie andere Dienste auf dem Server lahmlegt.
+    mem_limit: 256m
+    ports:
+      - "${HTTP_PORT:-8090}:8090"
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL}
+      APP_ORIGINS: ${APP_ORIGINS:-}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+    volumes:
+      - data:/data
+      - ${BACKUP_DIR:-backups}:/backups
+volumes:
+  data:
+  backups:
